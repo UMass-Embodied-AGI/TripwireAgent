@@ -273,17 +273,6 @@ if vlm("hand near arm?"):
   </div>
 </section>
 
-<section id="abstract">
-  <div class="wrap">
-    <p class="eyebrow">Abstract</p>
-    <div class="abstract">
-      <p>Agent harnesses are turn-based: the agent acts, waits for the result, then reasons. When the action invokes a pretrained robot policy, such as a vision-language-action (VLA) or world action model (WAM), the policy may react continuously to observations, but the agent cannot revisit its decision until the call returns. Meanwhile, a person may step into the robot's path or move the object it is about to grasp. Invoking the agent more often narrows this blind interval, but a reasoning model takes seconds per decision and most control steps need no new one.</p>
-      <p>We propose TRIP, a training-free, event-driven harness in which the agent programs its own interrupts. With each call, the agent writes a tripwire: a lightweight, stateful Python program that runs alongside the policy, can query a compact VLM (for example, to locate a person and measure their distance), and decides whether the call continues or control returns to the agent. When it fires, the harness halts the policy and returns control with the reason; the agent then reassesses, adapts, and continues under a rewritten tripwire.</p>
-      <p>We evaluate TRIP with three VLAs and one WAM on 168 RoboCasa365 scenes in which a simulated person disturbs the robot and any human&ndash;robot contact counts as failure. Compared with a turn-based harness using the same agent and tools, TRIP halves the rate of human contact with the strongest policy, raising safety from 61.3% to 81.3%, without sacrificing task success (38.7% vs. 31.0%). Real-robot experiments show that TRIP completes a manipulation task under human interference where the turn-based harness and the policy alone largely fail.</p>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <span>TRIP &middot; under review</span>
