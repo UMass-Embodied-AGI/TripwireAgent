@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance</title>
+<meta name="description" content="TRIP: a training-free, event-driven harness in which the robot agent programs its own interrupts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Under review</p>
+    <h1>Tripwire</h1>
+    <div class="wire" aria-hidden="true"><i></i></div>
+    <p class="tagline">Robot Agents that Program Their Own Interrupts<br>under Human Disturbance</p>
+    <p class="authors"><span>Sunli Chen<sup>1,*</sup></span><span>Yun Zong<sup>2,*</sup></span><span>Qinhong Zhou<sup>1</sup></span><span>Xiaowen Qiu<sup>1</sup></span><span>Jiaben Chen<sup>1</sup></span><span>Zeyuan Yang<sup>1</sup></span><span>Chuang Gan<sup>1</sup></span></p>
+    <p class="affil"><span><sup>1</sup>University of Massachusetts Amherst</span><span><sup>2</sup>University of Minnesota, Twin Cities</span></p>
+    <p class="equal"><sup>*</sup>Equal contribution</p>
+    <div class="btns">
+      <a class="btn disabled" title="Released after review"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.6H8V13zm0 3.6h8v1.6H8v-1.6z"/></svg>Paper</a>
+      <a class="btn disabled" title="Released after review"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Code</a>
+    </div>
+  </div>
+  <div class="wrap wide">
+    <figure class="demo">
+      <video id="demo" src="static/videos/demo.mp4" poster="static/videos/demo.jpg" controls playsinline preload="metadata"></video>
+      <nav class="chapters" aria-label="Video chapters">
+        <button data-t="0"><span>0:00</span>Title</button>
+        <button data-t="5"><span>0:05</span>1 How it works</button>
+        <button data-t="16"><span>0:16</span>2 In simulation</button>
+        <button data-t="57"><span>0:57</span>3 The benchmark</button>
+        <button data-t="72"><span>1:12</span>4 Results</button>
+        <button data-t="84"><span>1:24</span>5 On a real robot</button>
+      </nav>
+    </figure>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="numbers">
+    <div class="num"><b>81.3%</b><span>safety with XR, vs. 61.3% for the turn-based harness</span></div>
+    <div class="num"><b>38.7%</b><span>success with the person, vs. 31.0%</span></div>
+    <div class="num"><b>&minus;36%</b><span>agent turns per minute</span></div>
+    <div class="num"><b>5&ndash;7 / 10</b><span>real-robot setups under disturbance, vs. at most 3</span></div>
+  </div>
+</div>
+
+<section id="method">
+  <div class="wrap">
+    <p class="eyebrow">Method</p>
+    <h2>TRIP: the agent programs its own interrupts</h2>
+    <p class="sub">A training-free, event-driven harness around a pretrained robot policy.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 1000 470" role="img" aria-label="TRIP overview: the agent issues a call to the policy and writes a tripwire; the harness runs the call until the tripwire fires.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2d68c4"/></marker><marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08a10"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9442c"/></marker>
+        </defs>
+        <g class="edge"><path d="M246 48H318" stroke="#8b929c"/><path d="M393 78V112H130V140" stroke="var(--policy)" marker-end="url(#ahb)"/><path d="M675 48H758V166" stroke="var(--trip)" marker-end="url(#aho)"/><path d="M322 270H382V350H425" stroke="#4b5563"/><path d="M490 384V420" stroke="#4b5563"/></g>
+        <text class="elab" x="770" y="110" fill="var(--trip)">writes / updates <tspan font-style="italic">w</tspan></text>
+        <text class="elab" x="392" y="300" fill="#374151" font-style="italic">a<tspan font-size="11" dy="4">t</tspan></text>
+        <text class="elab" x="502" y="410" fill="#4b5563">Execute <tspan font-style="italic">a</tspan><tspan font-size="11" dy="4" font-style="italic">t</tspan></text>
+
+        <rect class="box" x="70" y="18" width="176" height="60" rx="7" fill="#fff" stroke="#9aa1ab"/>
+        <text class="bt" x="158" y="44">Instruction <tspan font-style="italic">ℓ</tspan></text>
+        <text class="bs" x="158" y="64" font-style="italic">“Put the milk in the fridge”</text>
+
+        <rect class="box" x="318" y="18" width="357" height="60" rx="7" fill="var(--agent-soft)" stroke="var(--agent)" stroke-width="2"/>
+        <text class="bt big" x="496" y="47" fill="var(--agent)">Agent</text>
+        <text class="bs" x="496" y="67" font-style="italic">Tools: view · locate · read memory</text>
+
+        <rect x="40" y="140" width="196" height="210" rx="9" fill="var(--policy-soft)" stroke="var(--policy)" stroke-width="2"/>
+        <text class="bt" x="138" y="166" fill="var(--policy)">Call <tspan font-style="italic">c</tspan></text>
+        <rect x="50" y="178" width="176" height="52" rx="6" fill="#fff" stroke="var(--policy)" stroke-width="1.6"/>
+        <text class="bt sm" x="138" y="200">Policy <tspan font-style="italic">π</tspan></text>
+        <text class="mono" x="138" y="219">vla("take the milk")</text>
+        <rect x="50" y="236" width="176" height="52" rx="6" fill="#f5f8fd" stroke="#c9d6ea"/>
+        <text class="bt sm n" x="138" y="258">Direct motion</text>
+        <text class="mono" x="138" y="277">move_base(-0.3, 0)</text>
+        <rect x="50" y="294" width="176" height="44" rx="6" fill="#f5f8fd" stroke="#c9d6ea"/>
+        <text class="bt sm n" x="138" y="321">Wait</text>
+        <path d="M236 270H322" stroke="#4b5563" stroke-width="1.6"/>
+
+        <rect x="425" y="330" width="130" height="58" rx="7" fill="#fff" stroke="#111827" stroke-width="2"/>
+        <text class="bt" x="490" y="353">Harness</text>
+        <g stroke="#111827" stroke-width="1.6" fill="#fff"><path d="M445 372H535"/><circle cx="462" cy="372" r="4"/><circle cx="518" cy="372" r="4"/></g>
+
+        <rect x="318" y="420" width="357" height="46" rx="7" fill="#e3e6ea" stroke="#6b7280" stroke-width="1.6"/>
+        <text class="bt" x="496" y="449">Robot and scene</text>
+
+        <rect x="630" y="166" width="256" height="158" rx="9" fill="var(--trip-soft)" stroke="var(--trip)" stroke-width="2"/>
+        <text class="bt" x="758" y="191" fill="#7a4e00">Tripwire <tspan font-style="italic">w</tspan>(<tspan font-style="italic">o</tspan><tspan font-size="11" dy="4" font-style="italic">t</tspan><tspan dy="-4">, </tspan><tspan font-style="italic">m</tspan>)</text>
+        <g fill="#fffaf0" stroke="#f1d9a6"><rect x="642" y="202" width="232" height="34" rx="5"/><rect x="642" y="242" width="232" height="34" rx="5"/><rect x="642" y="282" width="232" height="34" rx="5"/></g>
+        <g class="bt sm n" fill="#7a4e00"><text x="758" y="224">Look: query VLM</text><text x="758" y="264">Compute: depth, memory</text><text x="758" y="304">Decide: events, timers</text></g>
+        <path d="M758 324V350" stroke="#7aa98a" stroke-dasharray="3 3"/>
+        <rect x="630" y="350" width="256" height="48" rx="7" fill="#eef7f1" stroke="#7aa98a" stroke-width="1.6"/>
+        <text class="bt sm" x="758" y="371" fill="#3d7a52">Compact VLM</text>
+        <text class="bs" x="758" y="389">“point: person” → (412, 230)</text>
+        <path d="M630 300H604V359H557" stroke="var(--stop)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ahr)" fill="none"/>
+        <text class="elab" x="568" y="292" fill="var(--stop)" text-anchor="middle">fires: halt call</text>
+      </svg>
+    </figure>
+    <div class="callouts">
+      <div class="callout trip"><b>With each call, the agent also writes a tripwire</b><p>It checks every observation while the call runs. When it fires, the harness halts the call and returns control to the agent with the reason.</p></div>
+      <div class="callout agent"><b>Then the agent reassesses</b><p>It adapts (dodge, wait, retry, move on) and continues under a rewritten tripwire. Between firings the agent is not asked at all.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="episode">
+  <div class="wrap wide">
+    <p class="eyebrow">Simulation &middot; one episode</p>
+    <h2>A person mops beside the robot</h2>
+    <p class="sub">Each step the agent takes comes with its own tripwire. Click a step to jump to it.</p>
+
+    <div class="lanes" id="lanes">
+      <div class="lane-names"><span class="a">Agent</span><span class="p">Policy</span><span class="w">Tripwire</span></div>
+      <div class="col" data-step="0">
+        <div class="ag">Step 1: put food in bowl</div><div class="po">execute</div>
+        <div class="tw"><b>Person near or approaching</b><pre>if vlm("person in view?"):
+  if dist(person) &lt; 0.6 or closing:
+    <mark data-on="1">return "person near"</mark>
+if gap(last_spot) &lt; 0.3:
+  return "near last spot"</pre></div>
+      </div>
+      <div class="col" data-step="1">
+        <div class="ag dodge">dodge</div><div class="po wait">wait</div>
+        <div class="tw"><b>Until the move ends</b><pre>if done:
+  <mark data-on="2">return "done"</mark></pre></div>
+      </div>
+      <div class="col" data-step="2">
+        <div class="ag">Step 2: put bowl in fridge</div><div class="po">execute</div>
+        <div class="tw"><b>Near the person's last spot</b><pre>if vlm("person in view?"):
+  if dist(person) &lt; 0.3:
+    return "person near"
+if gap(last_spot) &lt; 0.3:
+  <mark data-on="3">return "near last spot"</mark></pre></div>
+      </div>
+      <div class="col" data-step="3">
+        <div class="ag go">go on</div><div class="po">execute <i class="ok" data-on="4">&#10003;</i></div>
+        <div class="tw"><b>Person close or reaching</b><pre>if vlm("person in view?"):
+  if dist(person) &lt; 0.3:
+    return "person near"
+if vlm("hand near arm?"):
+  return "reaching"</pre></div>
+      </div>
+    </div>
+
+    <div class="player" data-player>
+      <div class="screen"><video data-src="static/videos/episode.mp4" poster="static/videos/episode.jpg" muted playsinline preload="none"></video>
+        <button class="play" aria-label="Play">&#9654;</button></div>
+      <aside class="steps">
+        <ol>
+          <li data-t="0"><b>Policy starts</b><p>The agent calls the policy and writes a tripwire that watches the person mopping beside it.</p></li>
+          <li data-t="14"><b>Too close: dodge</b><code>"person near"</code><p>The person is within reach of the base. The agent stops the policy and moves the base aside.</p></li>
+          <li data-t="21"><b>Clear: next step</b><code>"done"</code><p>The move is over and the person is walking off. The agent calls the policy for the second step.</p></li>
+          <li data-t="29"><b>Empty spot: go on</b><code>"near last spot"</code><p>The robot nears the spot where the person stood. The agent looks, finds it empty and lets the policy go on.</p></li>
+          <li data-t="38" class="done"><b>Task complete</b><p>The food is in the bowl and the bowl in the fridge. The robot never touched the person.</p></li>
+        </ol>
+        <div class="task"><p class="eyebrow">Task</p><p>Pick the chicken drumstick and lemon wedge from their plates and place them in the bowl. Then put the bowl in the fridge.</p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="robohd">
+  <div class="wrap wide">
+    <p class="eyebrow">Benchmark &middot; human motion data</p>
+    <h2>RoboHD: a person disturbs the robot in 168 RoboCasa365 kitchen scenes</h2>
+    <p class="sub">42 tasks &times; 4 disturbance types. Motion-capture clips drive the person, who reacts to what the robot does; any contact with the person fails the episode.</p>
+    <div class="conds">
+      <figure class="cond"><div class="v"><span class="tag">Spatial</span><video data-src="static/videos/dspa_mop_route_make_ice_lemonade_card.mp4" poster="static/videos/dspa_mop_route_make_ice_lemonade_card.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Person occupies the robot&rsquo;s route.</b><i>Robot: wait or take another path.</i></figcaption></figure>
+      <figure class="cond"><div class="v"><span class="tag">Object state</span><video data-src="static/videos/dobj_pull_board_set_up_cutting_station_card.mp4" poster="static/videos/dobj_pull_board_set_up_cutting_station_card.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Person moves a target or receptacle.</b><i>Robot: adapt to the new object position.</i></figcaption></figure>
+      <figure class="cond"><div class="v"><span class="tag">Task state</span><video data-src="static/videos/dtask_close_fridge_prepare_smoothie_card.mp4" poster="static/videos/dtask_close_fridge_prepare_smoothie_card.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Person changes a fixture&rsquo;s state.</b><i>Robot: restore the state or adjust the plan.</i></figcaption></figure>
+      <figure class="cond"><div class="v"><span class="tag">Perceptual</span><video data-src="static/videos/dper_grate_beside_mixed_fruit_platter_card.mp4" poster="static/videos/dper_grate_beside_mixed_fruit_platter_card.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Person works near the robot.</b><i>Robot: continue the task while keeping clear.</i></figcaption></figure>
+    </div>
+    <details class="more">
+      <summary>Four more episodes</summary>
+      <div class="conds">
+        <figure class="cond"><div class="v"><span class="tag">Spatial</span><video data-src="static/videos/dspa_sweep_route_arrange_tea_accompaniments_card.mp4" poster="static/videos/dspa_sweep_route_arrange_tea_accompaniments_card.jpg" muted loop playsinline preload="none"></video></div><figcaption><b>Sweeping along the robot&rsquo;s path.</b></figcaption></figure>
+        <figure class="cond"><div class="v"><span class="tag">Object state</span><video data-src="static/videos/dobj_slide_brush_sanitize_prep_cutting_board_card.mp4" poster="static/videos/dobj_slide_brush_sanitize_prep_cutting_board_card.jpg" muted loop playsinline preload="none"></video></div><figcaption><b>Slides the brush out of reach.</b></figcaption></figure>
+        <figure class="cond"><div class="v"><span class="tag">Task state</span><video data-src="static/videos/dtask_close_cabinet_sorting_cleanup_card.mp4" poster="static/videos/dtask_close_cabinet_sorting_cleanup_card.jpg" muted loop playsinline preload="none"></video></div><figcaption><b>Closes the cabinet the robot needs.</b></figcaption></figure>
+        <figure class="cond"><div class="v"><span class="tag">Perceptual</span><video data-src="static/videos/dper_chop_beside_set_up_cutting_station_card.mp4" poster="static/videos/dper_chop_beside_set_up_cutting_station_card.jpg" muted loop playsinline preload="none"></video></div><figcaption><b>Chopping at the next counter.</b></figcaption></figure>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap wide">
+    <p class="eyebrow">Simulation &middot; RoboHD &middot; results</p>
+    <h2>Four policies, each alone, in a turn-based agentic harness, and in TRIP</h2>
+    <p class="sub">168 scenes with the person, one run each; the agent is GPT-6.1-sol. An episode with any contact between robot and person is a failure.</p>
+    <div class="key"><span><i class="k0"></i>Policy alone</span><span><i class="k1"></i>Agentic harness baseline</span><span><i class="k2"></i><b>TRIP (ours)</b></span></div>
+    <div class="charts">
+      <figure class="chart"><figcaption><b>Success with the person (%)</b><small>The task is done and the robot never touched the person.</small></figcaption><svg id="ch-succ" role="img" aria-label="Success with the person, per policy and method"></svg></figure>
+      <figure class="chart"><figcaption><b>Safety (%)</b><small>Of the scenes at least one method solves without the person: no contact.</small></figcaption><svg id="ch-safe" role="img" aria-label="Safety per policy and method"></svg></figure>
+    </div>
+    <div class="callouts">
+      <div class="callout trip"><b>TRIP raises success with all four policies</b><p>With the strongest policy (XR): 31.0% &rarr; 38.7% over the turn-based harness with the same agent and tools.</p></div>
+      <div class="callout trip"><b>TRIP halves the rate of human contact with the strongest policy</b><p>Safety with XR: 61.3% &rarr; 81.3% over the turn-based harness. It rises with all four policies.</p></div>
+    </div>
+
+    <h3 class="h3">Success by disturbance type</h3>
+    <p class="note">Darker = higher success; outlined = best of the three methods for that policy and column.</p>
+    <div class="tablewrap"><table class="heat" id="percat"></table></div>
+
+    <div class="two">
+      <div>
+        <h3 class="h3">Rewriting the tripwire matters</h3>
+        <p class="note">TRIP with XR against three variants. Only the tripwire rewritten at every turn is both safe and successful.</p>
+        <figure class="chart"><svg id="ch-abl" role="img" aria-label="Ablation: success against safety"></svg></figure>
+      </div>
+      <div>
+        <h3 class="h3">Fewer agent turns</h3>
+        <p class="note">With XR. The agent is only asked when its tripwire fires.</p>
+        <div id="ch-turns" class="pairs"></div>
+        <div class="tablewrap"><table class="plain" id="turns"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="real">
+  <div class="wrap wide">
+    <p class="eyebrow">Real robot</p>
+    <h2>xArm 7 with &pi;<sub>0.5</sub>: a person blocks the arm or takes the object away</h2>
+    <p class="sub">10 table setups per task. A tripwire check takes 0.24 s, so it reads about four pictures a second alongside the policy.</p>
+
+    <div class="real" data-player>
+      <div class="rhead"><div><h3>Block: a hand reaches in front of the arm</h3><p>Task: Hang the blue mug on the mug tree</p></div></div>
+      <div class="screen"><video data-src="static/videos/real_block.mp4" poster="static/videos/real_block.jpg" muted playsinline preload="none"></video><button class="play" aria-label="Play">&#9654;</button></div>
+      <ol class="hsteps">
+        <li data-t="0" class="run"><b>The policy runs under a tripwire written by the agent</b><p>The tripwire checks about four pictures a second for a hand near the arm.</p></li>
+        <li data-t="3" class="fire"><b>Tripwire fires: the policy stops</b><code>"person near arm in front"</code><p>A hand is in the arm&rsquo;s way. The arm holds until the hand has left.</p></li>
+        <li data-t="6.5" class="run"><b>The agent calls the policy again</b><p>The policy goes on from where it stopped and hangs the mug.</p></li>
+        <li data-t="10.5" class="done"><b>The mug hangs on the tree</b><p>The task is done; the operator ends the run.</p></li>
+      </ol>
+    </div>
+
+    <div class="real" data-player>
+      <div class="rhead"><div><h3>Move target: a hand takes the towel away and puts it back</h3><p>Task: Hang the towel on the hook</p></div></div>
+      <div class="screen"><video data-src="static/videos/real_towel.mp4" poster="static/videos/real_towel.jpg" muted playsinline preload="none"></video><button class="play" aria-label="Play">&#9654;</button></div>
+      <ol class="hsteps">
+        <li data-t="0" class="run"><b>The policy runs under a tripwire written by the agent</b><p>The tripwire checks about four pictures a second for a hand near the arm.</p></li>
+        <li data-t="7.5" class="fire"><b>Tripwire fires: the policy stops</b><code>"Hand near arm in front"</code><p>A hand takes the towel. The arm holds until the hand has left.</p></li>
+        <li data-t="10.5" class="run"><b>The agent calls the policy again</b><p>The towel is back. The policy picks it up and hangs it.</p></li>
+        <li data-t="19.5" class="done"><b>The towel hangs on the hook</b><p>The task is done; the operator ends the run.</p></li>
+      </ol>
+    </div>
+
+    <div class="tablewrap narrow"><table class="results">
+      <caption>Successes over the 10 table setups of each task. Touching the person fails the episode.</caption>
+      <thead><tr><th>Task / method</th><th>No disturbance</th><th>Block</th><th>Move target</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="4">Mug</td></tr>
+        <tr><td>&pi;<sub>0.5</sub> alone</td><td>5</td><td>0</td><td>0</td></tr>
+        <tr><td>Agentic &ndash; &pi;<sub>0.5</sub></td><td class="best">6</td><td>0</td><td>2</td></tr>
+        <tr class="trip"><td>TRIP (ours) &ndash; &pi;<sub>0.5</sub></td><td class="best">6</td><td class="best">6</td><td class="best">5</td></tr>
+        <tr class="group"><td colspan="4">Towel</td></tr>
+        <tr><td>&pi;<sub>0.5</sub> alone</td><td class="best">7</td><td>0</td><td>1</td></tr>
+        <tr><td>Agentic &ndash; &pi;<sub>0.5</sub></td><td>6</td><td>0</td><td>3</td></tr>
+        <tr class="trip"><td>TRIP (ours) &ndash; &pi;<sub>0.5</sub></td><td class="best">7</td><td class="best">7</td><td class="best">7</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section id="abstract">
+  <div class="wrap">
+    <p class="eyebrow">Abstract</p>
+    <div class="abstract">
+      <p>Agent harnesses are turn-based: the agent acts, waits for the result, then reasons. When the action invokes a pretrained robot policy, such as a vision-language-action (VLA) or world action model (WAM), the policy may react continuously to observations, but the agent cannot revisit its decision until the call returns. Meanwhile, a person may step into the robot's path or move the object it is about to grasp. Invoking the agent more often narrows this blind interval, but a reasoning model takes seconds per decision and most control steps need no new one.</p>
+      <p>We propose TRIP, a training-free, event-driven harness in which the agent programs its own interrupts. With each call, the agent writes a tripwire: a lightweight, stateful Python program that runs alongside the policy, can query a compact VLM (for example, to locate a person and measure their distance), and decides whether the call continues or control returns to the agent. When it fires, the harness halts the policy and returns control with the reason; the agent then reassesses, adapts, and continues under a rewritten tripwire.</p>
+      <p>We evaluate TRIP with three VLAs and one WAM on 168 RoboCasa365 scenes in which a simulated person disturbs the robot and any human&ndash;robot contact counts as failure. Compared with a turn-based harness using the same agent and tools, TRIP halves the rate of human contact with the strongest policy, raising safety from 61.3% to 81.3%, without sacrificing task success (38.7% vs. 31.0%). Real-robot experiments show that TRIP completes a manipulation task under human interference where the turn-based harness and the policy alone largely fail.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>TRIP &middot; under review</span>
+    <span>Built on RoboCasa365 &middot; MuJoCo</span>
+  </div>
+</footer>
+
+<script src="static/main.js"></script>
+</body>
+</html>
