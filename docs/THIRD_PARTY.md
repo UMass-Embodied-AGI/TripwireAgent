@@ -1,5 +1,7 @@
 # Third-party code, models and data
 
+The code and the scene definitions of this repository are under the MIT licence ([LICENSE](../LICENSE)).
+
 This repository contains none of the items below. `scripts/setup.sh` downloads them from their own sources, and each
 stays under its own licence. Check each licence before you use or redistribute anything, in particular for
 commercial use.
@@ -37,7 +39,16 @@ The agent models are called through the OpenAI API under OpenAI's terms of use.
 | --- | --- | --- |
 | RoboCasa kitchen assets (textures, fixtures, objects) | robocasa's `download_kitchen_assets.py` | see RoboCasa; the object sets carry their own licences |
 | RoboCasa365 demonstration episodes | the official archives listed in the robocasa package | see RoboCasa365 |
+| The person's avatar, `custom_Naomi_Zhang` of [Virtual Community](https://github.com/UMass-Embodied-AGI/Virtual-Community) | [Virtual-Community-AI/assets](https://huggingface.co/datasets/Virtual-Community-AI/assets) | Apache-2.0 (the dataset card) |
 | BONES-SEED motion capture | [bones.studio](https://bones.studio/info/seed-license), on Hugging Face after accepting the licence | BONES-SEED Dataset License: academic users and qualifying startups only, **no redistribution** |
+
+### The avatar
+
+`python -m robohd.motion.avatar` downloads the model and converts it on your machine (`data/avatar`). The converted
+files are a derivative of the model and stay under its licence. Virtual Community's
+[paper](https://arxiv.org/abs/2508.14893) says that characters of its set were generated with the
+[Avatar SDK](https://avatarsdk.com) from synthetic face images, so check that product's terms as well before a
+commercial use or a redistribution.
 
 ### BONES-SEED
 

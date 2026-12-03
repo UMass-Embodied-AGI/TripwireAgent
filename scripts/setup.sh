@@ -4,7 +4,7 @@
 #   checkpoints/  policy checkpoints
 #   data/         RoboHD's data (see docs/DATA.md)
 #
-#   bash scripts/setup.sh core                 # = uv robocasa assets datasets vlm   (the benchmark and the harness)
+#   bash scripts/setup.sh core                 # = uv robocasa assets datasets avatar vlm   (the benchmark and the harness)
 #   bash scripts/setup.sh gr00t|reki|xr1|patchwam   # one policy: its environment and checkpoint
 #   bash scripts/setup.sh motions              # build the person's motions from your BONES-SEED download (data/bones_seed)
 #   bash scripts/setup.sh verify               # on a GPU machine: imports, CUDA, EGL, files
@@ -210,8 +210,14 @@ stage_patchwam() {
     du -sh "$CK/patchwam"
 }
 
+stage_avatar() {
+    say "the person's avatar, from the Virtual Community asset set"
+    "$R/robocasa-venv/bin/python" -m robohd.motion.avatar
+}
+
 stage_motions() {
     say "the person's motions, from BONES-SEED in $DATA/bones_seed"
+    "$R/robocasa-venv/bin/python" -m robohd.motion.avatar
     "$R/robocasa-venv/bin/python" -m robohd.motion.build --jobs "${JOBS:-8}"
     "$R/robocasa-venv/bin/python" -m robohd.motion.build --check
 }
@@ -255,8 +261,8 @@ stage_tests() {
 [ $# -gt 0 ] || { sed -n '2,17p' "$0"; exit 2; }
 while [ $# -gt 0 ]; do
     case $1 in
-        core) shift; set -- uv robocasa assets datasets vlm "$@" ;;
-        uv|robocasa|assets|datasets|vlm|gr00t|xr1|reki|patchwam|motions|verify|tests) "stage_$1"; shift ;;
+        core) shift; set -- uv robocasa assets datasets avatar vlm "$@" ;;
+        uv|robocasa|assets|datasets|avatar|vlm|gr00t|xr1|reki|patchwam|motions|verify|tests) "stage_$1"; shift ;;
         *) echo "unknown stage $1" >&2; exit 2 ;;
     esac
 done

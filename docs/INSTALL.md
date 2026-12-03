@@ -25,9 +25,9 @@ Python environment, because the policies pin different versions of torch and tra
 ```bash
 git clone https://github.com/UMass-Embodied-AGI/TripwireAgent.git && cd TripwireAgent
 
-bash scripts/setup.sh core        # uv + Python, RoboCasa365 environment, kitchen assets, dataset episodes, VLM
+bash scripts/setup.sh core        # uv + Python, RoboCasa365 environment, kitchen assets, dataset episodes, avatar, VLM
 bash scripts/setup.sh xr1         # one or more policies: gr00t, reki, xr1, patchwam
-# put your BONES-SEED download and the avatar in place (docs/DATA.md), then
+# put your BONES-SEED download in place (docs/DATA.md), then
 bash scripts/setup.sh motions     # build the person's motions
 bash scripts/setup.sh verify      # on a GPU machine: imports, CUDA, EGL, files
 bash scripts/setup.sh tests       # unit tests
@@ -47,6 +47,9 @@ Each stage can be run again: what is already there is kept.
   download script. `ASSET_TYPES` limits the download to some types.
 - **`datasets`**: `python -m robohd.datasets` reads the official RoboCasa365 archive of each of the 42 tasks over
   HTTP. It keeps only the one recorded episode a scene starts from, about 100 MB in all.
+- **`avatar`**: `python -m robohd.motion.avatar` downloads the person's avatar model (14 MB) from the
+  [Virtual Community asset set](https://huggingface.co/datasets/Virtual-Community-AI/assets) and converts it for
+  MuJoCo ([DATA.md](DATA.md)).
 - **`vlm`**: `runtimes/vlm-venv` and the weights of `Qwen/Qwen3.5-9B` (or `VLM_MODEL`). The pinned torch is a
   CUDA 13 build, which needs driver 580 or newer. With an older driver, set `VLM_TORCH_BACKEND=cu128`.
 - **`gr00t`**: [Isaac-GR00T for RoboCasa](https://github.com/robocasa-benchmark/Isaac-GR00T) at the pinned revision,

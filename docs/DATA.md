@@ -7,7 +7,7 @@ repository.
 data/
   robocasa365/<Task>/lerobot/    one recorded episode per task        fetched by  scripts/setup.sh datasets
   bones_seed/                    your BONES-SEED download             you provide it (below)
-  avatar/                        human.xml, albedo.png, rig.npz       you provide it (below)
+  avatar/                        human.xml, albedo.png, rig.npz       built by    scripts/setup.sh avatar
   motions/<scene>.npz            the person of each scene             built by    scripts/setup.sh motions
   motion_library/                walking, turning and idle clips      built by    scripts/setup.sh motions
 ```
@@ -41,8 +41,7 @@ and you build the motions from your own copy of the dataset.
 
    The clips cannot be downloaded one by one, so the whole archive is needed. The build uses 361 of its clips
    (748 MB). If `soma_uniform/` is not extracted, the build takes just those clips out of the archive in one pass.
-3. Put the avatar in `data/avatar` (next section).
-4. Build:
+3. Build:
 
    ```bash
    bash scripts/setup.sh motions
@@ -78,14 +77,23 @@ under its licence. Rendered videos are allowed by the licence as results.
 
 ## The avatar
 
-The person is drawn as a skinned avatar with a 55-joint skeleton:
+The person is drawn as a skinned avatar with a 55-joint skeleton. It is the character `custom_Naomi_Zhang` of
+[Virtual Community](https://github.com/UMass-Embodied-AGI/Virtual-Community), from its asset set
+[Virtual-Community-AI/assets](https://huggingface.co/datasets/Virtual-Community-AI/assets) (Apache-2.0). The model is
+not in this repository. `python -m robohd.motion.avatar` (the `avatar` stage, part of `core`) downloads the one file
+`avatars/models/custom_Naomi_Zhang.glb` (14 MB), checks its sha256 against the manifest and converts it for MuJoCo:
 
 ```
 data/avatar/
-  human.xml     the MuJoCo model: mocap bodies human_<joint> and the skin
-  albedo.png    the texture
-  rig.npz       the skeleton's rest pose and bone lengths
+  custom_Naomi_Zhang.glb   the downloaded model
+  human.xml                the MuJoCo model: mocap bodies human_<joint> and the skin
+  albedo.png               the base-colour textures, in one atlas
+  rig.npz                  the skeleton's bind pose, the skin's vertices and their weights
 ```
 
-The motions are retargeted to this skeleton, and the build checks `rig.npz` against the checksum in the manifest.
+`--glb FILE` takes a copy you already have. The conversion merges the model's 73 joints into the 55 controls of the
+motions and keeps the base colour of each material. Normal maps and the other material properties are not carried
+over. The skin is drawn only, it has no collision geometry.
+
+The motions are retargeted to this skeleton, and the build checks `rig.npz` against the fingerprints in the manifest.
 Another avatar would give different motions and different contact geometry.

@@ -17,8 +17,8 @@ Code for **TRIP**, a harness that puts an agent around a frozen robot policy and
 ## Quick start
 
 ```bash
-bash scripts/setup.sh core xr1       # RoboCasa365, assets, dataset episodes, the VLM, one policy
-# put BONES-SEED and the avatar under data/ (docs/DATA.md), then:
+bash scripts/setup.sh core xr1       # RoboCasa365, assets, dataset episodes, the avatar, the VLM, one policy
+# put BONES-SEED under data/bones_seed (docs/DATA.md), then:
 bash scripts/setup.sh motions verify
 
 # a smoke test without any model or API key
@@ -53,7 +53,8 @@ tests/       unit tests (bash scripts/setup.sh tests)
 
 ## Licences and data
 
-This repository holds code and scene definitions only. The RoboCasa365 assets and episodes, the policy and VLM
-weights and the BONES-SEED motion capture clips are downloaded from their own sources under their own licences.
-BONES-SEED may not be redistributed, so the person's motions are rebuilt on your machine from your own download.
+The code and the scene definitions of this repository are released under the [MIT licence](LICENSE). Everything
+else is downloaded from its own source under its own licence: the RoboCasa365 assets and episodes, the policy and
+VLM weights, the person's avatar and the BONES-SEED motion capture clips. BONES-SEED may not be redistributed, so
+the person's motions are rebuilt on your machine from your own download.
 See [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).

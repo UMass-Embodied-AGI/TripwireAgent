@@ -4,9 +4,10 @@
 
 Reads the SOMA Uniform clips the recipes name (``<bones>/soma_uniform/bvh/<date>/<clip>.bvh``; when they are not
 extracted, the ones needed are taken from ``soma_uniform.tar.gz`` in ``<bones>`` or ``<bones>/archives``), the base
-skeleton ``<bones>/soma_shapes/soma_base_rig/soma_base_skel_minimal.bvh`` and the avatar's ``rig.npz``; checks every
-input against the sha256 in ``recipes/manifest.json``; writes ``<data>/motions/<scene>.npz`` and
-``<data>/motion_library``. ``--check`` compares the built files with the fingerprints in the manifest."""
+skeleton ``<bones>/soma_shapes/soma_base_rig/soma_base_skel_minimal.bvh`` and the avatar's ``rig.npz``
+(``python -m robohd.motion.avatar``); checks every clip against the sha256 and the avatar against the fingerprints in
+``recipes/manifest.json``; writes ``<data>/motions/<scene>.npz`` and ``<data>/motion_library``. ``--check`` compares
+the built files with the fingerprints in the manifest."""
 import argparse
 import hashlib
 import json
@@ -43,6 +44,15 @@ def same(a, b):
     return np.allclose(a, b, rtol=1e-6, atol=1e-4)
 
 
+def rig_matches(manifest):
+    """Whether the avatar in place is the one the recipes were made with."""
+    path = store.avatar_dir() / 'rig.npz'
+    if not path.exists():
+        return False
+    with np.load(path, allow_pickle=False) as rig:
+        return all(same(fingerprint(rig[k]), manifest['avatar'][k]) for k in ('bind', 'vertices', 'weights'))
+
+
 def extract(bones, members):
     """Take the given clips out of the SOMA Uniform archive in one pass."""
     archive = next((p for p in (bones / 'soma_uniform.tar.gz', bones / 'archives/soma_uniform.tar.gz') if p.exists()), None)
@@ -64,10 +74,12 @@ def check_inputs(bones, manifest, clips):
         missing = extract(bones, missing)
     if missing:
         raise SystemExit(f'{len(missing)} BONES-SEED clips are missing under {bones}, e.g. {missing[:3]}')
-    files = {c: bones / c for c in clips} | {retarget.REST_BVH: bones / retarget.REST_BVH, 'rig.npz': store.avatar_dir() / 'rig.npz'}
+    files = {c: bones / c for c in clips} | {retarget.REST_BVH: bones / retarget.REST_BVH}
     bad = [name for name, path in files.items() if not path.exists() or sha256(path) != manifest['inputs'][name]]
     if bad:
         raise SystemExit(f'{len(bad)} inputs differ from the ones the recipes were made with: {bad[:5]}')
+    if not rig_matches(manifest):
+        raise SystemExit(f'{store.avatar_dir() / "rig.npz"} is missing or not the avatar the recipes were made with: build it with `python -m robohd.motion.avatar`')
 
 
 _rt = None

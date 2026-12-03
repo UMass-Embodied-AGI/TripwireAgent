@@ -7,6 +7,7 @@ name = "trip"
 version = "1.0.0"
 description = "TRIP: a tripwire-interruptible agent harness for robot policies, and the RoboHD human-disturbance benchmark"
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.11"
 # The pinned environments are built by scripts/setup.sh (scripts/requirements/*.txt); these are the direct imports.
 dependencies = [
@@ -23,7 +24,7 @@ dev = ["pytest>=8"]
 include = ["trip*", "robohd*", "policies*"]
 
 [tool.setuptools.package-data]
-robohd = ["scenes/*.json", "donors/*.json", "motion/recipes/*"]
+robohd = ["scenes/*.json", "donors/*.json", "motion/skeleton.json", "motion/recipes/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

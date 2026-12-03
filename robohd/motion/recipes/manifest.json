@@ -361,8 +361,28 @@
   "soma_uniform/bvh/240529/neutral_button press_001__A543.bvh": "65f8328575d0baaffcf5c5849b896c27b177cf7a10f7e90c250faec80a466d3e",
   "soma_uniform/bvh/240918/crossed_arms_idle_R_002__A552.bvh": "b2d399e7fd9a794dbf5fbb267e4b0406976bc79270f1ba45a5fea304ec01e6d5",
   "soma_uniform/bvh/240918/crossed_arms_idle_R_002__A552_M.bvh": "d79ef879d70b356e84b990e99f8abfbcd02335fa658a780040a00563ee9a648e",
-  "soma_shapes/soma_base_rig/soma_base_skel_minimal.bvh": "d844abc909b12a1cd8bbeda93fd72473f5278fb8408946f8167d1519f72957a2",
-  "rig.npz": "7b303fc75c8fe763712d826cc6e82c668e25f08071b280352bd742067495dc82"
+  "soma_shapes/soma_base_rig/soma_base_skel_minimal.bvh": "d844abc909b12a1cd8bbeda93fd72473f5278fb8408946f8167d1519f72957a2"
+ },
+ "avatar": {
+  "glb": "725bad2479415359ee5cd66d31c0541c3f6914102c3e30233b7ad33a4baac934",
+  "bind": [
+   -0.9459733495223024,
+   3.6506286589830075,
+   -0.393688627628642,
+   0.8237880758312575
+  ],
+  "vertices": [
+   -6.43309988685813,
+   0.7600179195333191,
+   -17.00978934357924,
+   -0.9231636982617414
+  ],
+  "weights": [
+   -16.0282111447547,
+   43.01991469666815,
+   71.422103977973,
+   59.22458286091752
+  ]
  },
  "scenes": {
   "dobj_pull_board_retrieve_meat": [
