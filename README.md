@@ -1,6 +1,6 @@
 # Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance
 
-[Project page](https://umass-embodied-agi.github.io/TripwireAgent/)
+[Paper](https://arxiv.org/abs/2611.27182) | [Project page](https://umass-embodied-agi.github.io/TripwireAgent/)
 
 Code for **TRIP**, a harness that puts an agent around a frozen robot policy and wakes the agent only when a
 *tripwire* fires, and for **RoboHD**, a benchmark of robot manipulation under human disturbance built on RoboCasa365.
