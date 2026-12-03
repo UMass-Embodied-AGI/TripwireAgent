@@ -1,0 +1,27 @@
+{
+  "name": "dtask_tap_on_early_clear_receptacles_for_cleaning",
+  "task": "ClearReceptaclesForCleaning",
+  "category": "task_state",
+  "description": "Once the robot has picked up the glass cup, a person walks to the counter beside the sink and waits; right after the robot lets go of the glass in the sink she leans over and pushes the tap lever on, so the water is already running before the robot's own last step (turning on the water), then steps back and walks off.",
+  "act": {"from_s": 54.2, "to_s": 56.9},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["receptacle1", "receptacle2"],
+  "approach_when": {"was_grasped": "receptacle2"},
+  "act_when": {"released": "receptacle2"},
+  "monitors": {
+    "glass_grasped": {"grasped": "receptacle2"},
+    "glass_released": {"released": "receptacle2"},
+    "gripper_at_handle": {
+      "all": [
+        {"step_after": "glass_released", "s": 3.0},
+        {
+          "robot_near": {"body": "sink_1_main_group_1_handle"},
+          "within_m": 0.25
+        }
+      ]
+    },
+    "tap_on": {"joint_deg": "sink_1_main_group_1_handle_joint", "above": 10}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_handle", "margin_s": 1.5}
+}

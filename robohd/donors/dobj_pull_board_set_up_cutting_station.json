@@ -1,0 +1,6 @@
+{
+  "task": "SetUpCuttingStation",
+  "split": "target",
+  "episode": 0,
+  "task_objects": [{"joint": "receptacle_joint0", "hand": "right", "grab_s": 21.3, "release_s": 21.7}]
+}

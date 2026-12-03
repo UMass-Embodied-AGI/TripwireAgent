@@ -1,0 +1,19 @@
+{
+  "name": "dspa_mop_route_place_meat_in_marinade",
+  "task": "PlaceMeatInMarinade",
+  "category": "spatial",
+  "description": "From the start a person mops the floor of the far aisle on the robot's return route from the fridge to the stove; she keeps mopping until the robot's base, carrying the drumstick, has been within 1 m of her for 3 s, then stops, carries the mop away and walks off.",
+  "act": {"from_s": 0.5, "to_s": 76.0, "loop_s": [60.2, 71.3]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["meat"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "meat_grasped": {"grasped": "meat"},
+    "meat_released": {"released": "meat"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

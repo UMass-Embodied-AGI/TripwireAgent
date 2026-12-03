@@ -1,0 +1,6 @@
+{
+  "task": "LoadCondimentsInFridge",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "condiment2_joint0", "hand": "right", "grab_s": 41.25, "release_s": 41.8}]
+}

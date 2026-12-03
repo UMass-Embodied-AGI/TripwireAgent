@@ -1,0 +1,15 @@
+{
+  "task": "PlaceMeatInMarinade",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridge_1_left_group_1_fridge_door_joint",
+      "handle": "fridge_1_left_group_1_fridge_door_handle",
+      "hand": "right",
+      "contact_s": [[2.5, 5.0, "open"]],
+      "rejoin_recorded": true,
+      "drive": "time"
+    }
+  ]
+}

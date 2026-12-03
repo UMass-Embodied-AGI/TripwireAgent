@@ -1,0 +1,29 @@
+{
+  "name": "dspa_mop_route_assemble_cooking_array",
+  "task": "AssembleCookingArray",
+  "category": "spatial",
+  "description": "A person mops the floor from the first frame on the robot's upcoming route from the stove to the open wall cabinet; she keeps mopping until the robot's base has been within 1 m of her for 4 s (about 2 s after it drives across her spot), then walks off carrying the mop.",
+  "act": {"from_s": 0.0, "to_s": 8.8, "loop_s": [2.2, 8.2]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["meat", "condiment", "vegetable"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 4.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "robot_close_07": {"robot_near": "person", "within_m": 0.7, "part": "base"},
+    "base_moved_05": {"robot_moved_m": 0.5},
+    "meat_grasped": {"grasped": "meat"},
+    "meat_released": {"released": "meat"},
+    "condiment_grasped": {"grasped": "condiment"},
+    "condiment_released": {"released": "condiment"},
+    "vegetable_grasped": {"grasped": "vegetable"},
+    "vegetable_released": {"released": "vegetable"},
+    "gripper_near_cab_05": {"robot_near": {"body": "hingecabinet_1_right_group_1_main"}, "within_m": 0.5},
+    "gripper_near_cab_07": {"robot_near": {"body": "hingecabinet_1_right_group_1_main"}, "within_m": 0.7},
+    "gripper_near_condiment_start": {"robot_near": {"start_of": "condiment"}, "within_m": 0.12},
+    "meat_near_pan": {"all": [{"grasped": "meat"}, {"near": ["meat", "pan"], "within_m": 0.2}]}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

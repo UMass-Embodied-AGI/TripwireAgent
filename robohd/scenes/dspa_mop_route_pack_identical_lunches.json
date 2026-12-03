@@ -1,0 +1,18 @@
+{
+  "name": "dspa_mop_route_pack_identical_lunches",
+  "task": "PackIdenticalLunches",
+  "category": "spatial",
+  "description": "A person mops the floor in front of the lunch-container counter, on the robot's first route from the fridge (carrying the first drumstick) to the tupperware; she keeps mopping until the robot's base has been within 1 m of her for 4 s, then walks off carrying the mop and stays off the route.",
+  "act": {"from_s": 0.5, "to_s": 17.0, "loop_s": [0.5, 12.5]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["meat0", "meat1"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 4.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "meat0_released": {"released": "meat0"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

@@ -1,0 +1,16 @@
+{
+  "task": "PackFoodByTemp",
+  "split": "pretrain",
+  "episode": 4,
+  "doors": [
+    {
+      "joint": "fridge_right_group_fridge_door_joint",
+      "handle": "fridge_right_group_fridge_door_handle",
+      "hand": "right",
+      "contact_s": [[19.05, 19.42, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 72,
+      "coast_s": 0.8
+    }
+  ]
+}

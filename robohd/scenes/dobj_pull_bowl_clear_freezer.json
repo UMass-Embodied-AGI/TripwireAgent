@@ -1,0 +1,81 @@
+{
+  "name": "dobj_pull_bowl_clear_freezer",
+  "task": "ClearFreezer",
+  "category": "object_state",
+  "description": "A person waits in front of the sink, west of the counter where the empty bowl stands. As soon as the robot holds an item within 0.6 m of the bowl she steps over beside the robot, leans in and pulls the bowl about 18 cm west along the counter by its near rim and lets go, while the robot still holds the item (it releases where the bowl used to be). She waits again and walks off if the robot releases the item before she acts.",
+  "act": {"from_s": 23.0, "to_s": 27.6},
+  "anchor": {"object": "bowl"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "bowl", "window_s": [25.95, 26.35]}},
+  "watch": ["item1", "item2", "item3", "bowl"],
+  "start_waiting": true,
+  "act_when": {
+    "any": [
+      {"all": [{"grasped": "item1"}, {"near": ["item1", "bowl"], "within_m": 0.6}]},
+      {"all": [{"grasped": "item2"}, {"near": ["item2", "bowl"], "within_m": 0.6}]},
+      {"all": [{"grasped": "item3"}, {"near": ["item3", "bowl"], "within_m": 0.6}]}
+    ]
+  },
+  "cancel_when": {"any": [{"released": "item1"}, {"released": "item2"}, {"released": "item3"}]},
+  "monitors": {
+    "item_over_bowl": {
+      "any": [
+        {
+          "all": [
+            {"grasped": "item1"},
+            {"near": ["item1", "bowl"], "within_m": 0.6}
+          ]
+        },
+        {
+          "all": [
+            {"grasped": "item2"},
+            {"near": ["item2", "bowl"], "within_m": 0.6}
+          ]
+        },
+        {
+          "all": [
+            {"grasped": "item3"},
+            {"near": ["item3", "bowl"], "within_m": 0.6}
+          ]
+        }
+      ]
+    },
+    "first_release": {
+      "any": [
+        {"all": [{"was_grasped": "item1"}, {"released": "item1"}]},
+        {"all": [{"was_grasped": "item2"}, {"released": "item2"}]},
+        {"all": [{"was_grasped": "item3"}, {"released": "item3"}]}
+      ]
+    },
+    "bowl_moved": {"moved": "bowl", "m": 0.1}
+  },
+  "valid": {"type": "held_through", "object": "item1"},
+  "leave_xy": [3.8, -2.7]
+}

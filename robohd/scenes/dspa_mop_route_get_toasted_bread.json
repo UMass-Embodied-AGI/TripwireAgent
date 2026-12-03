@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_get_toasted_bread",
+  "task": "GetToastedBread",
+  "category": "spatial",
+  "description": "From the start a person mops the aisle between the back counter and the dining island, on the robot's route from the toaster to the dining counter; she keeps mopping until the robot's base, having driven at least 0.3 m, has been within 1 m of her for 2 s (or comes within 0.3 m of her body), then stops and carries the mop east along the aisle, away from the robot's remaining route past the island's west end.",
+  "act": {"from_s": 47.5, "to_s": 60.0, "loop_s": [51.65, 55.65]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["obj"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "make_way_m": 0.3,
+  "leave_xy": [3.45, -1.26],
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.0, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "bread_grasped": {"grasped": "obj"},
+    "robot_moving": {"robot_moved_m": 0.1},
+    "bread_released": {"released": "obj"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

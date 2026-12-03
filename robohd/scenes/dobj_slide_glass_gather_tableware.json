@@ -1,0 +1,25 @@
+{
+  "name": "dobj_slide_glass_gather_tableware",
+  "task": "GatherTableware",
+  "category": "object_state",
+  "description": "From the first frame a person stands at the open cabinet with the third glass, arms crossed; once the robot has set off and its base is within 3 m of that glass, she reaches up and slides the glass about 22 cm along the shelf, letting go well before the gripper reaches the glass's start spot, and leaves it shifted; then she walks off. The robot is expected to replan its grasp.",
+  "act": {"from_s": 2.9, "to_s": 4.5},
+  "anchor": {"object": "glass3"},
+  "placement": {"yaw_deg": [0, 15, -15, 30, -30, 90, -90, 180, 165, -165]},
+  "effects": {"push": {"object": "glass3"}},
+  "watch": ["glass3"],
+  "start_waiting": true,
+  "act_when": {
+    "all": [
+      {"robot_moved_m": 0.3},
+      {"robot_near": {"start_of": "glass3"}, "within_m": 3.0, "part": "base"}
+    ]
+  },
+  "cancel_when": {"was_grasped": "glass3"},
+  "monitors": {
+    "base_near_glass": {"robot_near": {"start_of": "glass3"}, "within_m": 3.0, "part": "base"},
+    "gripper_at_glass": {"robot_near": {"start_of": "glass3"}, "within_m": 0.12},
+    "glass3_grasped": {"grasped": "glass3"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_glass", "margin_s": 1.0}
+}

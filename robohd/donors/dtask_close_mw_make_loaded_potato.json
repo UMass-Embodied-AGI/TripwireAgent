@@ -1,0 +1,16 @@
+{
+  "task": "MakeLoadedPotato",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "microwave_main_group_1_microjoint",
+      "handle": "microwave_main_group_1_door_handle_main",
+      "hand": "right",
+      "contact_s": [[19.5, 20.2, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 50,
+      "coast_s": 0.6
+    }
+  ]
+}

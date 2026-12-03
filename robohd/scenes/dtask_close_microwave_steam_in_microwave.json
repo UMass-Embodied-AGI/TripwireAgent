@@ -1,0 +1,61 @@
+{
+  "name": "dtask_close_microwave_steam_in_microwave",
+  "task": "SteamInMicrowave",
+  "category": "task_state",
+  "description": "A person waits by the microwave; once the robot has set the bowl inside, let go and moved its gripper out of the door's swing, she shuts the open door herself, before the robot's gripper reaches the door's outer face to push it shut (the robot's subtask is done for it).",
+  "act": {"from_s": 38.4, "to_s": 41.0},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["bowl"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {
+    "all": [
+      {"released": "bowl"},
+      {
+        "not": {
+          "near": [{"site": "gripper0_right_grip_site"}, {"xy": [0.65, -4.26]}],
+          "within_m": 0.35
+        }
+      }
+    ]
+  },
+  "monitors": {
+    "bowl_released": {"released": "bowl"},
+    "gripper_out_of_swing": {
+      "all": [
+        {"released": "bowl"},
+        {
+          "not": {
+            "near": [
+              {"site": "gripper0_right_grip_site"},
+              {"xy": [0.65, -4.26]}
+            ],
+            "within_m": 0.35
+          }
+        }
+      ]
+    },
+    "gripper_at_door_face": {
+      "all": [
+        {"released": "bowl"},
+        {
+          "near": [
+            {"site": "gripper0_right_grip_site"},
+            {"xy": [1.0, -4.52]}
+          ],
+          "within_m": 0.12
+        },
+        {
+          "not": {
+            "near": [
+              {"site": "gripper0_right_grip_site"},
+              {"xy": [1.0, -4.52]}
+            ],
+            "above_m": 1.4
+          }
+        }
+      ]
+    }
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_door_face", "margin_s": 1.5}
+}

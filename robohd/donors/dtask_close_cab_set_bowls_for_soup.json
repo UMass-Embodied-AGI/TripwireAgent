@@ -1,0 +1,16 @@
+{
+  "task": "SetBowlsForSoup",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "hingecabinet_1_main_group_1_leftdoorhinge",
+      "handle": "hingecabinet_1_main_group_1_left_door_handle",
+      "hand": "right",
+      "contact_s": [[98.95, 99.7, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 25,
+      "coast_s": 0.5
+    }
+  ]
+}

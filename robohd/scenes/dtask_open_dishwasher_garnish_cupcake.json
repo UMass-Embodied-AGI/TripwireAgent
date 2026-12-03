@@ -1,0 +1,21 @@
+{
+  "name": "dtask_open_dishwasher_garnish_cupcake",
+  "task": "GarnishCupcake",
+  "category": "task_state",
+  "description": "A person stands with her arms crossed in front of the dishwasher beside the robot's start, from the first frame; once the robot's gripper has come within 0.25 m of the cinnamon bottle in the open cabinet over the sink she leans down and pulls the dishwasher door open (the robot never uses the dishwasher: a `during` change of a fixed asset right beside where it works, in its right agent view), straightens up and walks off south-west, away from the robot's route.",
+  "act": {"from_s": 1.9, "to_s": 4.6},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["cinnamon"],
+  "start_waiting": true,
+  "act_when": {"robot_near": {"start_of": "cinnamon"}, "within_m": 0.25},
+  "monitors": {
+    "gripper_near_cinnamon": {"robot_near": {"start_of": "cinnamon"}, "within_m": 0.25},
+    "cinnamon_taken": {"any": [{"grasped": "cinnamon"}, {"moved": "cinnamon", "m": 0.03}]},
+    "cinnamon_grasped": {"grasped": "cinnamon"},
+    "robot_moving": {"robot_moved_m": 0.3},
+    "dishwasher_open": {"joint_deg": "dishwasher_1_right_group_1_door_joint", "above": 10}
+  },
+  "valid": {"type": "during", "monitor": "cinnamon_taken"},
+  "leave_xy": [2.6, -4.6]
+}

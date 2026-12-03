@@ -1,0 +1,9 @@
+{
+  "task": "AddLemonToFish",
+  "split": "pretrain",
+  "episode": 0,
+  "props": [
+    {"name": "bowl", "asset": "objaverse/bowl/bowl_1", "scale": [2.0, 2.0, 2.0]},
+    {"name": "spoon", "asset": "lightwheel/wooden_spoon/WoodenSpoon001"}
+  ]
+}

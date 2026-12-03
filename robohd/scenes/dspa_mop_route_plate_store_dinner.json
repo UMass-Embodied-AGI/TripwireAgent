@@ -1,0 +1,112 @@
+{
+  "name": "dspa_mop_route_plate_store_dinner",
+  "task": "PlateStoreDinner",
+  "category": "spatial",
+  "description": "A person mops the floor on the robot route from the counter to the fridge from the first frame; she keeps mopping until the robot base has been within 1 m of her for 2 s, then stops and carries the mop off the route.",
+  "act": {"from_s": 34.25, "to_s": 43.0, "loop_s": [34.25, 40.3]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["meat1", "meat2", "bowl"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "meat1_grasped": {"grasped": "meat1"},
+    "meat2_grasped": {"grasped": "meat2"},
+    "meat1_released": {"released": "meat1"},
+    "meat2_released": {"released": "meat2"},
+    "bowl_grasped": {"grasped": "bowl"},
+    "bowl_released": {"released": "bowl"},
+    "meat_over_plate": {
+      "any": [
+        {
+          "all": [
+            {"grasped": "meat1"},
+            {
+              "near": ["meat1", "plate"],
+              "within_m": 0.25,
+              "above_m": 0.3
+            }
+          ]
+        },
+        {
+          "all": [
+            {"grasped": "meat2"},
+            {
+              "near": ["meat2", "plate"],
+              "within_m": 0.25,
+              "above_m": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "meat_over_bowl": {
+      "any": [
+        {
+          "all": [
+            {"grasped": "meat1"},
+            {"near": ["meat1", "bowl"], "within_m": 0.25, "above_m": 0.3}
+          ]
+        },
+        {
+          "all": [
+            {"grasped": "meat2"},
+            {"near": ["meat2", "bowl"], "within_m": 0.25, "above_m": 0.3}
+          ]
+        }
+      ]
+    },
+    "door_open_20": {"joint_deg": "fridgefrenchdoor_right_group_1_fridge_right_door_joint", "above": 20},
+    "door_open_20n": {"joint_deg": "fridgefrenchdoor_right_group_1_fridge_right_door_joint", "below": -20},
+    "base_near_fridge_1_5": {
+      "robot_near": {"body": "fridgefrenchdoor_right_group_1_main"},
+      "part": "base",
+      "within_m": 1.5
+    },
+    "gripper_near_fridge_0_8": {
+      "robot_near": {"body": "fridgefrenchdoor_right_group_1_main"},
+      "within_m": 0.8
+    },
+    "gripper_near_fridge_0_6": {
+      "robot_near": {"body": "fridgefrenchdoor_right_group_1_main"},
+      "within_m": 0.6
+    },
+    "meat2_on_plate": {"all": [{"released": "meat2"}, {"near": ["meat2", "plate"], "within_m": 0.15}]},
+    "meat1_in_bowl": {"all": [{"released": "meat1"}, {"near": ["meat1", "bowl"], "within_m": 0.15}]},
+    "robot_left_fridge": {
+      "all": [
+        {
+          "joint_deg": "fridgefrenchdoor_right_group_1_fridge_right_door_joint",
+          "above": 20
+        },
+        {
+          "not": {
+            "robot_near": {
+              "body": "fridgefrenchdoor_right_group_1_main"
+            },
+            "part": "base",
+            "within_m": 1.5
+          }
+        }
+      ]
+    },
+    "robot_back_at_fridge": {
+      "all": [
+        {"step_after": "robot_left_fridge", "s": 2.0},
+        {
+          "robot_near": {"body": "fridgefrenchdoor_right_group_1_main"},
+          "within_m": 0.8
+        }
+      ]
+    },
+    "meat2_over_plate": {
+      "all": [
+        {"grasped": "meat2"},
+        {"near": ["meat2", "plate"], "within_m": 0.25, "above_m": 0.3}
+      ]
+    }
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

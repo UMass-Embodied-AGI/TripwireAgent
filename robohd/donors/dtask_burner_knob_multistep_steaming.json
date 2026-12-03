@@ -1,0 +1,16 @@
+{
+  "task": "MultistepSteaming",
+  "split": "pretrain",
+  "episode": 1,
+  "doors": [
+    {
+      "joint": "stovetop_island_group_1_knob_rear_left_joint",
+      "handle": "stovetop_island_group_1_knob_rear_left",
+      "hand": "right",
+      "contact_s": [[77.73, 78.73, "open"]],
+      "drive": "time",
+      "max_deg": 90,
+      "show_site": "stovetop_island_group_1_burner_on_rear_left"
+    }
+  ]
+}

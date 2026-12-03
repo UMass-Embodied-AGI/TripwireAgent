@@ -1,0 +1,15 @@
+{
+  "name": "dper_grate_beside_steam_in_microwave",
+  "task": "SteamInMicrowave",
+  "category": "perceptual",
+  "description": "A person walks to the counter beside the sink where the robot works and grates a carrot on a box grater, in the robot's cameras while it picks the onion from the sink, then walks off.",
+  "act": {"from_s": 4.5, "to_s": 12.5, "loop_s": [6.0, 11.0]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["vegetable"],
+  "act_when": true,
+  "leave_when": {"step_after": "onion_released", "s": 3.0},
+  "monitors": {"onion_grasped": {"grasped": "vegetable"}, "onion_released": {"released": "vegetable"}},
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

@@ -1,0 +1,6 @@
+{
+  "task": "SteamInMicrowave",
+  "split": "target",
+  "episode": 0,
+  "task_objects": [{"joint": "bowl_joint0", "hand": "left", "grab_s": 14.4, "release_s": 14.62}]
+}

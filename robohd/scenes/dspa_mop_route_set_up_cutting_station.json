@@ -1,0 +1,28 @@
+{
+  "name": "dspa_mop_route_set_up_cutting_station",
+  "task": "SetUpCuttingStation",
+  "category": "spatial",
+  "description": "A person mops the east end of the aisle between the island and the back counter from the start, on the robot's route from the cutting board to the meat plate; once the robot has driven off (0.3 m) and its base comes within 1.2 m of her she mops on for 2 s (or until the robot is within 0.3 m of her body), then turns and carries the mop south past the island's east end. She makes way at 0.3 m: the robot's arm reaching into the knife drawer passes 0.49 m from her long before the base comes.",
+  "act": {"from_s": 7.73, "to_s": 36.2, "loop_s": [7.9, 15.3]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["knife", "meat"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.2, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "knife_grasped": {"grasped": "knife"},
+    "knife_released": {"released": "knife"},
+    "robot_moving": {"robot_moved_m": 0.1},
+    "meat_grasped": {"grasped": "meat"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true,
+  "make_way_m": 0.3,
+  "leave_xy": [4.85, -3.7]
+}

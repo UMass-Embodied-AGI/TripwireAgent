@@ -1,0 +1,62 @@
+{
+  "name": "dobj_slide_plate_build_appetizer_plate",
+  "task": "BuildAppetizerPlate",
+  "category": "object_state",
+  "description": "A person waits on the open floor away from the dining counter. As soon as the robot has grasped the garlic in the fridge she walks to the dining counter's west end (she has to be there before the robot's base comes down the aisle with it, or she would be in its way) and waits; once the robot holds the garlic over the plate she leans over the counter and slides the plate about 27 cm north-west by its near rim, lets go and walks off; the robot then lowers the garlic where the plate was. Her push must end while the robot still holds the garlic.",
+  "act": {"from_s": 18.2, "to_s": 20.8},
+  "anchor": {"object": "appetizer_plate"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "appetizer_plate"}},
+  "watch": ["vegetable", "meat", "cheese"],
+  "approach_when": {"was_grasped": "vegetable"},
+  "act_when": {
+    "all": [
+      {"grasped": "vegetable"},
+      {"near": ["vegetable", "appetizer_plate"], "within_m": 0.3, "above_m": 0.5}
+    ]
+  },
+  "cancel_when": {"released": "vegetable"},
+  "monitors": {
+    "garlic_over_plate": {
+      "all": [
+        {"grasped": "vegetable"},
+        {
+          "near": ["vegetable", "appetizer_plate"],
+          "within_m": 0.3,
+          "above_m": 0.5
+        }
+      ]
+    },
+    "garlic_grasped": {"grasped": "vegetable"},
+    "garlic_released": {"released": "vegetable"},
+    "base_at_plate": {"robot_near": {"start_of": "appetizer_plate"}, "part": "base", "within_m": 1.0}
+  },
+  "valid": {"type": "held_through", "object": "vegetable"}
+}

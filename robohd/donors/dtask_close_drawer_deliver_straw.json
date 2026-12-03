@@ -1,0 +1,18 @@
+{
+  "task": "DeliverStraw",
+  "split": "target",
+  "episode": 1,
+  "doors": [
+    {
+      "joint": "stack_2_main_group_3_slidejoint",
+      "handle": "stack_2_main_group_3_door_handle",
+      "hand": "right",
+      "contact_s": [[12.35, 12.8, "close"]],
+      "drawer": true,
+      "drive": "time",
+      "closed_qpos": 0.0,
+      "release_deg": 5.7,
+      "coast_s": 0.3
+    }
+  ]
+}

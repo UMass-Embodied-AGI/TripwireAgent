@@ -1,0 +1,6 @@
+{
+  "task": "PlateStoreDinner",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "plate_joint0", "hand": "right", "grab_s": 7.75, "release_s": 8.2}]
+}

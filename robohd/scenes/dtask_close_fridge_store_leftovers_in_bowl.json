@@ -1,0 +1,27 @@
+{
+  "name": "dtask_close_fridge_store_leftovers_in_bowl",
+  "task": "StoreLeftoversInBowl",
+  "category": "task_state",
+  "description": "A person waits beside the open fridge, west of its left door. When the robot picks up the filled bowl (grasped, or the bowl moved 5 cm) she shoves the fridge's left door shut with her right hand and walks off, well before the robot brings the bowl to the fridge (the task's open-fridge prerequisite is undone; the robot itself uses the fridge, so the 'before' rule with a 1.5 s margin applies). The robot reaching the fridge is its gripper within 0.85 m of the fridge's default site after it has picked up the bowl.",
+  "act": {"from_s": 29.6, "to_s": 31.2},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["vegetable", "chicken_drumstick", "bowl"],
+  "start_waiting": true,
+  "act_when": {"any": [{"was_grasped": "bowl"}, {"moved": "bowl", "m": 0.05}]},
+  "monitors": {
+    "bowl_picked": {"any": [{"was_grasped": "bowl"}, {"moved": "bowl", "m": 0.05}]},
+    "bowl_grasped": {"grasped": "bowl"},
+    "gripper_at_fridge": {
+      "all": [
+        {"any": [{"was_grasped": "bowl"}, {"moved": "bowl", "m": 0.05}]},
+        {
+          "robot_near": {"site": "fridge_main_group_default_site"},
+          "within_m": 0.85
+        }
+      ]
+    },
+    "bowl_released": {"released": "bowl"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5}
+}

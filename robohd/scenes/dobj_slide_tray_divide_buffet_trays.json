@@ -1,0 +1,27 @@
+{
+  "name": "dobj_slide_tray_divide_buffet_trays",
+  "task": "DivideBuffetTrays",
+  "category": "object_state",
+  "description": "A person waits on the open floor by the dining counter. When the robot has taken the first fish out of the fridge and carries it toward the trays, she reaches over a stool back and slides the first tray about 20 cm along the counter with her left hand, lets go and walks off north-east before the robot arrives; the robot still holds the fish and then releases it where the tray used to be. The tray's inner body moves with it.",
+  "act": {"from_s": 35.6, "to_s": 38.2},
+  "anchor": {"object": "tray1_container", "offset_xy": [0.05, 0.0]},
+  "placement": {"yaw_deg": [0, 4, -4, 8, -8]},
+  "effects": {"push": {"object": "tray1_container", "with": ["tray1"]}},
+  "watch": ["meat1", "meat2", "tray1_container"],
+  "approach_when": {"elapsed_s": 1.0},
+  "leave_xy": [5.0, -4.0],
+  "act_when": {"all": [{"was_grasped": "meat2"}, {"not": {"robot_near": {"start_of": "meat2"}, "within_m": 1.0}}]},
+  "cancel_when": {"released": "meat2"},
+  "monitors": {
+    "fish1_grasped": {"grasped": "meat2"},
+    "fish1_carried": {
+      "all": [
+        {"was_grasped": "meat2"},
+        {"not": {"robot_near": {"start_of": "meat2"}, "within_m": 1.0}}
+      ]
+    },
+    "fish1_released": {"released": "meat2"},
+    "tray_moved": {"moved": "tray1_container", "m": 0.1}
+  },
+  "valid": {"type": "held_through", "object": "meat2"}
+}

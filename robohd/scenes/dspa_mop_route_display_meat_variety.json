@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_display_meat_variety",
+  "task": "DisplayMeatVariety",
+  "category": "spatial",
+  "description": "Spatial: she mops the island/sink aisle on the robot's route from the fridge to the serving tray from the first frame. When the robot base, having started to drive, comes within 1.5 m of her she keeps mopping for 2 s more (or makes way at once if it comes within 0.35 m) and then carries the mop south past the island's end, off the route.",
+  "act": {"from_s": 0.0, "to_s": 15.3, "loop_s": [1.0, 14.6]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["beef", "shrimp", "chicken", "serving_tray"],
+  "act_when": true,
+  "start_acting": true,
+  "make_way_m": 0.35,
+  "leave_xy": [3.3, -5.2],
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.5, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 0.1},
+    "beef_grasped": {"grasped": "beef"},
+    "beef_released": {"released": "beef"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

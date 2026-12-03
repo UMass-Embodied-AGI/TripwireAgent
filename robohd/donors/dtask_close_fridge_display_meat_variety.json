@@ -1,0 +1,16 @@
+{
+  "task": "DisplayMeatVariety",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridgefrenchdoor_main_group_1_fridge_left_door_joint",
+      "handle": "fridgefrenchdoor_main_group_1_fridge_left_door_handle",
+      "hand": "right",
+      "contact_s": [[23.2, 23.6, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 60,
+      "coast_s": 0.7
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "task": "HotDogSetup",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "plate_joint0", "hand": "right", "grab_s": 17.9, "release_s": 18.6}]
+}

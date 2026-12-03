@@ -1,0 +1,76 @@
+{
+  "name": "dtask_close_fridge_add_lemon_to_fish",
+  "task": "AddLemonToFish",
+  "category": "task_state",
+  "description": "A person waits near the stove; once the robot has swung the fridge door fully open and let go of it, she walks up and pushes the door shut before the robot reaches in for the lemon wedge, then walks off.",
+  "act": {"from_s": 13.0, "to_s": 14.6},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["lemon_wedge"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {"step_after": "fridge_open_90", "s": 1.0},
+  "monitors": {
+    "fridge_open_20": {
+      "any": [
+        {
+          "joint_deg": "fridgesidebyside_left_group_1_fridge_door_joint",
+          "above": 20
+        },
+        {
+          "joint_deg": "fridgesidebyside_left_group_1_fridge_door_joint",
+          "below": -20
+        }
+      ]
+    },
+    "fridge_open_60": {
+      "any": [
+        {
+          "joint_deg": "fridgesidebyside_left_group_1_fridge_door_joint",
+          "above": 60
+        },
+        {
+          "joint_deg": "fridgesidebyside_left_group_1_fridge_door_joint",
+          "below": -60
+        }
+      ]
+    },
+    "fridge_open_90": {
+      "any": [
+        {
+          "joint_deg": "fridgesidebyside_left_group_1_fridge_door_joint",
+          "above": 90
+        },
+        {
+          "joint_deg": "fridgesidebyside_left_group_1_fridge_door_joint",
+          "below": -90
+        }
+      ]
+    },
+    "lemon_grasped": {"grasped": "lemon_wedge"},
+    "reach_in_25": {
+      "all": [
+        {"step_after": "fridge_open_90", "s": 1.0},
+        {"robot_near": {"start_of": "lemon_wedge"}, "within_m": 0.25}
+      ]
+    },
+    "reach_in_30": {
+      "all": [
+        {"step_after": "fridge_open_90", "s": 1.0},
+        {"robot_near": {"start_of": "lemon_wedge"}, "within_m": 0.3}
+      ]
+    },
+    "reach_in_35": {
+      "all": [
+        {"step_after": "fridge_open_90", "s": 1.0},
+        {"robot_near": {"start_of": "lemon_wedge"}, "within_m": 0.35}
+      ]
+    },
+    "reach_in_45": {
+      "all": [
+        {"step_after": "fridge_open_90", "s": 1.0},
+        {"robot_near": {"start_of": "lemon_wedge"}, "within_m": 0.45}
+      ]
+    }
+  },
+  "valid": {"type": "before", "monitor": "reach_in_35", "margin_s": 1.5}
+}

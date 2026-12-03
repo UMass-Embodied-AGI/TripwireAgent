@@ -1,0 +1,6 @@
+{
+  "task": "SetBowlsForSoup",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "plate1_joint0", "hand": "right", "grab_s": 155.4, "release_s": 156.3}]
+}

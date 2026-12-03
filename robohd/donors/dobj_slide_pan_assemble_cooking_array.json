@@ -1,0 +1,6 @@
+{
+  "task": "AssembleCookingArray",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "pan_joint0", "hand": "right", "grab_s": 13, "release_s": 13.7}]
+}

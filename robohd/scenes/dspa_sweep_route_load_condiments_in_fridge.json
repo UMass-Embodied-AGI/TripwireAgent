@@ -1,0 +1,24 @@
+{
+  "name": "dspa_sweep_route_load_condiments_in_fridge",
+  "task": "LoadCondimentsInFridge",
+  "category": "spatial",
+  "description": "A person sweeps the floor between the fridge and the sink corner, on the robot's route from the fridge to the counter where the ketchups stand; she keeps sweeping until the robot, once under way, has had its base within 1.5 m of her for 3 s, then stops and walks off carrying the broom.",
+  "act": {"from_s": 5.6, "to_s": 19.0, "loop_s": [6.0, 13.1]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["condiment1", "condiment2"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_moved_m": 0.3},
+        {"robot_near": "person", "within_m": 1.5, "part": "base"}
+      ]
+    },
+    "ketchup1_grasped": {"grasped": "condiment1"},
+    "robot_moving": {"robot_moved_m": 0.1}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

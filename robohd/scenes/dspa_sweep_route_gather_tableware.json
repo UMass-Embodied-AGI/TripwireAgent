@@ -1,0 +1,21 @@
+{
+  "name": "dspa_sweep_route_gather_tableware",
+  "task": "GatherTableware",
+  "category": "spatial",
+  "description": "A person sweeps the middle of the galley aisle on the robot's route from the wall cabinet where it starts to the corner cabinet with the third glass; she keeps sweeping until the robot's base has been within 1.5 m of her for 3 s (or the robot comes within 0.35 m of her, then she makes way at once), then stops and walks off to the side of the aisle by the sink, carrying the broom.",
+  "act": {"from_s": 0.5, "to_s": 11.0, "loop_s": [2.35, 8.6]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["glass3"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.5, "part": "base"},
+    "glass3_grasped": {"grasped": "glass3"},
+    "robot_moving": {"robot_moved_m": 0.1}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true,
+  "leave_xy": [0.95, -1.75],
+  "make_way_m": 0.35
+}

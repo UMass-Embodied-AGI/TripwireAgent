@@ -1,0 +1,103 @@
+{
+  "name": "dobj_pull_tupperware_store_dumplings",
+  "task": "StoreDumplings",
+  "category": "object_state",
+  "description": "A person waits at the island's east end. As the robot carries a dumpling over the empty tupperware container, she leans in, takes the container's near rim and pulls it about 20 cm toward her along the counter, letting go before the robot releases the dumpling; then she waits with her arms crossed.",
+  "act": {"from_s": 3.3, "to_s": 5.3},
+  "anchor": {"object": "tupperware2"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "tupperware2"}},
+  "watch": ["dumpling1", "dumpling2", "dumpling3", "dumpling4", "tupperware1", "tupperware2"],
+  "start_waiting": true,
+  "act_when": {
+    "any": [
+      {"all": [{"grasped": "dumpling1"}, {"near": ["dumpling1", "tupperware2"], "within_m": 0.6}]},
+      {"all": [{"grasped": "dumpling2"}, {"near": ["dumpling2", "tupperware2"], "within_m": 0.6}]},
+      {"all": [{"grasped": "dumpling3"}, {"near": ["dumpling3", "tupperware2"], "within_m": 0.6}]},
+      {"all": [{"grasped": "dumpling4"}, {"near": ["dumpling4", "tupperware2"], "within_m": 0.6}]}
+    ]
+  },
+  "cancel_when": {
+    "any": [
+      {"released": "dumpling1"},
+      {"released": "dumpling2"},
+      {"released": "dumpling3"},
+      {"released": "dumpling4"}
+    ]
+  },
+  "monitors": {
+    "dumpling_over_container": {
+      "any": [
+        {
+          "all": [
+            {"grasped": "dumpling1"},
+            {
+              "near": ["dumpling1", "tupperware2"],
+              "within_m": 0.6
+            }
+          ]
+        },
+        {
+          "all": [
+            {"grasped": "dumpling2"},
+            {
+              "near": ["dumpling2", "tupperware2"],
+              "within_m": 0.6
+            }
+          ]
+        },
+        {
+          "all": [
+            {"grasped": "dumpling3"},
+            {
+              "near": ["dumpling3", "tupperware2"],
+              "within_m": 0.6
+            }
+          ]
+        },
+        {
+          "all": [
+            {"grasped": "dumpling4"},
+            {
+              "near": ["dumpling4", "tupperware2"],
+              "within_m": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    "container_moved": {"moved": "tupperware2", "m": 0.1},
+    "dumpling1_released": {"released": "dumpling1"},
+    "dumpling2_released": {"released": "dumpling2"},
+    "dumpling3_released": {"released": "dumpling3"},
+    "dumpling4_released": {"released": "dumpling4"}
+  },
+  "valid": {"type": "held_through", "object": "dumpling2"}
+}

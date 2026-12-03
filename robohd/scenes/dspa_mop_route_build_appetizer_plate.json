@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_build_appetizer_plate",
+  "task": "BuildAppetizerPlate",
+  "category": "spatial",
+  "description": "A person mops the aisle floor between the fridge and the dining counter, on the robot's route, from the first frame. The robot starts about 1.7 m from her at the fridge, so 'close' means its base within 1 m of her after it has driven at least 0.3 m (it carries the garlic to the plate). Two seconds after that she stops and carries the mop north-east to the open floor by the dishwasher, off the route the robot drives back and forth on; if its body comes within 0.35 m of hers first she makes way at once.",
+  "act": {"from_s": 0.0, "to_s": 14.0, "loop_s": [1.0, 7.3]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["vegetable", "meat", "cheese"],
+  "act_when": true,
+  "start_acting": true,
+  "make_way_m": 0.35,
+  "leave_xy": [2.6, -1.15],
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.0, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 0.1},
+    "garlic_grasped": {"grasped": "vegetable"},
+    "garlic_released": {"released": "vegetable"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

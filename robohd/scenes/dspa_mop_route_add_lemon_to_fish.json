@@ -1,0 +1,20 @@
+{
+  "name": "dspa_mop_route_add_lemon_to_fish",
+  "task": "AddLemonToFish",
+  "category": "spatial",
+  "description": "A person mops the open floor at the south-east corner of the island, on the robot's route from the fridge to the plate, from the start; she keeps mopping until the robot's base has been within 1 m of her for 2 s, then finishes the stroke and walks off east carrying the mop.",
+  "act": {"from_s": 22.0, "to_s": 37.0, "loop_s": [22.6, 30.2]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["lemon_wedge"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "base_1p5m": {"robot_near": "person", "within_m": 1.5, "part": "base"},
+    "lemon_grasped": {"grasped": "lemon_wedge"},
+    "lemon_released": {"released": "lemon_wedge"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

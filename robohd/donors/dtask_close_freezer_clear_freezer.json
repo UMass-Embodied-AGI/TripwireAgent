@@ -1,0 +1,16 @@
+{
+  "task": "ClearFreezer",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridgesidebyside_main_group_1_freezer_door_joint",
+      "handle": "fridgesidebyside_main_group_1_freezer_door_handle",
+      "hand": "right",
+      "contact_s": [[29.25, 29.6, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 72,
+      "coast_s": 0.8
+    }
+  ]
+}

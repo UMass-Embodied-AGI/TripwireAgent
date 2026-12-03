@@ -1,0 +1,9 @@
+{
+  "task": "AddLemonToFish",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [
+    {"joint": "fish_container_joint0", "hand": "right", "grab_s": 32.7, "release_s": 33.2},
+    {"joint": "fish_joint0", "hand": "right", "grab_s": 32.7, "release_s": 33.2}
+  ]
+}

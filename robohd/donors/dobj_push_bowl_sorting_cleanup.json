@@ -1,0 +1,6 @@
+{
+  "task": "SortingCleanup",
+  "split": "pretrain",
+  "episode": 4,
+  "task_objects": [{"joint": "bowl_joint0", "hand": "right", "grab_s": 30.9, "release_s": 31.65}]
+}

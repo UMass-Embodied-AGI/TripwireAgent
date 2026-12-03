@@ -1,0 +1,6 @@
+{
+  "task": "MultistepSteaming",
+  "split": "pretrain",
+  "episode": 1,
+  "task_objects": [{"joint": "pot_joint0", "hand": "right", "grab_s": 73.83, "release_s": 74.58}]
+}

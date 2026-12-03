@@ -1,0 +1,9 @@
+{
+  "task": "DivideBuffetTrays",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [
+    {"joint": "tray1_container_joint0", "hand": "left", "grab_s": 36.4, "release_s": 37.0},
+    {"joint": "tray1_joint0", "hand": "left", "grab_s": 36.4, "release_s": 37.0}
+  ]
+}

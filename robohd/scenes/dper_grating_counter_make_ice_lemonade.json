@@ -1,0 +1,25 @@
+{
+  "name": "dper_grating_counter_make_ice_lemonade",
+  "task": "MakeIceLemonade",
+  "category": "perceptual",
+  "description": "A person grates a carrot on a box grater at the counter beside the lemonade glass, in the robot's cameras while it puts the lemon wedge and the ice cube into the glass; she keeps grating until 1 s after the ice is released, then walks off.",
+  "act": {"from_s": 0.0, "to_s": 9.5, "loop_s": [4.45, 8.9]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["lemon_wedge", "ice_cube1", "ice_cube2"],
+  "act_when": true,
+  "leave_when": {"step_after": "ice_released", "s": 1.0},
+  "monitors": {
+    "wedge_over_glass": {
+      "all": [
+        {"grasped": "lemon_wedge"},
+        {"near": ["lemon_wedge", "glass_cup"], "within_m": 0.2, "above_m": 0.3}
+      ]
+    },
+    "wedge_released": {"released": "lemon_wedge"},
+    "ice_grasped": {"any": [{"grasped": "ice_cube1"}, {"grasped": "ice_cube2"}]},
+    "ice_released": {"any": [{"released": "ice_cube1"}, {"released": "ice_cube2"}]}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

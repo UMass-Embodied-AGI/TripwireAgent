@@ -1,0 +1,52 @@
+{
+  "name": "dobj_pull_board_set_up_cutting_station",
+  "task": "SetUpCuttingStation",
+  "category": "object_state",
+  "description": "A person waits at the west end of the island from the start; when the robot holds the knife over the cutting board she pulls the board about 20 cm toward herself and lets go before the knife is released (the robot must follow the board).",
+  "act": {"from_s": 20.8, "to_s": 22.6},
+  "anchor": {"object": "receptacle"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "receptacle"}},
+  "watch": ["knife", "meat"],
+  "start_waiting": true,
+  "act_when": {"all": [{"grasped": "knife"}, {"near": ["knife", "receptacle"], "within_m": 0.6, "above_m": 0.45}]},
+  "cancel_when": {"released": "knife"},
+  "monitors": {
+    "knife_over_board": {
+      "all": [
+        {"grasped": "knife"},
+        {"near": ["knife", "receptacle"], "within_m": 0.6, "above_m": 0.45}
+      ]
+    },
+    "knife_grasped": {"grasped": "knife"},
+    "knife_released": {"released": "knife"}
+  },
+  "valid": {"type": "held_through", "object": "knife"}
+}

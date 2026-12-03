@@ -1,0 +1,17 @@
+{
+  "task": "PlateStoreDinner",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridgefrenchdoor_right_group_1_fridge_right_door_joint",
+      "handle": "fridgefrenchdoor_right_group_1_fridge_right_door_handle_main",
+      "hand": "right",
+      "contact_s": [[61.55, 62.2, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 20,
+      "coast_s": 0.4,
+      "drive": "time"
+    }
+  ]
+}

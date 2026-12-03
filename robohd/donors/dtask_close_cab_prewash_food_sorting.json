@@ -1,0 +1,16 @@
+{
+  "task": "PrewashFoodSorting",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "hingecabinet_2_main_group_1_leftdoorhinge",
+      "handle": "hingecabinet_2_main_group_1_left_door_handle",
+      "hand": "right",
+      "contact_s": [[29.7, 30.3, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 35,
+      "coast_s": 0.5
+    }
+  ]
+}

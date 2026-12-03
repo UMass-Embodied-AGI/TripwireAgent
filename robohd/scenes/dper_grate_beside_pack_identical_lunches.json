@@ -1,0 +1,25 @@
+{
+  "name": "dper_grate_beside_pack_identical_lunches",
+  "task": "PackIdenticalLunches",
+  "category": "perceptual",
+  "description": "A person walks to the counter right beside the two tupperware after the robot has packed the first drumstick, and grates a carrot on a box grater there, in the robot's cameras while it brings the second drumstick and the first eggplant and puts them in the tupperware next to her; she walks off after the eggplant is placed.",
+  "act": {"from_s": 0.5, "to_s": 7.0, "loop_s": [2.0, 6.0]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["meat0", "meat1", "vegetable1"],
+  "approach_when": {"released": "meat0"},
+  "act_when": {"was_grasped": "meat1"},
+  "leave_when": {"step_after": "eggplant_released", "s": 2.0},
+  "monitors": {
+    "meat1_over_tupperware": {
+      "all": [
+        {"grasped": "meat1"},
+        {"near": ["meat1", "tupperware0"], "within_m": 0.35}
+      ]
+    },
+    "meat1_released": {"released": "meat1"},
+    "eggplant_released": {"released": "vegetable1"},
+    "meat0_released": {"released": "meat0"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0}
+}

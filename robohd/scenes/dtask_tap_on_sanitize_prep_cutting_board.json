@@ -1,0 +1,29 @@
+{
+  "name": "dtask_tap_on_sanitize_prep_cutting_board",
+  "task": "SanitizePrepCuttingBoard",
+  "category": "task_state",
+  "description": "A person waits with her arms crossed on the open floor south-west of the sink; once the robot has driven over to the sink for the dish brush she walks up beside it, leans over and pushes the tap lever on while the robot reaches for the brush beside the sink (the robot never uses the tap: a `during` change of a fixed asset at the spot where it works, in view), stays a moment watching the water run beside the brush, then walks off south.",
+  "act": {"from_s": 26.6, "to_s": 35.8},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["spray", "dish_brush"],
+  "start_waiting": true,
+  "approach_when": {"all": [{"was_grasped": "spray"}, {"released": "spray"}]},
+  "act_when": {
+    "all": [
+      {"was_grasped": "spray"},
+      {"released": "spray"},
+      {"robot_near": {"start_of": "dish_brush"}, "within_m": 0.6, "part": "base"}
+    ]
+  },
+  "monitors": {
+    "spray_released": {"all": [{"was_grasped": "spray"}, {"released": "spray"}]},
+    "base_at_sink": {"robot_near": {"start_of": "dish_brush"}, "within_m": 0.6, "part": "base"},
+    "gripper_at_brush": {"robot_near": {"start_of": "dish_brush"}, "within_m": 0.12},
+    "brush_grasped": {"grasped": "dish_brush"},
+    "brush_moved": {"moved": "dish_brush", "m": 0.05},
+    "tap_on": {"joint_deg": "sink_1_main_group_handle_joint", "above": 10}
+  },
+  "valid": {"type": "during", "monitor": "gripper_at_brush"},
+  "leave_xy": [1.28, -1.55]
+}

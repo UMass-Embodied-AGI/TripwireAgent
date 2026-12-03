@@ -1,0 +1,20 @@
+{
+  "name": "dspa_mop_route_retrieve_meat",
+  "task": "RetrieveMeat",
+  "category": "spatial",
+  "description": "From the start a person mops the aisle between the island and the back counter, on the robot's route from the fridge to the cutting board; she keeps mopping until the robot's base has been within 1 m of her for 2 s (or it comes within 0.5 m of her body), then stops and walks off carrying the mop.",
+  "act": {"from_s": 15.87, "to_s": 34.5, "loop_s": [15.87, 23.6]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["meat"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "meat_grasped": {"grasped": "meat"},
+    "robot_moving": {"robot_moved_m": 0.1},
+    "meat_released": {"released": "meat"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

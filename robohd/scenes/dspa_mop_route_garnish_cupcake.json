@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_garnish_cupcake",
+  "task": "GarnishCupcake",
+  "category": "spatial",
+  "description": "From the start a person mops the open floor north of the island, on the robot's route from the cabinet over the sink (where it takes the cinnamon) round the island to the dining side; she keeps mopping until the base has moved off its start spot (0.3 m) and come within 0.8 m of her for 2 s (or any robot part comes within 0.15 m of her body), then stops and carries the mop east, back the way the robot came, away from its route on to the dining side.",
+  "act": {"from_s": 0.3, "to_s": 16.5, "loop_s": [4.6, 8.7]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["cinnamon", "chocolate"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "make_way_m": 0.15,
+  "leave_xy": [2.9, -1.45],
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_moved_m": 0.3},
+        {"robot_near": "person", "within_m": 0.8, "part": "base"}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 0.3},
+    "cinnamon_grasped": {"grasped": "cinnamon"},
+    "cinnamon_released": {"all": [{"was_grasped": "cinnamon"}, {"released": "cinnamon"}]}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

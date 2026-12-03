@@ -1,0 +1,6 @@
+{
+  "task": "SetupButterPlate",
+  "split": "pretrain",
+  "episode": 1,
+  "task_objects": [{"joint": "plate_joint0", "hand": "right", "grab_s": 28.9, "release_s": 29.7}]
+}

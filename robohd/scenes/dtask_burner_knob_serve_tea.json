@@ -1,0 +1,21 @@
+{
+  "name": "dtask_burner_knob_serve_tea",
+  "task": "ServeTea",
+  "category": "task_state",
+  "description": "A person stands with her arms folded just right of the robot, in front of the counter beside the stove, from the first frame; once the robot's gripper has come within 0.2 m of the cup of tea in the open microwave above the stove she leans in and turns the stove's front-right burner knob on, right under the robot's arm (the robot never uses the stove; the episode is valid when the robot takes the cup during her act), then folds her arms and walks off to the corner by the fridge, away from the robot's route.",
+  "act": {"from_s": 4.0, "to_s": 8.0},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["teacup"],
+  "start_waiting": true,
+  "act_when": {"robot_near": {"start_of": "teacup"}, "within_m": 0.2},
+  "monitors": {
+    "gripper_near_cup": {"robot_near": {"start_of": "teacup"}, "within_m": 0.2},
+    "cup_taken": {"any": [{"grasped": "teacup"}, {"moved": "teacup", "m": 0.03}]},
+    "teacup_grasped": {"grasped": "teacup"},
+    "burner_on": {"joint_deg": "stove_main_group_knob_front_right_joint", "above": 20},
+    "robot_moving": {"robot_moved_m": 0.3}
+  },
+  "valid": {"type": "during", "monitor": "cup_taken"},
+  "leave_xy": [4.5, -1.2]
+}

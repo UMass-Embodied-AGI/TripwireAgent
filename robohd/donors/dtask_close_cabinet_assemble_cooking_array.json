@@ -1,0 +1,16 @@
+{
+  "task": "AssembleCookingArray",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "hingecabinet_1_right_group_1_rightdoorhinge",
+      "handle": "hingecabinet_1_right_group_1_right_door_handle_g1",
+      "hand": "right",
+      "contact_s": [[23, 23.8, "close"]],
+      "closed_qpos": 0,
+      "release_deg": 50,
+      "coast_s": 0.4
+    }
+  ]
+}

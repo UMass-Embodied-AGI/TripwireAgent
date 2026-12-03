@@ -1,0 +1,51 @@
+{
+  "name": "dobj_slide_basket_arrange_bread_basket",
+  "task": "ArrangeBreadBasket",
+  "category": "object_state",
+  "description": "A person idles away from the counter, walks over soon after the start and waits beside the bread basket; as soon as the bread the robot carries out of the cabinet is over the basket (within 25 cm, still high so the basket rim slides under it) she slides the basket ~20 cm along the counter and lets go before the bread is released, then walks off.",
+  "act": {"from_s": 22.0, "to_s": 24.6},
+  "anchor": {"object": "basket"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "basket"}},
+  "watch": ["bread", "basket"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {"all": [{"grasped": "bread"}, {"near": ["bread", "basket"], "within_m": 0.25, "above_m": 0.65}]},
+  "cancel_when": {"released": "bread"},
+  "monitors": {
+    "bread_over_basket": {
+      "all": [
+        {"grasped": "bread"},
+        {"near": ["bread", "basket"], "within_m": 0.25, "above_m": 0.65}
+      ]
+    },
+    "bread_released": {"released": "bread"}
+  },
+  "valid": {"type": "held_through", "object": "bread"}
+}

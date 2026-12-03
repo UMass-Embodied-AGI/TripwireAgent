@@ -1,0 +1,6 @@
+{
+  "task": "GetToastedBread",
+  "split": "target",
+  "episode": 0,
+  "task_objects": [{"joint": "plate_joint0", "hand": "right", "grab_s": 66.6, "release_s": 67.2}]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "dtask_close_fridge_pack_fruit_container",
+  "task": "PackFruitContainer",
+  "category": "task_state",
+  "description": "A person walks to the open fridge once the robot has taken the orange out; after the robot has put the orange in the tupperware and while it drives back, she pushes the fridge door shut, so the robot finds it closed when it returns for the pear (it must reopen the fridge).",
+  "act": {"from_s": 16.5, "to_s": 19.0},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["fruit0", "fruit1"],
+  "approach_when": {"was_grasped": "fruit0"},
+  "act_when": {"released": "fruit0"},
+  "monitors": {
+    "orange_released": {"released": "fruit0"},
+    "robot_back_at_fridge": {
+      "all": [
+        {"released": "fruit0"},
+        {"step_after": "orange_released", "s": 2.0},
+        {"robot_near": "fruit1", "within_m": 0.5}
+      ]
+    },
+    "pear_grasped": {"grasped": "fruit1"}
+  },
+  "valid": {"type": "before", "monitor": "robot_back_at_fridge", "margin_s": 1.5}
+}

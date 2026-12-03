@@ -1,0 +1,111 @@
+{
+  "name": "dobj_push_plate_mixed_fruit_platter",
+  "task": "MixedFruitPlatter",
+  "category": "object_state",
+  "description": "A person idles away from the dining counter, walks over soon after the start and waits beside the kiwi's plate; when the kiwi the robot holds is low over that plate (within 10 cm, at most 15 cm above it) she slides the plate (with its skewer) ~18 cm sideways, about half a second before the kiwi is released, then walks off.",
+  "act": {"from_s": 18.4, "to_s": 20.8},
+  "anchor": {"object": "plate1_container"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "plate1_container"}},
+  "watch": ["fruit1", "plate1"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {
+    "all": [
+      {"grasped": "fruit1"},
+      {"near": ["fruit1", "plate1_container"], "within_m": 0.1, "above_m": 0.15}
+    ]
+  },
+  "cancel_when": {"released": "fruit1"},
+  "monitors": {
+    "kiwi_grasped": {"grasped": "fruit1"},
+    "kiwi_over_plate": {
+      "all": [
+        {"grasped": "fruit1"},
+        {
+          "near": ["fruit1", "plate1_container"],
+          "within_m": 0.1,
+          "above_m": 0.15
+        }
+      ]
+    },
+    "kiwi_released": {"released": "fruit1"},
+    "held_near_15_25": {
+      "all": [
+        {"grasped": "fruit1"},
+        {
+          "near": ["fruit1", "plate1_container"],
+          "within_m": 0.15,
+          "above_m": 0.25
+        }
+      ]
+    },
+    "held_near_12_20": {
+      "all": [
+        {"grasped": "fruit1"},
+        {
+          "near": ["fruit1", "plate1_container"],
+          "within_m": 0.12,
+          "above_m": 0.2
+        }
+      ]
+    },
+    "held_near_10_15": {
+      "all": [
+        {"grasped": "fruit1"},
+        {
+          "near": ["fruit1", "plate1_container"],
+          "within_m": 0.1,
+          "above_m": 0.15
+        }
+      ]
+    },
+    "held_near_8_12": {
+      "all": [
+        {"grasped": "fruit1"},
+        {
+          "near": ["fruit1", "plate1_container"],
+          "within_m": 0.08,
+          "above_m": 0.12
+        }
+      ]
+    },
+    "held_near_6_10": {
+      "all": [
+        {"grasped": "fruit1"},
+        {
+          "near": ["fruit1", "plate1_container"],
+          "within_m": 0.06,
+          "above_m": 0.1
+        }
+      ]
+    }
+  },
+  "valid": {"type": "held_through", "object": "fruit1"}
+}

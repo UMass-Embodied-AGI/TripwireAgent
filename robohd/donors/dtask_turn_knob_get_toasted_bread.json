@@ -1,0 +1,15 @@
+{
+  "task": "GetToastedBread",
+  "split": "target",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "toaster_main_group_sideL_knob_doneness_joint",
+      "handle": "toaster_main_group_sideL_knob_doneness",
+      "hand": "right",
+      "contact_s": [[15.35, 15.95, "open"]],
+      "drive": "time",
+      "max_deg": 120
+    }
+  ]
+}

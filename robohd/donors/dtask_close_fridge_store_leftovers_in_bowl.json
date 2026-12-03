@@ -1,0 +1,16 @@
+{
+  "task": "StoreLeftoversInBowl",
+  "split": "target",
+  "episode": 1,
+  "doors": [
+    {
+      "joint": "fridge_main_group_fridge_left_door_joint",
+      "handle": "fridge_main_group_fridge_left_door_handle",
+      "hand": "right",
+      "contact_s": [[30.3, 30.62, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 60,
+      "coast_s": 0.7
+    }
+  ]
+}

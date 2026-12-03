@@ -1,0 +1,40 @@
+{
+  "name": "dtask_close_fridge_retrieve_meat",
+  "task": "RetrieveMeat",
+  "category": "task_state",
+  "description": "A person stands beside the open fridge, north of its door; as soon as the robot starts its reach for the meat (its gripper opens or its arm starts to move) she shoves the fridge door shut with her right hand, before the gripper reaches into the fridge for the meat (the task's open-fridge prerequisite is undone), then walks off. The robot reaching the fridge is the gripper within 38 cm of the meat's start.",
+  "act": {"from_s": 0.0, "to_s": 2.3},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["meat"],
+  "start_waiting": true,
+  "act_when": {
+    "any": [
+      {"joint_qpos": "gripper0_right_finger_joint1", "above": 0.03},
+      {"joint_deg": "robot0_joint1", "above": 3},
+      {"joint_deg": "robot0_joint1", "below": -3},
+      {"joint_deg": "robot0_joint2", "above": 3},
+      {"joint_deg": "robot0_joint2", "below": -3},
+      {"robot_near": {"start_of": "meat"}, "within_m": 0.5}
+    ]
+  },
+  "monitors": {
+    "gripper_at_fridge": {"robot_near": {"start_of": "meat"}, "within_m": 0.38},
+    "gripper_open": {"joint_qpos": "gripper0_right_finger_joint1", "above": 0.03},
+    "arm_j1_3": {
+      "any": [
+        {"joint_deg": "robot0_joint1", "above": 3},
+        {"joint_deg": "robot0_joint1", "below": -3}
+      ]
+    },
+    "arm_j2_3": {
+      "any": [
+        {"joint_deg": "robot0_joint2", "above": 3},
+        {"joint_deg": "robot0_joint2", "below": -3}
+      ]
+    },
+    "gripper_050": {"robot_near": {"start_of": "meat"}, "within_m": 0.5},
+    "meat_grasped": {"grasped": "meat"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5}
+}

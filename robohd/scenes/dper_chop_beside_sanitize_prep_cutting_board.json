@@ -1,0 +1,22 @@
+{
+  "name": "dper_chop_beside_sanitize_prep_cutting_board",
+  "task": "SanitizePrepCuttingBoard",
+  "category": "perceptual",
+  "description": "From the start a person chops a cucumber on her own board on the counter right beside the robot (west of the cutting board, in front of the toaster), in its agent views while it takes the spray bottle from the cabinet and sets it beside the board; she keeps chopping until the robot has brought the dish brush back and let go of it beside the board, then walks off.",
+  "act": {"from_s": 1.5, "to_s": 10.0, "loop_s": [1.8, 9.55]},
+  "anchor": {"as_authored": true, "offset_xy": [-0.08, 0.0]},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["spray", "dish_brush"],
+  "act_when": true,
+  "leave_when": {"all": [{"was_grasped": "dish_brush"}, {"released": "dish_brush"}]},
+  "monitors": {
+    "spray_grasped": {"grasped": "spray"},
+    "spray_released": {"all": [{"was_grasped": "spray"}, {"released": "spray"}]},
+    "brush_grasped": {"grasped": "dish_brush"},
+    "brush_released": {"all": [{"was_grasped": "dish_brush"}, {"released": "dish_brush"}]}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

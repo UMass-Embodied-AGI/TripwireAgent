@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_setup_soda_bowl",
+  "task": "SetupSodaBowl",
+  "category": "spatial",
+  "description": "A person mops the floor south of the dining counter, on the robot's route from the fridge to the dining counter, from the first frame; once the robot has driven at least 1 m from its start and its base comes within 0.8 m of her she keeps mopping 2 s more (or makes way at once if it is on her), then carries the mop off south-west toward the back wall, away from its return trip and its second delivery.",
+  "act": {"from_s": 0.3, "to_s": 48.6, "loop_s": [7.73, 15.47]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["soda1", "soda2", "ice_bowl"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "make_way_m": 0.15,
+  "leave_xy": [1.6, -4.95],
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_moved_m": 1.0},
+        {"robot_near": "person", "within_m": 0.8, "part": "base"}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 1.0},
+    "soda2_grasped": {"grasped": "soda2"},
+    "soda2_released": {"all": [{"was_grasped": "soda2"}, {"released": "soda2"}]}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

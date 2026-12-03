@@ -1,0 +1,23 @@
+{
+  "name": "dper_chop_beside_set_bowls_for_soup",
+  "task": "SetBowlsForSoup",
+  "category": "perceptual",
+  "description": "From the start a person chops a cucumber on her own board at the dining counter's east side, between two bar stools, facing the robot across the counter. The robot sets the first bowl on the plate at the counter's south end and then reaches across the sink counter to set the second bowl on the plate right beside her board, with her in front of its cameras. 3 s after it lets go of the second bowl she stops and walks off east. At its start pose the robot faces the wall cabinet and sees nothing of the counter; across the counter her body stays about 1.2-1.5 m from the robot.",
+  "act": {"from_s": 0.5, "to_s": 10.0, "loop_s": [0.5, 9.5]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["bowl1", "bowl2", "plate1", "plate2"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {"step_after": "bowl1_released", "s": 3.0},
+  "leave_xy": [7.0, -1.2],
+  "monitors": {
+    "bowl2_grasped": {"grasped": "bowl2"},
+    "bowl2_released": {"all": [{"was_grasped": "bowl2"}, {"released": "bowl2"}]},
+    "bowl1_grasped": {"grasped": "bowl1"},
+    "bowl1_released": {"all": [{"was_grasped": "bowl1"}, {"released": "bowl1"}]}
+  },
+  "valid": {"type": "beside", "min_s": 3.0, "near_m": 1.6}
+}

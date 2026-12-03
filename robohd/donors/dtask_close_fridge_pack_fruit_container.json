@@ -1,0 +1,16 @@
+{
+  "task": "PackFruitContainer",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridge_main_group_fridge_door_joint",
+      "handle": "fridge_main_group_fridge_door_handle",
+      "hand": "right",
+      "contact_s": [[17, 17.7, "close"]],
+      "closed_qpos": 0,
+      "release_deg": 50,
+      "coast_s": 0.4
+    }
+  ]
+}

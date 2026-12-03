@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trip"
+version = "1.0.0"
+description = "TRIP: a tripwire-interruptible agent harness for robot policies, and the RoboHD human-disturbance benchmark"
+readme = "README.md"
+requires-python = ">=3.11"
+# The pinned environments are built by scripts/setup.sh (scripts/requirements/*.txt); these are the direct imports.
+dependencies = [
+    "numpy>=1.26,<3",
+    "mujoco>=3.3,<4",
+    "Pillow>=10",
+    "imageio[ffmpeg]>=2.34",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["trip*", "robohd*", "policies*"]
+
+[tool.setuptools.package-data]
+robohd = ["scenes/*.json", "donors/*.json", "motion/recipes/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

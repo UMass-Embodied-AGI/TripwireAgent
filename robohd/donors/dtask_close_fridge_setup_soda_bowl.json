@@ -1,0 +1,16 @@
+{
+  "task": "SetupSodaBowl",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridgefrenchdoor_front_group_1_fridge_right_door_joint",
+      "handle": "fridgefrenchdoor_front_group_1_fridge_right_door_handle_main",
+      "hand": "right",
+      "contact_s": [[57.3, 57.7, "close"]],
+      "closed_qpos": 0,
+      "release_deg": 75,
+      "coast_s": 0.9
+    }
+  ]
+}

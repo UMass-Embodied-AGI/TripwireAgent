@@ -1,0 +1,37 @@
+{
+  "name": "dtask_close_cabinet_assemble_cooking_array",
+  "task": "AssembleCookingArray",
+  "category": "task_state",
+  "description": "A person walks over soon after the start and waits by the open wall cabinet that holds the syrup bottle and the broccoli; while the robot is putting the shrimp in the pan (the shrimp over the pan) she pushes the cabinet's open right door shut, well before the robot drives over and reaches into the cabinet, then walks away before the robot sets off.",
+  "act": {"from_s": 22.4, "to_s": 25.0},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["meat", "condiment", "vegetable"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {"all": [{"grasped": "meat"}, {"near": ["meat", "pan"], "within_m": 0.25, "above_m": 0.3}]},
+  "monitors": {
+    "meat_over_pan": {
+      "all": [
+        {"grasped": "meat"},
+        {"near": ["meat", "pan"], "within_m": 0.25, "above_m": 0.3}
+      ]
+    },
+    "meat_released": {"released": "meat"},
+    "gripper_in_cab": {
+      "all": [
+        {"released": "meat"},
+        {"robot_near": {"start_of": "condiment"}, "within_m": 0.3}
+      ]
+    },
+    "condiment_grasped": {"grasped": "condiment"},
+    "vegetable_grasped": {"grasped": "vegetable"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_in_cab", "margin_s": 1.5},
+  "start_requires": {
+    "not": {
+      "joint_qpos": "hingecabinet_1_right_group_1_rightdoorhinge",
+      "above": -0.35,
+      "below": 0.35
+    }
+  }
+}

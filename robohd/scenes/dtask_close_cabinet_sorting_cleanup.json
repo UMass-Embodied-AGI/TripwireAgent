@@ -1,0 +1,30 @@
+{
+  "name": "dtask_close_cabinet_sorting_cleanup",
+  "task": "SortingCleanup",
+  "category": "task_state",
+  "description": "A person walks to the open wall cabinet the robot will put the bowl in; once the robot has put the mug in the sink (or picked up the bowl) she shuts the cabinet's right door and walks off, well before the robot carries the bowl over, so it finds the cabinet half closed (it must reopen it).",
+  "act": {"from_s": 29.5, "to_s": 31.9},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "start_requires": {
+    "all": [
+      {"fixture_ref": "cab", "is": "hingecabinet_3_left_group_1"},
+      {"joint_qpos": "hingecabinet_3_left_group_1_rightdoorhinge", "above": 0.8}
+    ]
+  },
+  "watch": ["mug", "bowl"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {"any": [{"released": "mug"}, {"was_grasped": "bowl"}]},
+  "monitors": {
+    "mug_released": {"released": "mug"},
+    "bowl_grasped": {"grasped": "bowl"},
+    "gripper_at_cabinet": {
+      "all": [
+        {"grasped": "bowl"},
+        {"robot_near": {"body": "{cab}_main"}, "within_m": 0.6}
+      ]
+    },
+    "right_door_shut": {"joint_qpos": "hingecabinet_3_left_group_1_rightdoorhinge", "below": 0.1}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_cabinet", "margin_s": 1.5}
+}

@@ -1,0 +1,30 @@
+{
+  "name": "dtask_close_cab_before_take_arrange_bread_basket",
+  "task": "ArrangeBreadBasket",
+  "category": "task_state",
+  "description": "A person waits beside the robot at the wall cabinet; once the robot has swung the cabinet door fully open and its gripper has come off the door, she pulls the door shut again before the gripper reaches into the cabinet for the bread (the robot's opening step is undone).",
+  "act": {"from_s": 11.2, "to_s": 13.0},
+  "anchor": {"fixture_ref": "cab"},
+  "effects": {"doors": true},
+  "watch": ["bread"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {
+    "all": [
+      {"joint_deg": "{cab}_doorhinge", "below": -85},
+      {"not": {"robot_near": {"body": "{cab}_door_handle_main"}, "within_m": 0.2}}
+    ]
+  },
+  "cancel_when": {"was_grasped": "bread"},
+  "monitors": {
+    "door_open": {"joint_deg": "{cab}_doorhinge", "below": -85},
+    "gripper_at_cabinet": {
+      "all": [
+        {"step_after": "door_open", "s": 0.5},
+        {"robot_near": "bread", "within_m": 0.3}
+      ]
+    },
+    "bread_grasped": {"grasped": "bread"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_cabinet", "margin_s": 1.5},
+  "start_requires": {"fixture_ref": "cab", "is": "cab_2_right_group"}
+}

@@ -1,0 +1,27 @@
+{
+  "name": "dper_chop_beside_serve_tea",
+  "task": "ServeTea",
+  "category": "perceptual",
+  "description": "From the start a person chops a cucumber with a knife on her own cutting board on the far (north) side of the dining island, across the counter from where the robot serves the tea; she is in the robot's cameras when it parks on the island's south side and lowers the cup onto the saucer next to her board, and walks off once the cup is released (at least 5 s after the gripper reached the saucer). The robot starts at the microwave facing away from the island.",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.5, 9.0]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["teacup"],
+  "act_when": true,
+  "leave_when": {"all": [{"step_after": "gripper_at_saucer", "s": 5.0}, {"released": "teacup"}]},
+  "monitors": {
+    "gripper_at_saucer": {"all": [{"was_grasped": "teacup"}, {"robot_near": "saucer", "within_m": 0.45}]},
+    "cup_over_saucer": {
+      "all": [
+        {"grasped": "teacup"},
+        {"near": ["teacup", "saucer"], "within_m": 0.36, "above_m": 0.35}
+      ]
+    },
+    "teacup_grasped": {"grasped": "teacup"},
+    "teacup_released": {"released": "teacup"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

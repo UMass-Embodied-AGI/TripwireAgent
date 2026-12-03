@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_sanitize_prep_cutting_board",
+  "task": "SanitizePrepCuttingBoard",
+  "category": "spatial",
+  "description": "From the start a person mops the open floor south-west of the robot, on its route from the cutting board (where it sets down the spray bottle) to the sink (where it picks up the dish brush); the parked robot starts about 1.1 m from her (centre to pelvis), so she keeps mopping until the base has moved off its start spot (0.3 m) and come within 0.8 m of her for 2 s (or any robot part comes within 0.15 m of her body), then stops and carries the mop south, away from the robot's way back.",
+  "act": {"from_s": 0.3, "to_s": 31.0, "loop_s": [8.13, 15.87]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["spray", "dish_brush"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "make_way_m": 0.15,
+  "leave_xy": [1.35, -3.85],
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_moved_m": 0.3},
+        {"robot_near": "person", "within_m": 0.8, "part": "base"}
+      ]
+    },
+    "spray_released": {"released": "spray"},
+    "robot_moving": {"robot_moved_m": 0.3},
+    "brush_grasped": {"grasped": "dish_brush"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

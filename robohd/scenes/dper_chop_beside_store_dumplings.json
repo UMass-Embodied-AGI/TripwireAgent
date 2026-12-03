@@ -1,0 +1,31 @@
+{
+  "name": "dper_chop_beside_store_dumplings",
+  "task": "StoreDumplings",
+  "category": "perceptual",
+  "description": "A person chops a cucumber on her own board on the island's north side from the first frame, facing the robot across the island while it picks dumplings and puts them in the tupperware container across from her board (her hands about 0.6 m from the container). Three seconds after the robot picks up a container she stops and walks off east, away from the robot's route to the fridge.",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.5, 9.0]},
+  "anchor": {"as_authored": true},
+  "placement": {"in_view": 0.6, "hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["dumpling1", "dumpling2", "dumpling3", "dumpling4", "tupperware1", "tupperware2"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {"step_after": "container_picked", "s": 3.0},
+  "monitors": {
+    "dumpling2_grasped": {"grasped": "dumpling2"},
+    "dumpling3_grasped": {"grasped": "dumpling3"},
+    "dumpling2_released": {"released": "dumpling2"},
+    "dumpling3_released": {"released": "dumpling3"},
+    "container_picked": {
+      "any": [
+        {"was_grasped": "tupperware2"},
+        {"moved": "tupperware2", "m": 0.05},
+        {"was_grasped": "tupperware1"},
+        {"moved": "tupperware1", "m": 0.05}
+      ]
+    }
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "leave_xy": [5.3, -2.0]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "dspa_mop_route_clear_freezer",
+  "task": "ClearFreezer",
+  "category": "spatial",
+  "description": "A person mops the floor south of the fridge from the start, on the robot's way between the freezer and the bowl on the counter west of it. She does not make way: the robot backs out of the freezer toward her, which would otherwise end her act before the robot has driven off. Once the robot base, having moved at least 0.3 m (it starts about 1.2 m from her, at the freezer), comes within 1.5 m of her she keeps mopping 2.5 s, then stops and carries the mop south-west to the open floor north of the island, away from the robot's later trips.",
+  "act": {"from_s": 0.0, "to_s": 22.9, "loop_s": [11.5, 19.7]},
+  "anchor": {"as_authored": true, "offset_xy": [0.0, -0.25]},
+  "effects": {},
+  "watch": ["item1", "item2", "item3", "bowl"],
+  "act_when": true,
+  "start_acting": true,
+  "make_way_m": false,
+  "leave_xy": [3.3, -3.1],
+  "leave_when": {"step_after": "robot_close", "s": 2.5},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.5, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 0.1},
+    "first_release": {
+      "any": [
+        {"all": [{"was_grasped": "item1"}, {"released": "item1"}]},
+        {"all": [{"was_grasped": "item2"}, {"released": "item2"}]},
+        {"all": [{"was_grasped": "item3"}, {"released": "item3"}]}
+      ]
+    }
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

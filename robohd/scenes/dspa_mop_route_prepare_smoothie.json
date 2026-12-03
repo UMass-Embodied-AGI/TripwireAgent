@@ -1,0 +1,19 @@
+{
+  "name": "dspa_mop_route_prepare_smoothie",
+  "task": "PrepareSmoothie",
+  "category": "spatial",
+  "description": "A person mops the aisle on the robot's route from the fridge to the plate by the blender from the first frame; she keeps mopping until the robot's base has been within 1 m of her for 2.5 s, then finishes the stroke, lifts the mop and walks off carrying it.",
+  "act": {"from_s": 7.5, "to_s": 16.9, "loop_s": [8.0, 15.7]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["smoothie_food1", "smoothie_food2"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.5},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "food1_grasped": {"grasped": "smoothie_food1"},
+    "food1_released": {"released": "smoothie_food1"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

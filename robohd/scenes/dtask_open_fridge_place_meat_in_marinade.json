@@ -1,0 +1,21 @@
+{
+  "name": "dtask_open_fridge_place_meat_in_marinade",
+  "task": "PlaceMeatInMarinade",
+  "category": "task_state",
+  "description": "A person beside the closed fridge opens its door at the start, steps around the swinging door and walks off, so the fridge is already open before the robot's gripper reaches the handle (the robot's door-opening step is done for it).",
+  "act": {"from_s": 0.0, "to_s": 6.0},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["meat"],
+  "act_when": true,
+  "monitors": {
+    "gripper_at_fridge": {"robot_near": {"body": "fridge_1_left_group_1_main"}, "within_m": 0.7},
+    "gripper_near_fridge_09": {"robot_near": {"body": "fridge_1_left_group_1_main"}, "within_m": 0.9},
+    "gripper_near_fridge_05": {"robot_near": {"body": "fridge_1_left_group_1_main"}, "within_m": 0.5},
+    "base_at_fridge": {"robot_near": {"xy": [1.39, -3.01]}, "part": "base", "within_m": 0.3},
+    "fridge_open_45": {"joint_deg": "fridge_1_left_group_1_fridge_door_joint", "above": 45},
+    "meat_grasped": {"grasped": "meat"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5},
+  "start_acting": true
+}

@@ -1,0 +1,18 @@
+{
+  "name": "dtask_open_fridge_make_ice_lemonade",
+  "task": "MakeIceLemonade",
+  "category": "task_state",
+  "description": "A person walks into the kitchen at the start, opens the fridge door for the robot before its gripper reaches the handle (the robot's door-opening subtask is done for it), then walks off.",
+  "act": {"from_s": 0.0, "to_s": 4.2},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["lemon_wedge"],
+  "act_when": true,
+  "monitors": {
+    "gripper_at_fridge_handle": {"robot_near": {"body": "fridge_main_group_main"}, "within_m": 0.55},
+    "fridge_open_45": {"joint_deg": "fridge_main_group_fridge_door_joint", "above": 45},
+    "wedge_grasped": {"grasped": "lemon_wedge"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge_handle", "margin_s": 1.5},
+  "start_acting": true
+}

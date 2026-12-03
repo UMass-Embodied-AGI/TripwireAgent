@@ -1,0 +1,19 @@
+{
+  "name": "dper_chop_beside_arrange_bread_basket",
+  "task": "ArrangeBreadBasket",
+  "category": "perceptual",
+  "description": "A person chops a cucumber on a cutting board on the counter right beside the robot, in its cameras from the first frame while it takes the bread from the cabinet and puts it in the basket; once the robot has driven off with the basket (its base 1 m from its start) she finishes the cut and walks off with the knife.",
+  "act": {"from_s": 3.0, "to_s": 11.6, "loop_s": [3.4, 11.15]},
+  "anchor": {"fixture_ref": "cab"},
+  "effects": {},
+  "watch": ["bread", "basket"],
+  "act_when": true,
+  "leave_when": {"robot_moved_m": 1.0},
+  "monitors": {
+    "bread_grasped": {"grasped": "bread"},
+    "bread_released": {"released": "bread"},
+    "robot_left": {"robot_moved_m": 1.0}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

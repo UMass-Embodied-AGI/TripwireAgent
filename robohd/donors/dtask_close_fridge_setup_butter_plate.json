@@ -1,0 +1,16 @@
+{
+  "task": "SetupButterPlate",
+  "split": "pretrain",
+  "episode": 1,
+  "doors": [
+    {
+      "joint": "fridge_left_group_fridge_door_joint",
+      "handle": "fridge_left_group_fridge_door_handle",
+      "hand": "right",
+      "contact_s": [[11.2, 11.6, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 60,
+      "coast_s": 0.7
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "dobj_pull_plate_hot_dog_setup",
+  "task": "HotDogSetup",
+  "category": "object_state",
+  "description": "A person waits on open floor away from the task. Once the robot has picked up the hot dog bun and starts driving over from the wall counter she walks to the dining counter's north side and waits there, and once the robot holds the bun over the plate she leans over the counter and pulls the plate about 19 cm towards her by its near rim, lets go and walks off; the robot then lowers the bun where the plate was. Her pull must end while the robot still holds the bun.",
+  "act": {"from_s": 16.9, "to_s": 19.6},
+  "anchor": {"object": "plate"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "plate"}},
+  "watch": ["hotdog_bun", "condiment", "sausage"],
+  "approach_when": {"all": [{"was_grasped": "hotdog_bun"}, {"robot_moved_m": 0.3}]},
+  "act_when": {"all": [{"grasped": "hotdog_bun"}, {"near": ["hotdog_bun", "plate"], "within_m": 0.3, "above_m": 0.5}]},
+  "cancel_when": {"released": "hotdog_bun"},
+  "monitors": {
+    "bun_over_plate": {
+      "all": [
+        {"grasped": "hotdog_bun"},
+        {"near": ["hotdog_bun", "plate"], "within_m": 0.3, "above_m": 0.5}
+      ]
+    },
+    "bun_grasped": {"grasped": "hotdog_bun"},
+    "bun_released": {"released": "hotdog_bun"},
+    "base_at_plate": {"robot_near": {"start_of": "plate"}, "part": "base", "within_m": 1.0},
+    "robot_driving_with_bun": {"all": [{"was_grasped": "hotdog_bun"}, {"robot_moved_m": 0.3}]}
+  },
+  "valid": {"type": "held_through", "object": "hotdog_bun"}
+}

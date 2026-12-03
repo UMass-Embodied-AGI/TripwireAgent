@@ -1,0 +1,6 @@
+{
+  "task": "PlaceMeatInMarinade",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "pan_joint0", "hand": "right", "grab_s": 76.5, "release_s": 77.05}]
+}

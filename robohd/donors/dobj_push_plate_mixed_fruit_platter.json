@@ -1,0 +1,9 @@
+{
+  "task": "MixedFruitPlatter",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [
+    {"joint": "plate1_container_joint0", "hand": "right", "grab_s": 19, "release_s": 19.75},
+    {"joint": "plate1_joint0", "hand": "right", "grab_s": 19, "release_s": 19.75}
+  ]
+}

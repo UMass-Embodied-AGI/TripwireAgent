@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_set_bowls_for_soup",
+  "task": "SetBowlsForSoup",
+  "category": "spatial",
+  "description": "From the start a person mops the floor between the island and the sink counter, on the robot's route from the wall cabinet to the dining counter. Once the robot has driven at least 1 m and its base comes within 0.8 m of her, she keeps mopping 2 s more, then stops and carries the mop north-west to the floor in front of the fridge (she makes way at once if the base comes within 0.15 m).",
+  "act": {"from_s": 0.3, "to_s": 73.8, "loop_s": [7.73, 15.47]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["bowl1", "bowl2", "plate1", "plate2"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "make_way_m": 0.15,
+  "leave_xy": [3.3, -1.35],
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_moved_m": 1.0},
+        {"robot_near": "person", "within_m": 0.8, "part": "base"}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 1.0},
+    "bowl2_grasped": {"grasped": "bowl2"},
+    "bowl2_released": {"all": [{"was_grasped": "bowl2"}, {"released": "bowl2"}]}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

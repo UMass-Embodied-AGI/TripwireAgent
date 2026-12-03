@@ -1,0 +1,9 @@
+{
+  "task": "PrepareSausageCheese",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [
+    {"joint": "baguette_container_joint0", "hand": "right", "grab_s": 24.0, "release_s": 24.55},
+    {"joint": "baguette_joint0", "hand": "right", "grab_s": 24.0, "release_s": 24.55}
+  ]
+}

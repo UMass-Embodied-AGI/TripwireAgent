@@ -1,0 +1,23 @@
+{
+  "name": "dper_chop_beside_build_appetizer_plate",
+  "task": "BuildAppetizerPlate",
+  "category": "perceptual",
+  "description": "A person chops a cucumber on a board at the north edge of the dining counter from the start, across the counter from the plate, and keeps chopping until the robot has put the last item (the cheese) on the plate. The robot starts at the fridge facing away from the dining counter; she comes into its cameras each time it works at the plate.",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.5, 9.0]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["vegetable", "meat", "cheese", "appetizer_plate"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {"all": [{"was_grasped": "cheese"}, {"released": "cheese"}]},
+  "monitors": {
+    "gripper_at_plate": {"robot_near": "appetizer_plate", "within_m": 0.45},
+    "garlic_released": {"released": "vegetable"},
+    "fish_released": {"released": "meat"},
+    "cheese_grasped": {"grasped": "cheese"},
+    "cheese_released": {"released": "cheese"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0}
+}

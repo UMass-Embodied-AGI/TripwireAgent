@@ -1,0 +1,18 @@
+{
+  "name": "dtask_close_toaster_oven_arrange_bread_bowl",
+  "task": "ArrangeBreadBowl",
+  "category": "task_state",
+  "description": "A person standing beside the robot at the counter closes the open toaster oven door at the very start, before the robot's gripper reaches into the oven for the heated bread (the task's open-door prerequisite is undone).",
+  "act": {"from_s": 0.0, "to_s": 3.0},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["toaster_oven_bread"],
+  "act_when": true,
+  "monitors": {
+    "gripper_at_oven": {"robot_near": {"start_of": "toaster_oven_bread"}, "within_m": 0.3},
+    "bread_grasped": {"grasped": "toaster_oven_bread"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_oven", "margin_s": 1.5},
+  "start_acting": true,
+  "start_requires": {"fixture_ref": "toaster_oven", "is": "toaster_oven_main_group_1"}
+}

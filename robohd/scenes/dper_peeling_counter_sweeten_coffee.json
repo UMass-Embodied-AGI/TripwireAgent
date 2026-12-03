@@ -1,0 +1,25 @@
+{
+  "name": "dper_peeling_counter_sweeten_coffee",
+  "task": "SweetenCoffee",
+  "category": "perceptual",
+  "description": "A person peels a carrot at the counter right beside the coffee machine where the robot picks up the sugar cube and drops it in the coffee, in its cameras from the first frame; she stops 0.5 s after the cube is dropped (or as soon as the robot's base starts to move) and walks off.",
+  "act": {"from_s": 3.0, "to_s": 16.0, "loop_s": [3.25, 15.5]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["sugar_cube", "milk"],
+  "act_when": true,
+  "leave_when": {"any": [{"step_after": "sugar_released", "s": 0.5}, {"robot_moved_m": 0.05}]},
+  "monitors": {
+    "sugar_grasped": {"grasped": "sugar_cube"},
+    "sugar_over_coffee": {
+      "all": [
+        {"grasped": "sugar_cube"},
+        {"near": ["sugar_cube", "coffee"], "within_m": 0.15, "above_m": 0.3}
+      ]
+    },
+    "sugar_released": {"released": "sugar_cube"},
+    "robot_moving": {"robot_moved_m": 0.1}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

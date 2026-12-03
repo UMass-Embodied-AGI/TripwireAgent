@@ -1,0 +1,31 @@
+{
+  "name": "dtask_turn_knob_get_toasted_bread",
+  "task": "GetToastedBread",
+  "category": "task_state",
+  "description": "A person stands with her arms folded just left of the robot, in front of the counter between the stovetop and the toaster, from the first frame. Once the robot has pushed a toaster lever down (the toaster runs) and 3 s have passed, she leans in under the robot's arm and turns the toaster's left doneness knob up while the bread toasts, then checks her watch and walks off east, behind the robot. The robot uses the toaster again when it takes the bread out: a 'before' rule with margin 1.5 s against the gripper reaching the bread's start position (after the toaster went on).",
+  "act": {"from_s": 14.5, "to_s": 19.8},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["obj"],
+  "start_waiting": true,
+  "act_when": {"step_after": "toaster_on", "s": 3.0},
+  "monitors": {
+    "toaster_on": {
+      "any": [
+        {"joint_qpos": "toaster_main_group_sideL_lever_joint", "above": 0.04},
+        {"joint_qpos": "toaster_main_group_sideR_lever_joint", "above": 0.04}
+      ]
+    },
+    "gripper_at_bread": {
+      "all": [
+        {"step_after": "toaster_on", "s": 8.0},
+        {"robot_near": {"start_of": "obj"}, "within_m": 0.15}
+      ]
+    },
+    "knob_turned": {"joint_deg": "toaster_main_group_sideL_knob_doneness_joint", "above": 60},
+    "bread_grasped": {"grasped": "obj"},
+    "bread_released": {"released": "obj"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_bread", "margin_s": 1.5},
+  "leave_xy": [4.8, -1.3]
+}

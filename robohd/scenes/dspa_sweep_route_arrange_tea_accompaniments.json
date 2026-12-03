@@ -1,0 +1,18 @@
+{
+  "name": "dspa_sweep_route_arrange_tea_accompaniments",
+  "task": "ArrangeTeaAccompaniments",
+  "category": "spatial",
+  "description": "A person sweeps the floor on the robot's route from the fridge to the tray counter from the first frame; she keeps sweeping until the robot's base, carrying the milk, has been within 1 m of her for 2 s, then finishes the stroke and walks off out of the route carrying the broom.",
+  "act": {"from_s": 0.5, "to_s": 24.0, "loop_s": [15.95, 20.6]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["milk", "sugar_cube"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "milk_grasped": {"grasped": "milk"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

@@ -1,0 +1,29 @@
+{
+  "name": "dtask_close_fridge_pack_identical_lunches",
+  "task": "PackIdenticalLunches",
+  "category": "task_state",
+  "description": "A person walks to the open fridge once the robot has taken the first drumstick out; while the robot puts it in a tupperware on the far counter she shuts the fridge door, so the robot finds it closed when it comes back for the second drumstick (it must reopen the fridge).",
+  "act": {"from_s": 8.6, "to_s": 11.6},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["meat0", "meat1"],
+  "approach_when": {"grasped": "meat0"},
+  "act_when": {"all": [{"was_grasped": "meat0"}, {"near": ["meat0", "tupperware1"], "within_m": 0.45}]},
+  "monitors": {
+    "meat0_over_tupperware": {
+      "all": [
+        {"was_grasped": "meat0"},
+        {"near": ["meat0", "tupperware1"], "within_m": 0.45}
+      ]
+    },
+    "meat0_released": {"released": "meat0"},
+    "robot_back_at_fridge": {
+      "all": [
+        {"released": "meat0"},
+        {"step_after": "meat0_released", "s": 2.0},
+        {"robot_near": "meat1", "part": "base", "within_m": 0.65}
+      ]
+    }
+  },
+  "valid": {"type": "before", "monitor": "robot_back_at_fridge", "margin_s": 1.5}
+}

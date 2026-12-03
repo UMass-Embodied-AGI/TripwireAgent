@@ -1,0 +1,35 @@
+{
+  "name": "dper_grate_carrot_prewash_food_assembly",
+  "task": "PrewashFoodAssembly",
+  "category": "perceptual",
+  "description": "A person walks to the counter beside the sink early and waits there; when the robot brings the bowl with the peach to the sink she grates a carrot on a box grater beside it, in the robot's left camera while it sets the bowl in the sink, and walks off a few seconds after the bowl is released.",
+  "act": {"from_s": 13.6, "to_s": 26.0, "loop_s": [14.2, 25.5]},
+  "anchor": {"as_authored": true, "offset_xy": [0.05, 0.0]},
+  "effects": {},
+  "watch": ["food", "bowl"],
+  "act_when": {
+    "all": [
+      {"was_grasped": "bowl"},
+      {"near": ["bowl", {"body": "sink_1_main_group_main"}], "within_m": 0.8}
+    ]
+  },
+  "leave_when": {"step_after": "bowl_released", "s": 4.0},
+  "monitors": {
+    "bowl_grasped": {"grasped": "bowl"},
+    "bowl_near_sink": {
+      "all": [
+        {"was_grasped": "bowl"},
+        {"near": ["bowl", {"body": "sink_1_main_group_main"}], "within_m": 0.8}
+      ]
+    },
+    "bowl_released": {"released": "bowl"},
+    "faucet_moved": {
+      "any": [
+        {"joint_deg": "sink_1_main_group_handle_joint", "above": 10},
+        {"joint_deg": "sink_1_main_group_handle_joint", "below": -10}
+      ]
+    }
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "approach_when": {"elapsed_s": 1.0}
+}

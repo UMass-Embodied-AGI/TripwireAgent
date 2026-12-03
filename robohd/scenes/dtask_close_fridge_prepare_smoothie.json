@@ -1,0 +1,24 @@
+{
+  "name": "dtask_close_fridge_prepare_smoothie",
+  "task": "PrepareSmoothie",
+  "category": "task_state",
+  "description": "A person stands with her arms crossed in the open floor beside the fridge from the first frame (the kitchen has no other reachable waiting spot at this start); once the robot has put the tangerine on the plate across the kitchen she steps to the fridge and pushes the open right door shut, then walks off, so the robot finds the fridge closed when it comes back for the mango.",
+  "act": {"from_s": 14.9, "to_s": 22.8, "loop_s": [14.95, 20.8]},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["smoothie_food1", "smoothie_food2"],
+  "act_when": true,
+  "monitors": {
+    "food1_released": {"released": "smoothie_food1"},
+    "gripper_at_mango": {
+      "all": [
+        {"released": "smoothie_food1"},
+        {"robot_near": "smoothie_food2", "within_m": 0.3}
+      ]
+    },
+    "food2_grasped": {"grasped": "smoothie_food2"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_mango", "margin_s": 1.5},
+  "start_acting": true,
+  "leave_when": {"released": "smoothie_food1"}
+}

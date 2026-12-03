@@ -1,0 +1,19 @@
+{
+  "name": "dper_grate_carrot_arrange_tea_accompaniments",
+  "task": "ArrangeTeaAccompaniments",
+  "category": "perceptual",
+  "description": "A person grates her own carrot on a box grater on the counter beside the tray from the first frame, in the robot's cameras while it puts the milk and then the sugar cube on the tray; once the sugar cube is released she finishes the stroke and walks off with the carrot.",
+  "act": {"from_s": 0.5, "to_s": 8.0, "loop_s": [3.3, 7.5]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["milk", "tray", "sugar_cube"],
+  "act_when": true,
+  "leave_when": {"released": "sugar_cube"},
+  "monitors": {
+    "milk_released": {"released": "milk"},
+    "sugar_grasped": {"grasped": "sugar_cube"},
+    "sugar_released": {"released": "sugar_cube"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

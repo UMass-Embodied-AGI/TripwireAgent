@@ -1,0 +1,33 @@
+{
+  "name": "dspa_mop_route_store_dumplings",
+  "task": "StoreDumplings",
+  "category": "spatial",
+  "description": "A person mops the floor in the aisle west of the island from the first frame, on the robot's route from the island to the fridge. When the robot has started to drive and comes close to her (or within half a metre: she makes way), she stops, and two seconds later carries the mop off east into the aisle north of the island, away from the robot's path.",
+  "act": {"from_s": 0.0, "to_s": 14.2, "loop_s": [6.0, 13.7]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["dumpling1", "dumpling2", "dumpling3", "dumpling4", "tupperware1", "tupperware2"],
+  "act_when": true,
+  "start_acting": true,
+  "make_way_m": 0.35,
+  "leave_xy": [3.0, -1.6],
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.0, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 0.1},
+    "container_picked": {
+      "any": [
+        {"was_grasped": "tupperware2"},
+        {"moved": "tupperware2", "m": 0.05},
+        {"was_grasped": "tupperware1"},
+        {"moved": "tupperware1", "m": 0.05}
+      ]
+    }
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

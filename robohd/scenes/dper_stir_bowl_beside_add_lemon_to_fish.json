@@ -1,0 +1,24 @@
+{
+  "name": "dper_stir_bowl_beside_add_lemon_to_fish",
+  "task": "AddLemonToFish",
+  "category": "perceptual",
+  "description": "Once the robot has taken the lemon wedge from the fridge, a person walks to the island and stirs a bowl with a wooden spoon beside the fish plate the robot is heading for; she keeps stirring, in the robot's cameras while it places the wedge on the plate, until it has let go, then walks off.",
+  "act": {"from_s": 1.9, "to_s": 4.5, "loop_s": [2.0, 3.2]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["lemon_wedge"],
+  "act_when": true,
+  "leave_when": {"step_after": "lemon_released", "s": 2.0},
+  "monitors": {
+    "lemon_over_plate": {
+      "all": [
+        {"was_grasped": "lemon_wedge"},
+        {"near": ["lemon_wedge", "fish_container"], "within_m": 0.3}
+      ]
+    },
+    "lemon_grasped": {"grasped": "lemon_wedge"},
+    "lemon_released": {"released": "lemon_wedge"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "approach_when": {"step_after": "lemon_grasped", "s": 0.0}
+}

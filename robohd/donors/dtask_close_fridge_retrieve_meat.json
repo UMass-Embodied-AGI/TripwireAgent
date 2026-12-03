@@ -1,0 +1,16 @@
+{
+  "task": "RetrieveMeat",
+  "split": "pretrain",
+  "episode": 2,
+  "doors": [
+    {
+      "joint": "fridge_right_group_fridge_door_joint",
+      "handle": "fridge_right_group_fridge_door_handle",
+      "hand": "right",
+      "contact_s": [[0.2, 0.65, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 55,
+      "coast_s": 0.45
+    }
+  ]
+}

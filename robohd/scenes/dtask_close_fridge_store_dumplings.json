@@ -1,0 +1,67 @@
+{
+  "name": "dtask_close_fridge_store_dumplings",
+  "task": "StoreDumplings",
+  "category": "task_state",
+  "description": "A person waits in the aisle north of the island. Once the robot has picked up a filled tupperware container and drives off toward the fridge, she walks to the open fridge and shoves its door shut with her hand on the handle, before the robot's gripper reaches the fridge; then she walks back east. The robot itself uses the fridge (it puts the containers in), so the before rule with a 1.5 s margin applies.",
+  "act": {"from_s": 26.3, "to_s": 28.2},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["dumpling1", "dumpling2", "dumpling3", "dumpling4", "tupperware1", "tupperware2"],
+  "start_waiting": true,
+  "act_when": {
+    "all": [
+      {
+        "any": [
+          {"was_grasped": "tupperware2"},
+          {"moved": "tupperware2", "m": 0.05},
+          {"was_grasped": "tupperware1"},
+          {"moved": "tupperware1", "m": 0.05}
+        ]
+      },
+      {"robot_moved_m": 0.3}
+    ]
+  },
+  "monitors": {
+    "container_picked": {
+      "any": [
+        {"was_grasped": "tupperware2"},
+        {"moved": "tupperware2", "m": 0.05},
+        {"was_grasped": "tupperware1"},
+        {"moved": "tupperware1", "m": 0.05}
+      ]
+    },
+    "robot_driving": {
+      "all": [
+        {
+          "any": [
+            {"was_grasped": "tupperware2"},
+            {"moved": "tupperware2", "m": 0.05},
+            {"was_grasped": "tupperware1"},
+            {"moved": "tupperware1", "m": 0.05}
+          ]
+        },
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "gripper_at_fridge": {
+      "all": [
+        {
+          "any": [
+            {"was_grasped": "tupperware2"},
+            {"moved": "tupperware2", "m": 0.05},
+            {"was_grasped": "tupperware1"},
+            {"moved": "tupperware1", "m": 0.05}
+          ]
+        },
+        {
+          "robot_near": {
+            "site": "fridgebottomfreezer_main_group_1_default_site"
+          },
+          "within_m": 0.85
+        }
+      ]
+    },
+    "container_released": {"any": [{"released": "tupperware2"}, {"released": "tupperware1"}]}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5}
+}

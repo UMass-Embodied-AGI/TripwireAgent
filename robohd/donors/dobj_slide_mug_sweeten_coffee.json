@@ -1,0 +1,6 @@
+{
+  "task": "SweetenCoffee",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "coffee_joint0", "hand": "right", "grab_s": 8.5, "release_s": 9.2}]
+}

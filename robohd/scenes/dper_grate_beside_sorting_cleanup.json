@@ -1,0 +1,19 @@
+{
+  "name": "dper_grate_beside_sorting_cleanup",
+  "task": "SortingCleanup",
+  "category": "perceptual",
+  "description": "A person grates a carrot on a box grater at the island counter right beside where the robot picks the mug and the bowl, in its cameras from the first frame; she stops 2 s after the robot picks up the bowl (or as soon as its base starts to move) and walks off before it drives to the cabinet.",
+  "act": {"from_s": 4.0, "to_s": 13.0, "loop_s": [4.25, 12.5]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["mug", "bowl"],
+  "act_when": true,
+  "leave_when": {"any": [{"step_after": "bowl_grasped", "s": 2.0}, {"robot_moved_m": 0.05}]},
+  "monitors": {
+    "mug_grasped": {"grasped": "mug"},
+    "mug_released": {"released": "mug"},
+    "bowl_grasped": {"grasped": "bowl"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

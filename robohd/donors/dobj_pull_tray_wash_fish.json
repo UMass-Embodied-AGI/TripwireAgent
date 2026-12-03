@@ -1,0 +1,6 @@
+{
+  "task": "WashFish",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "tray_joint0", "hand": "right", "grab_s": 28.0, "release_s": 28.4}]
+}

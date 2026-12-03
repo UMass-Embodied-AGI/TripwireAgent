@@ -1,0 +1,27 @@
+{
+  "name": "dtask_close_fridge_load_condiments_in_fridge",
+  "task": "LoadCondimentsInFridge",
+  "category": "task_state",
+  "description": "A person waits with her arms crossed in the open aisle while the robot moves things inside the open fridge and drives to the side counter. When its gripper reaches the first ketchup (or has grasped it) she walks over to the fridge and shoves its door shut with her right hand, well before the robot brings the ketchup back to the fridge (the task's open-fridge prerequisite is undone), then walks off. The robot reaching the fridge is its gripper within 0.85 m of the fridge's default site after it has grasped the first ketchup.",
+  "act": {"from_s": 19.6, "to_s": 23.2},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["condiment1", "condiment2"],
+  "start_waiting": true,
+  "act_when": {"any": [{"robot_near": {"start_of": "condiment1"}, "within_m": 0.25}, {"was_grasped": "condiment1"}]},
+  "monitors": {
+    "gripper_at_ketchup1": {"robot_near": {"start_of": "condiment1"}, "within_m": 0.25},
+    "ketchup1_grasped": {"grasped": "condiment1"},
+    "gripper_at_fridge": {
+      "all": [
+        {"was_grasped": "condiment1"},
+        {
+          "robot_near": {"site": "fridge_left_group_default_site"},
+          "within_m": 0.85
+        }
+      ]
+    },
+    "ketchup1_released": {"released": "condiment1"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5}
+}

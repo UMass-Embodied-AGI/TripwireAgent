@@ -1,0 +1,28 @@
+{
+  "name": "dspa_mop_route_store_leftovers_in_bowl",
+  "task": "StoreLeftoversInBowl",
+  "category": "spatial",
+  "description": "A person mops the floor between the island and the fridge, on the robot's route from the island to the fridge, from the first frame. The robot starts within about 1.1 m of her (it works at the island), so 'close' means its base within 1 m of her after it has driven at least 0.3 m. Two seconds after that she stops and carries the mop south past the island, away from the robot's way to the fridge; if its body comes within 0.35 m of hers first she makes way at once.",
+  "act": {"from_s": 0.0, "to_s": 38.0, "loop_s": [9.0, 16.7]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["vegetable", "chicken_drumstick", "bowl"],
+  "act_when": true,
+  "start_acting": true,
+  "make_way_m": 0.35,
+  "leave_xy": [4.6, -4.8],
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.0, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 0.1},
+    "bowl_grasped": {"grasped": "bowl"},
+    "bowl_moved": {"moved": "bowl", "m": 0.1},
+    "bowl_released": {"released": "bowl"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

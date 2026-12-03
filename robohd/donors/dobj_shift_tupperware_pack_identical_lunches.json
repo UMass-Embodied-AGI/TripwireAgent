@@ -1,0 +1,6 @@
+{
+  "task": "PackIdenticalLunches",
+  "split": "target",
+  "episode": 0,
+  "task_objects": [{"joint": "tupperware0_joint0", "hand": "right", "grab_s": 24, "release_s": 24.75}]
+}

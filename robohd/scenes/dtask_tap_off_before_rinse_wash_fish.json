@@ -1,0 +1,41 @@
+{
+  "name": "dtask_tap_off_before_rinse_wash_fish",
+  "task": "WashFish",
+  "category": "task_state",
+  "description": "The sink tap is running from the start. A person washes her hands under it at the sink; as soon as the robot has taken the fish out of the fridge she reaches to the tap lever and turns the water off, before the robot brings the fish to the sink to rinse it, then walks off.",
+  "act": {"from_s": 6.5, "to_s": 11.0, "loop_s": [6.65, 7.85]},
+  "anchor": {"as_authored": true},
+  "effects": {
+    "doors": [
+      {
+        "joint": "sink_1_main_group_1_handle_joint",
+        "handle": "sink_1_main_group_1_handle_main",
+        "hand": "right",
+        "contact_s": [[9.25, 9.9, "close"]],
+        "drive": "time",
+        "closed_qpos": 0.0
+      }
+    ]
+  },
+  "watch": ["obj"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "fish_grasped", "s": 0.5},
+  "monitors": {
+    "fish_grasped": {"grasped": "obj"},
+    "fish_to_sink": {
+      "all": [
+        {"was_grasped": "obj"},
+        {"near": ["obj", {"site": "sink_1_main_group_1_water"}], "within_m": 0.35}
+      ]
+    },
+    "rinse_started": {
+      "all": [
+        {"grasped": "obj"},
+        {"near": ["obj", {"site": "sink_1_main_group_1_water"}], "within_m": 0.15}
+      ]
+    },
+    "fish_released": {"released": "obj"}
+  },
+  "valid": {"type": "before", "monitor": "fish_to_sink", "margin_s": 1.5}
+}

@@ -1,0 +1,21 @@
+{
+  "name": "dper_chop_beside_load_condiments_in_fridge",
+  "task": "LoadCondimentsInFridge",
+  "category": "perceptual",
+  "description": "From the start a person chops a cucumber on her own cutting board at the side counter between the two ketchups; the robot parks beside her and picks up the first ketchup next to her board with her in its cameras; 3 s after it has grasped the ketchup she lays the knife flat on the board and walks off, before the robot comes back for the second ketchup.",
+  "act": {"from_s": 0.5, "to_s": 35.0, "loop_s": [25.2, 32.95]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["condiment1", "condiment2"],
+  "act_when": true,
+  "leave_when": {"step_after": "ketchup1_grasped", "s": 3.0},
+  "monitors": {
+    "ketchup1_grasped": {"grasped": "condiment1"},
+    "gripper_at_ketchup1": {"robot_near": {"start_of": "condiment1"}, "within_m": 0.25},
+    "ketchup1_released": {"released": "condiment1"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

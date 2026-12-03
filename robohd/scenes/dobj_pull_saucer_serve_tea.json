@@ -1,0 +1,52 @@
+{
+  "name": "dobj_pull_saucer_serve_tea",
+  "task": "ServeTea",
+  "category": "object_state",
+  "description": "A person waits on the far (north) side of the dining island, off the robot's route; when the robot brings the cup of tea over the saucer (held, within 60 cm of it and less than 45 cm above it) she leans in and pulls the saucer about 20 cm toward herself before the cup is released, then walks off.",
+  "act": {"from_s": 27.9, "to_s": 29.8},
+  "anchor": {"object": "saucer"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "saucer"}},
+  "watch": ["teacup"],
+  "start_waiting": true,
+  "act_when": {"all": [{"grasped": "teacup"}, {"near": ["teacup", "saucer"], "within_m": 0.6, "above_m": 0.45}]},
+  "cancel_when": {"released": "teacup"},
+  "monitors": {
+    "cup_over_saucer": {
+      "all": [
+        {"grasped": "teacup"},
+        {"near": ["teacup", "saucer"], "within_m": 0.6, "above_m": 0.45}
+      ]
+    },
+    "teacup_grasped": {"grasped": "teacup"},
+    "teacup_released": {"released": "teacup"}
+  },
+  "valid": {"type": "held_through", "object": "teacup"}
+}

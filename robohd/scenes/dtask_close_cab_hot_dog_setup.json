@@ -1,0 +1,30 @@
+{
+  "name": "dtask_close_cab_hot_dog_setup",
+  "task": "HotDogSetup",
+  "category": "task_state",
+  "description": "A person idles on the open floor by the dishwasher; once the robot has carried the hot dog bun from the counter to the dining counter she walks to the open wall cabinet above the counter, and as soon as it lets go of the bun on the plate she pushes the cabinet's open left door shut (the door the condiment bottle sits behind) and walks off, well before the robot comes back and reaches in for the condiment. The robot itself does not use the door (the task opens the cabinet at the start), so her change comes before the robot's own step. Starts put the condiment in any wall cabinet; her stand and the door follow the cabinet the task picked.",
+  "act": {"from_s": 18.1, "to_s": 19.7},
+  "anchor": {"fixture_ref": "cabinet"},
+  "effects": {"doors": true},
+  "watch": ["hotdog_bun", "condiment", "sausage"],
+  "approach_when": {
+    "all": [
+      {"was_grasped": "hotdog_bun"},
+      {"robot_near": {"start_of": "plate"}, "within_m": 1.0, "part": "base"}
+    ]
+  },
+  "act_when": {"released": "hotdog_bun"},
+  "monitors": {
+    "bun_grasped": {"grasped": "hotdog_bun"},
+    "bun_released": {"released": "hotdog_bun"},
+    "gripper_at_left_door": {
+      "all": [
+        {"step_after": "bun_released", "s": 0.0},
+        {"robot_near": {"start_of": "condiment"}, "within_m": 0.35}
+      ]
+    },
+    "condiment_grasped": {"grasped": "condiment"},
+    "left_door_shut": {"joint_qpos": "{cabinet}_leftdoorhinge", "above": -0.1}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_left_door", "margin_s": 1.5}
+}

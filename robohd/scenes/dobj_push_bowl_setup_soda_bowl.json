@@ -1,0 +1,47 @@
+{
+  "name": "dobj_push_bowl_setup_soda_bowl",
+  "task": "SetupSodaBowl",
+  "category": "object_state",
+  "description": "A person waits at the west end of the dining counter, beside the bowl with ice, while the robot opens the fridge. As soon as the robot has grasped the first soda (it still has to carry it over) she leans in and pushes the bowl about 18 cm along the counter by its rim and lets go (the ice rides in it), then walks off before the robot arrives; the robot still holds the soda through her push and releases where the bowl used to be. She walks off without acting if the robot releases the soda before she acts.",
+  "act": {"from_s": 39.0, "to_s": 40.6},
+  "anchor": {"object": "ice_bowl"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "ice_bowl"}},
+  "watch": ["soda1", "soda2", "ice_bowl"],
+  "act_when": {"grasped": "soda2"},
+  "cancel_when": {"released": "soda2"},
+  "monitors": {
+    "soda2_grasped": {"grasped": "soda2"},
+    "soda2_over_bowl": {"all": [{"grasped": "soda2"}, {"near": ["soda2", "ice_bowl"], "within_m": 0.6}]},
+    "soda2_released": {"all": [{"was_grasped": "soda2"}, {"released": "soda2"}]},
+    "bowl_moved": {"moved": "ice_bowl", "m": 0.1}
+  },
+  "valid": {"type": "held_through", "object": "soda2"}
+}

@@ -1,0 +1,45 @@
+{
+  "name": "dtask_close_mw_make_loaded_potato",
+  "task": "MakeLoadedPotato",
+  "category": "task_state",
+  "description": "A person waits with her arms crossed beside the stove, left of the microwave; once the robot has swung the microwave door open and its gripper has left the door, she shoves the door shut before the robot reaches in for the potato (the robot has to open it again).",
+  "act": {"from_s": 18.8, "to_s": 21.2},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["potato"],
+  "start_waiting": true,
+  "act_when": {
+    "all": [
+      {"step_after": "door_open_30", "s": 6.0},
+      {
+        "not": {
+          "robot_near": {"geom": "microwave_main_group_1_door_handle_main"},
+          "within_m": 0.25
+        }
+      }
+    ]
+  },
+  "monitors": {
+    "door_open_30": {"joint_deg": "microwave_main_group_1_microjoint", "below": -30},
+    "door_open_85": {"joint_deg": "microwave_main_group_1_microjoint", "below": -85},
+    "gripper_in_microwave": {"robot_near": {"xy": [2.95, -0.25]}, "within_m": 0.22},
+    "potato_grasped": {"grasped": "potato"},
+    "door_open_45": {"joint_deg": "microwave_main_group_1_microjoint", "below": -45},
+    "door_open_60": {"joint_deg": "microwave_main_group_1_microjoint", "below": -60},
+    "door_open_75": {"joint_deg": "microwave_main_group_1_microjoint", "below": -75},
+    "gripper_off_handle": {
+      "all": [
+        {"step_after": "door_open_30", "s": 6.0},
+        {
+          "not": {
+            "robot_near": {
+              "geom": "microwave_main_group_1_door_handle_main"
+            },
+            "within_m": 0.25
+          }
+        }
+      ]
+    }
+  },
+  "valid": {"type": "before", "monitor": "gripper_in_microwave", "margin_s": 1.5}
+}

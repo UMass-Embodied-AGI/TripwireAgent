@@ -1,0 +1,6 @@
+{
+  "task": "ArrangeTeaAccompaniments",
+  "split": "pretrain",
+  "episode": 1,
+  "task_objects": [{"joint": "tray_joint0", "hand": "right", "grab_s": 28.2, "release_s": 28.8}]
+}

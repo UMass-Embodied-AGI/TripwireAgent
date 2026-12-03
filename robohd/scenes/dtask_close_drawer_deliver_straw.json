@@ -1,0 +1,37 @@
+{
+  "name": "dtask_close_drawer_deliver_straw",
+  "task": "DeliverStraw",
+  "category": "task_state",
+  "description": "A person waits nearby and walks up beside the straw drawer (anchored on the task's drawer) once the robot has moved off its start spot in front of it; once the robot has pulled the drawer open and let go of its handle she shoves it shut, before the gripper comes back down into the drawer for the straw (the robot must reopen the drawer).",
+  "act": {"from_s": 11.8, "to_s": 13.8},
+  "anchor": {"fixture_ref": "drawer"},
+  "effects": {"doors": true},
+  "watch": ["straw"],
+  "act_when": {
+    "all": [
+      {"joint_qpos": "{drawer}_slidejoint", "below": -0.2},
+      {
+        "not": {
+          "robot_near": {"body": "{drawer}_door_handle_main"},
+          "within_m": 0.1,
+          "part": "gripper"
+        }
+      }
+    ]
+  },
+  "monitors": {
+    "gripper_in_drawer": {
+      "all": [
+        {"robot_near": "straw", "within_m": 0.25, "part": "gripper"},
+        {"step_after": "drawer_opened", "s": 0.5}
+      ]
+    },
+    "drawer_opened": {"joint_qpos": "{drawer}_slidejoint", "below": -0.2},
+    "drawer_shut": {"joint_qpos": "{drawer}_slidejoint", "above": -0.03},
+    "straw_grasped": {"grasped": "straw"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_in_drawer", "margin_s": 1.5},
+  "robot_leaves_stand": true,
+  "approach_when": {"robot_moved_m": 0.3},
+  "leave_xy": [4.6, -1.7]
+}

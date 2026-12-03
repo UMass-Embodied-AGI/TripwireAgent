@@ -1,0 +1,15 @@
+{
+  "task": "GatherTableware",
+  "split": "target",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "cab_1_left_group_rightdoorhinge",
+      "handle": "cab_1_left_group_right_door_handle",
+      "hand": "right",
+      "contact_s": [[13.82, 14.62, "close"]],
+      "closed_qpos": 0.0,
+      "drive": "time"
+    }
+  ]
+}

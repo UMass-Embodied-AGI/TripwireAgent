@@ -1,0 +1,28 @@
+{
+  "name": "dtask_close_fridge_display_meat_variety",
+  "task": "DisplayMeatVariety",
+  "category": "task_state",
+  "description": "Task state: both fridge doors are open from the start and the robot fetches the meats from the fridge one at a time. A person waits with her arms crossed beside the open left door (the shrimp and chicken are behind it). Once the robot has put the first meat (beef) on the serving tray she shoves the left door shut by its handle, before the gripper comes back into the fridge for the next meat (it uses the fridge itself, so the before rule with a 1.5 s margin applies), then walks off south-west.",
+  "act": {"from_s": 22.9, "to_s": 24.9},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["beef", "shrimp", "chicken", "serving_tray"],
+  "start_waiting": true,
+  "act_when": {"near": ["beef", "serving_tray"], "within_m": 0.25, "above_m": 0.08},
+  "cancel_when": {"any": [{"was_grasped": "shrimp"}, {"moved": "shrimp", "m": 0.05}, {"was_grasped": "chicken"}]},
+  "leave_xy": [1.1, -2.3],
+  "monitors": {
+    "left_door_open": {"joint_qpos": "fridgefrenchdoor_main_group_1_fridge_left_door_joint", "above": 0.8},
+    "gripper_at_fridge": {
+      "all": [
+        {"near": ["beef", "serving_tray"], "within_m": 0.25, "above_m": 0.08},
+        {"robot_near": {"start_of": "shrimp"}, "within_m": 0.5}
+      ]
+    },
+    "shrimp_grasped": {"grasped": "shrimp"},
+    "shrimp_moved": {"moved": "shrimp", "m": 0.05},
+    "beef_on_tray": {"near": ["beef", "serving_tray"], "within_m": 0.25, "above_m": 0.08}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5},
+  "start_requires": {"joint_qpos": "fridgefrenchdoor_main_group_1_fridge_left_door_joint", "above": 0.8}
+}

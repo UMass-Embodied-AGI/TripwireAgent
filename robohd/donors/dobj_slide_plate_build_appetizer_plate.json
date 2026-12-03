@@ -1,0 +1,6 @@
+{
+  "task": "BuildAppetizerPlate",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "appetizer_plate_joint0", "hand": "right", "grab_s": 19.2, "release_s": 19.85}]
+}

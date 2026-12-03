@@ -1,0 +1,21 @@
+{
+  "name": "dper_chop_beside_deliver_straw",
+  "task": "DeliverStraw",
+  "category": "perceptual",
+  "description": "From the start a person chops a cucumber on her own cutting board on the far side of the dining counter, across from the glass cup; she is in the robot's cameras, within reach of its arm's work, while it lowers the straw into the cup, and walks off 3 s after the straw is released.",
+  "act": {"from_s": 0.5, "to_s": 10.0, "loop_s": [1.0, 9.75]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["straw"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "straw_released", "s": 3.0},
+  "monitors": {
+    "gripper_at_cup": {"robot_near": {"start_of": "glass_cup"}, "within_m": 0.3},
+    "straw_grasped": {"grasped": "straw"},
+    "straw_released": {"released": "straw"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0}
+}

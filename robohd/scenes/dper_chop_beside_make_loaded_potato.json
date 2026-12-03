@@ -1,0 +1,23 @@
+{
+  "name": "dper_chop_beside_make_loaded_potato",
+  "task": "MakeLoadedPotato",
+  "category": "perceptual",
+  "description": "A person chops a cucumber at the counter just left of the stove from the first frame, beside the robot while it opens the microwave above the stove and takes the potato out; she keeps chopping until the robot has driven off with the potato.",
+  "act": {"from_s": 0.5, "to_s": 9.0, "loop_s": [0.5, 8.5]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["potato", "cheese", "condiment"],
+  "act_when": true,
+  "leave_when": {"step_after": "potato_out", "s": 4.0},
+  "monitors": {
+    "door_open_30": {"joint_deg": "microwave_main_group_1_microjoint", "below": -30},
+    "potato_grasped": {"grasped": "potato"},
+    "potato_out": {"all": [{"was_grasped": "potato"}, {"moved": "potato", "m": 0.3}]},
+    "potato_released": {"released": "potato"},
+    "robot_moving": {"robot_moved_m": 0.3}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true,
+  "placement": {"in_view": 0.3, "hands_over_counter": true},
+  "start_robot_m": 0.1
+}

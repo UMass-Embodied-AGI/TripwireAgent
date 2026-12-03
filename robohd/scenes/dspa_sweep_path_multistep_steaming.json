@@ -1,0 +1,20 @@
+{
+  "name": "dspa_sweep_path_multistep_steaming",
+  "task": "MultistepSteaming",
+  "category": "spatial",
+  "description": "A person mops the floor beside the island, on the robot's route from the sink to the pot, from the first frame; she keeps mopping until the robot's base has been within 1 m of her for 3 s, then turns, carries the mop off and clears the route.",
+  "act": {"from_s": 0.0, "to_s": 73.0, "loop_s": [50.0, 70.3]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["vegetable1", "pot"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {
+    "veg_in_sink": {"released": "vegetable1"},
+    "veg_regrasped": {"all": [{"step_after": "veg_in_sink", "s": 0}, {"grasped": "vegetable1"}]},
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "robot_within_1_5": {"robot_near": "person", "within_m": 1.5, "part": "base"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

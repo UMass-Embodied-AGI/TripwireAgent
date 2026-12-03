@@ -1,0 +1,19 @@
+{
+  "name": "dspa_sweep_route_pack_fruit_container",
+  "task": "PackFruitContainer",
+  "category": "spatial",
+  "description": "A person sweeps the floor of the aisle between the fridge and the tupperware counter from the start, on the robot's route while it carries the orange to the counter; she keeps sweeping until the robot's base has been within 1 m of her for 3 s, then stops, carries the broom to the side of the aisle and walks off.",
+  "act": {"from_s": 0.5, "to_s": 19.5, "loop_s": [6.1, 14.1]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["fruit0", "fruit1"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "fruit0_grasped": {"grasped": "fruit0"},
+    "fruit0_released": {"released": "fruit0"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

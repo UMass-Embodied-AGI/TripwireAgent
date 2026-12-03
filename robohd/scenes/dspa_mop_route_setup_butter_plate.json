@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_setup_butter_plate",
+  "task": "SetupButterPlate",
+  "category": "spatial",
+  "description": "A person mops the floor south of the dining counter from the start, on the robot's way from the fridge to the plate. Once the robot base, having driven off, comes within 1.5 m of her she keeps mopping 2 s (or makes way at once if it comes within 0.35 m), then stops and carries the mop east along the south wall, away from the route.",
+  "act": {"from_s": 0.0, "to_s": 15.5, "loop_s": [8.0, 15.0]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["butter", "butter_knife", "plate"],
+  "act_when": true,
+  "start_acting": true,
+  "make_way_m": 0.35,
+  "leave_xy": [5.2, -4.6],
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.5, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 0.1},
+    "butter_grasped": {"grasped": "butter"},
+    "butter_released": {"released": "butter"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

@@ -1,0 +1,25 @@
+{
+  "task": "BuildAppetizerPlate",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridge_left_group_fridge_left_door_joint",
+      "handle": "fridge_left_group_fridge_left_door_handle",
+      "hand": "left",
+      "contact_s": [[22.75, 23.3, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 34,
+      "coast_s": 0.6
+    },
+    {
+      "joint": "fridge_left_group_fridge_right_door_joint",
+      "handle": "fridge_left_group_fridge_right_door_handle",
+      "hand": "right",
+      "contact_s": [[22.75, 23.3, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 34,
+      "coast_s": 0.6
+    }
+  ]
+}

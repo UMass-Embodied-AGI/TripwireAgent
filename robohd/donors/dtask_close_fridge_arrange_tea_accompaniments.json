@@ -1,0 +1,15 @@
+{
+  "task": "ArrangeTeaAccompaniments",
+  "split": "pretrain",
+  "episode": 1,
+  "doors": [
+    {
+      "joint": "fridgefrenchdoor_left_group_2_fridge_right_door_joint",
+      "handle": "fridgefrenchdoor_left_group_2_fridge_right_door_handle_main",
+      "hand": "right",
+      "contact_s": [[0.55, 1.25, "close"]],
+      "closed_qpos": 0.0,
+      "drive": "time"
+    }
+  ]
+}

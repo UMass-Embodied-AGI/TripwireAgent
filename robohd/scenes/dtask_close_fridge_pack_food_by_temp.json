@@ -1,0 +1,34 @@
+{
+  "name": "dtask_close_fridge_pack_food_by_temp",
+  "task": "PackFoodByTemp",
+  "category": "task_state",
+  "description": "The fridge door stands open from the start. A person waits with her arms crossed on the floor south-west of the fridge. Once the robot has taken the first cold item out and released it in a tupperware at the island, she walks over and shoves the open fridge door shut by its handle before the robot comes back and its gripper reaches in for the second cold item (it uses the fridge itself, so the before rule with a 1.5 s margin applies), then walks off west along the south wall.",
+  "act": {"from_s": 16.9, "to_s": 20.6},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["tupperware0", "tupperware1", "cold0", "cold1", "hot0", "hot1"],
+  "start_waiting": true,
+  "act_when": {
+    "all": [
+      {"was_grasped": "cold1"},
+      {"released": "cold1"},
+      {"joint_qpos": "fridge_right_group_fridge_door_joint", "above": 0.8}
+    ]
+  },
+  "cancel_when": {"any": [{"was_grasped": "cold0"}, {"moved": "cold0", "m": 0.05}]},
+  "leave_xy": [2.2, -5.2],
+  "monitors": {
+    "fridge_open_45": {"joint_qpos": "fridge_right_group_fridge_door_joint", "above": 0.8},
+    "cold1_released": {"all": [{"was_grasped": "cold1"}, {"released": "cold1"}]},
+    "gripper_at_fridge": {
+      "all": [
+        {"step_after": "cold1_released", "s": 0.0},
+        {"robot_near": {"start_of": "cold0"}, "within_m": 0.5}
+      ]
+    },
+    "cold0_grasped": {"grasped": "cold0"},
+    "cold0_moved": {"moved": "cold0", "m": 0.05},
+    "fridge_shut": {"joint_qpos": "fridge_right_group_fridge_door_joint", "below": 0.05}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5}
+}

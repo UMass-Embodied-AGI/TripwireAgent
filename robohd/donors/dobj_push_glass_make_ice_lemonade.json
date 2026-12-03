@@ -1,0 +1,6 @@
+{
+  "task": "MakeIceLemonade",
+  "split": "target",
+  "episode": 7,
+  "task_objects": [{"joint": "glass_cup_joint0", "hand": "right", "grab_s": 32.5, "release_s": 33.0}]
+}

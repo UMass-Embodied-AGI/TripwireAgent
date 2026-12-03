@@ -1,0 +1,6 @@
+{
+  "task": "ClearReceptaclesForCleaning",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "receptacle2_joint0", "hand": "right", "grab_s": 30.1, "release_s": 30.65}]
+}

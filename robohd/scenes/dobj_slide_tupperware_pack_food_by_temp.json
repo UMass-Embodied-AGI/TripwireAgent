@@ -1,0 +1,54 @@
+{
+  "name": "dobj_slide_tupperware_pack_food_by_temp",
+  "task": "PackFoodByTemp",
+  "category": "object_state",
+  "description": "A person waits at the end of the island next to the warm-items tupperware. As soon as the robot holds the first warm item within 0.6 m of that (still empty) tupperware she leans far over the counter, slides the tupperware about 20 cm by its rim and lets go, while the robot still holds the item (it releases where the tupperware used to be). She walks off if the robot releases the item before she acts. In fresh starts the tupperware often stands on the island's south half, and she reaches it over the stools or from an island end.",
+  "act": {"from_s": 58.75, "to_s": 61.3},
+  "anchor": {"object": "tupperware1"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "tupperware1", "window_s": [59.6, 60.4]}},
+  "watch": ["tupperware0", "tupperware1", "cold0", "cold1", "hot0", "hot1"],
+  "start_waiting": true,
+  "act_when": {"all": [{"grasped": "hot1"}, {"near": ["hot1", "tupperware1"], "within_m": 0.6}]},
+  "cancel_when": {"released": "hot1"},
+  "monitors": {
+    "hot1_near_tupperware": {
+      "all": [
+        {"grasped": "hot1"},
+        {"near": ["hot1", "tupperware1"], "within_m": 0.6}
+      ]
+    },
+    "hot1_grasped": {"grasped": "hot1"},
+    "hot1_released": {"released": "hot1"},
+    "tupperware1_moved": {"moved": "tupperware1", "m": 0.1}
+  },
+  "valid": {"type": "held_through", "object": "hot1"},
+  "leave_xy": [1.3, -4.2]
+}

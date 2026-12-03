@@ -1,0 +1,20 @@
+{
+  "name": "dspa_mop_route_sweeten_coffee",
+  "task": "SweetenCoffee",
+  "category": "spatial",
+  "description": "A person mops the floor in the open part of the kitchen on the robot's route between the coffee counter and the fridge; she keeps mopping until the robot's base has been within 1 m of her for 3 s, then stops and walks off carrying the mop.",
+  "act": {"from_s": 26.0, "to_s": 33.9, "loop_s": [26.5, 32.5]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["sugar_cube", "milk"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "sugar_released": {"released": "sugar_cube"},
+    "milk_grasped": {"grasped": "milk"},
+    "robot_moving": {"robot_moved_m": 0.1}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

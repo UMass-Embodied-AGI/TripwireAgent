@@ -1,0 +1,9 @@
+{
+  "task": "GarnishCupcake",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [
+    {"joint": "cupcake_container_joint0", "hand": "right", "grab_s": 29.85, "release_s": 30.35},
+    {"joint": "cupcake_joint0", "hand": "right", "grab_s": 29.85, "release_s": 30.35}
+  ]
+}

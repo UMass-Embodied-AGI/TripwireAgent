@@ -1,0 +1,6 @@
+{
+  "task": "PrewashFoodAssembly",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "bowl_joint0", "hand": "right", "grab_s": 6.5, "release_s": 7.1}]
+}

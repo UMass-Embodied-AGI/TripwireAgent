@@ -1,0 +1,15 @@
+{
+  "name": "dspa_sweep_path_steam_in_microwave",
+  "task": "SteamInMicrowave",
+  "category": "spatial",
+  "description": "A person sweeps the floor at the microwave end of the aisle, on the robot's route from the sink to the microwave; she keeps sweeping until the robot's base has been within 1 m of her for 3 s, then walks off carrying the broom.",
+  "act": {"from_s": 29.0, "to_s": 33.8, "loop_s": [30.0, 33.0]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["bowl"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {"robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"}},
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

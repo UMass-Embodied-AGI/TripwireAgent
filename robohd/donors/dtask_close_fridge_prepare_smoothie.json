@@ -1,0 +1,15 @@
+{
+  "task": "PrepareSmoothie",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridge_main_group_fridge_right_door_joint",
+      "handle": "fridge_main_group_fridge_right_door_handle",
+      "hand": "right",
+      "contact_s": [[21.5, 22.2, "close"]],
+      "closed_qpos": 0,
+      "drive": "time"
+    }
+  ]
+}

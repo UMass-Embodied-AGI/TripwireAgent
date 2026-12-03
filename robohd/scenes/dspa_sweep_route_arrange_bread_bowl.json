@@ -1,0 +1,18 @@
+{
+  "name": "dspa_sweep_route_arrange_bread_bowl",
+  "task": "ArrangeBreadBowl",
+  "category": "spatial",
+  "description": "A person sweeps the floor on the robot's later route toward the dining counter from the first frame; she keeps sweeping until the robot's base, carrying the bread bowl, has been within 1 m of her for 3 s, then finishes the stroke and walks off out of the route carrying the broom.",
+  "act": {"from_s": 0.5, "to_s": 37.5, "loop_s": [30.25, 34.9]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["toaster_oven_bread", "bowl"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "bowl_grasped": {"grasped": "bowl"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

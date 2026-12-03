@@ -1,0 +1,10 @@
+{
+  "task": "MakeLoadedPotato",
+  "split": "pretrain",
+  "episode": 0,
+  "props": [
+    {"name": "knife", "asset": "objaverse/knife/knife_0"},
+    {"name": "board", "asset": "objaverse/cutting_board/cutting_board_15", "scale": [1.5, 1.5, 1.0]},
+    {"name": "cucumber", "asset": "objaverse/cucumber/cucumber_0"}
+  ]
+}

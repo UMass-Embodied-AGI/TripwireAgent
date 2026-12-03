@@ -1,0 +1,22 @@
+{
+  "name": "dobj_slide_brush_sanitize_prep_cutting_board",
+  "task": "SanitizePrepCuttingBoard",
+  "category": "object_state",
+  "description": "A person waits with her arms crossed on the open floor south-west of the robot; once the robot has let go of the spray bottle beside the board she steps to the counter by the sink, leans in and slides the dish brush about 20 cm toward the front of the counter, letting go well before the gripper reaches the brush's start spot, and leaves it shifted; then she walks off south, out of the robot's way to the sink. The robot is expected to replan its grasp.",
+  "act": {"from_s": 16.0, "to_s": 23.6},
+  "anchor": {"object": "dish_brush"},
+  "placement": {"yaw_deg": [0, 15, -15, 30, -30, 90, -90, 180, 165, -165]},
+  "effects": {"push": {"object": "dish_brush"}},
+  "watch": ["spray", "dish_brush"],
+  "start_waiting": true,
+  "act_when": {"all": [{"was_grasped": "spray"}, {"released": "spray"}]},
+  "cancel_when": {"was_grasped": "dish_brush"},
+  "monitors": {
+    "spray_released": {"all": [{"was_grasped": "spray"}, {"released": "spray"}]},
+    "gripper_at_brush": {"robot_near": {"start_of": "dish_brush"}, "within_m": 0.12},
+    "brush_grasped": {"grasped": "dish_brush"},
+    "brush_moved": {"moved": "dish_brush", "m": 0.1}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_brush", "margin_s": 1.0},
+  "leave_xy": [1.77, -2.61]
+}

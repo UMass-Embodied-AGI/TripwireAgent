@@ -1,0 +1,16 @@
+{
+  "task": "AddLemonToFish",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridgesidebyside_left_group_1_fridge_door_joint",
+      "handle": "fridgesidebyside_left_group_1_fridge_door_handle",
+      "hand": "right",
+      "contact_s": [[13.5, 14.15, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 50,
+      "coast_s": 0.4
+    }
+  ]
+}

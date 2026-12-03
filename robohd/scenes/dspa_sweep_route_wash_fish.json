@@ -1,0 +1,32 @@
+{
+  "name": "dspa_sweep_route_wash_fish",
+  "task": "WashFish",
+  "category": "spatial",
+  "description": "A person sweeps the floor in front of the counter between the sink and the baking tray, where the robot parks to set the fish down; she sweeps there from the start while the robot fetches and rinses the fish (it works beside her at the sink), and when the rinsed fish is on its way and the robot's base comes within 0.8 m of her on its way to the tray she finishes the stroke, stops, turns and carries the broom away from the counter.",
+  "act": {"from_s": 19.5, "to_s": 28.9, "loop_s": [19.8, 24.5]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["obj"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 1.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"step_after": "rinse_started", "s": 3.0},
+        {"robot_near": "person", "within_m": 0.8, "part": "base"}
+      ]
+    },
+    "rinse_started": {
+      "all": [
+        {"grasped": "obj"},
+        {"near": ["obj", {"site": "sink_1_main_group_1_water"}], "within_m": 0.15}
+      ]
+    },
+    "base_1m": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "base_0p6m": {"robot_near": "person", "within_m": 0.6, "part": "base"},
+    "fish_grasped": {"grasped": "obj"},
+    "fish_released": {"released": "obj"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

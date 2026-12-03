@@ -1,0 +1,16 @@
+{
+  "name": "dper_peeling_counter_assemble_cooking_array",
+  "task": "AssembleCookingArray",
+  "category": "perceptual",
+  "description": "From the first frame a person peels a carrot at the counter right beside the stove where the robot picks up the shrimp and puts it in the pan; she keeps peeling until 4 s after the shrimp is released in the pan, then walks off with her peeler and carrot.",
+  "act": {"from_s": 0.0, "to_s": 45.5, "loop_s": [7.95, 44.75]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["meat"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "meat_released", "s": 4.0},
+  "monitors": {"meat_grasped": {"grasped": "meat"}, "meat_released": {"released": "meat"}},
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_requires": {"not": {"robot_near": {"xy": [4.76, -5.175]}, "within_m": 0.5, "part": "base"}}
+}

@@ -1,0 +1,20 @@
+{
+  "name": "dper_chop_beside_arrange_bread_bowl",
+  "task": "ArrangeBreadBowl",
+  "category": "perceptual",
+  "description": "A person chops a cucumber on a cutting board on the counter beside the toaster oven and the receiving bowl, in the robot's cameras from the first frame while it takes the heated bread out and puts it in the bowl; once the robot has driven off with the bowl (its base 1 m from its start) she finishes the cut and walks off with the knife.",
+  "act": {"from_s": 0.5, "to_s": 16.6, "loop_s": [8.35, 16.1]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["toaster_oven_bread", "bowl"],
+  "act_when": true,
+  "leave_when": {"robot_moved_m": 1.0},
+  "monitors": {
+    "bread_grasped": {"grasped": "toaster_oven_bread"},
+    "bread_released": {"released": "toaster_oven_bread"},
+    "robot_left": {"robot_moved_m": 1.0}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true,
+  "start_requires": {"not": {"robot_near": {"xy": [2.1, -0.94]}, "part": "base", "within_m": 0.5}}
+}

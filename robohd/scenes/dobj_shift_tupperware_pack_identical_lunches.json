@@ -1,0 +1,53 @@
+{
+  "name": "dobj_shift_tupperware_pack_identical_lunches",
+  "task": "PackIdenticalLunches",
+  "category": "object_state",
+  "description": "A person walks over early and waits beside the tupperware that is still empty; once the robot has lifted the second drumstick out of the fridge to put it there, she slides that tupperware ~20 cm along the counter and walks off before the robot arrives, so the robot must place the drumstick at the box's new spot.",
+  "act": {"from_s": 22.8, "to_s": 26.0},
+  "anchor": {"object": "tupperware0"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "tupperware0"}},
+  "watch": ["meat0", "meat1"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {"all": [{"grasped": "meat1"}, {"step_after": "meat1_grasped", "s": 1.0}]},
+  "cancel_when": {"released": "meat1"},
+  "monitors": {
+    "meat0_released": {"released": "meat0"},
+    "meat1_grasped": {"grasped": "meat1"},
+    "meat1_over_tupperware": {
+      "all": [
+        {"grasped": "meat1"},
+        {"near": ["meat1", "tupperware0"], "within_m": 0.35}
+      ]
+    },
+    "meat1_released": {"released": "meat1"}
+  },
+  "valid": {"type": "held_through", "object": "meat1"}
+}

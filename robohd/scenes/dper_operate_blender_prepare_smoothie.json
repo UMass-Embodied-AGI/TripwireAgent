@@ -1,0 +1,24 @@
+{
+  "name": "dper_operate_blender_prepare_smoothie",
+  "task": "PrepareSmoothie",
+  "category": "perceptual",
+  "description": "A person operates the blender next to the receiving plate from the first frame (steadying the jug, pressing its controls, touching its lid), in the robot's cameras while it places the fruit on the plate, and walks off after the last fruit is released.",
+  "act": {"from_s": 0.5, "to_s": 9.0, "loop_s": [1.0, 8.4]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["smoothie_food1", "smoothie_food2"],
+  "act_when": true,
+  "leave_when": {"step_after": "food2_released", "s": 2.0},
+  "monitors": {
+    "food1_over_plate": {
+      "all": [
+        {"grasped": "smoothie_food1"},
+        {"near": ["smoothie_food1", "plate"], "within_m": 0.3}
+      ]
+    },
+    "food1_released": {"released": "smoothie_food1"},
+    "food2_released": {"released": "smoothie_food2"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

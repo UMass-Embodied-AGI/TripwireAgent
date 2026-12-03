@@ -1,0 +1,14 @@
+{
+  "task": "GarnishCupcake",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "dishwasher_1_right_group_1_door_joint",
+      "handle": "dishwasher_1_right_group_1_door_handle",
+      "hand": "right",
+      "contact_s": [[2.8, 3.5, "open"]],
+      "drive": "time"
+    }
+  ]
+}

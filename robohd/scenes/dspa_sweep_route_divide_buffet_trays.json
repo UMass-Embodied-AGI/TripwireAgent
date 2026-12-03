@@ -1,0 +1,26 @@
+{
+  "name": "dspa_sweep_route_divide_buffet_trays",
+  "task": "DivideBuffetTrays",
+  "category": "spatial",
+  "description": "A person sweeps the floor beside the dining counter, on the robot's route from the fridge to the trays; she keeps sweeping until the robot, once under way, has had its base within 1.5 m of her for 3 s (or makes way when it comes within 0.4 m), then stops and walks off east carrying the broom, away from the robot's later trips.",
+  "act": {"from_s": 0.5, "to_s": 46.5, "loop_s": [7.6, 37.6]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["meat1", "meat2"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "make_way_m": 0.4,
+  "leave_xy": [5.1, -5.8],
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_moved_m": 0.3},
+        {"robot_near": "person", "within_m": 1.5, "part": "base"}
+      ]
+    },
+    "fish1_grasped": {"grasped": "meat2"},
+    "robot_moving": {"robot_moved_m": 0.1}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

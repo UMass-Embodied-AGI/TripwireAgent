@@ -1,0 +1,6 @@
+{
+  "task": "StoreDumplings",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "tupperware2_joint0", "hand": "right", "grab_s": 4.1, "release_s": 4.45}]
+}

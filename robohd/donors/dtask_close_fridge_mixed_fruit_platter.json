@@ -1,0 +1,15 @@
+{
+  "task": "MixedFruitPlatter",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridgesidebyside_main_group_1_fridge_door_joint",
+      "handle": "fridgesidebyside_main_group_1_fridge_door_handle",
+      "hand": "right",
+      "contact_s": [[20, 20.9, "close"]],
+      "closed_qpos": 0,
+      "drive": "time"
+    }
+  ]
+}

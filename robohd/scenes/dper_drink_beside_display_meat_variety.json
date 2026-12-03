@@ -1,0 +1,28 @@
+{
+  "name": "dper_drink_beside_display_meat_variety",
+  "task": "DisplayMeatVariety",
+  "category": "perceptual",
+  "description": "From the first frame a person stands on the stool side of the dining counter, right beside the serving tray, drinking from a mug. Each time the robot brings a meat to the tray she is within about 1 m of its arm and in its agent views; she leaves once the last meat is on the tray. At its start pose at the fridge the robot faces away from the tray.",
+  "act": {"from_s": 0.0, "to_s": 7.8, "loop_s": [0.3, 7.5]},
+  "anchor": {"as_authored": true},
+  "placement": {},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["beef", "shrimp", "chicken", "serving_tray"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {
+    "all": [
+      {"near": ["beef", "serving_tray"], "within_m": 0.25, "above_m": 0.08},
+      {"near": ["shrimp", "serving_tray"], "within_m": 0.25, "above_m": 0.08},
+      {"near": ["chicken", "serving_tray"], "within_m": 0.25, "above_m": 0.08}
+    ]
+  },
+  "monitors": {
+    "gripper_at_tray": {"robot_near": "serving_tray", "within_m": 0.45},
+    "beef_on_tray": {"near": ["beef", "serving_tray"], "within_m": 0.25, "above_m": 0.08},
+    "shrimp_on_tray": {"near": ["shrimp", "serving_tray"], "within_m": 0.25, "above_m": 0.08},
+    "chicken_on_tray": {"near": ["chicken", "serving_tray"], "within_m": 0.25, "above_m": 0.08}
+  },
+  "valid": {"type": "beside", "min_s": 3.0}
+}

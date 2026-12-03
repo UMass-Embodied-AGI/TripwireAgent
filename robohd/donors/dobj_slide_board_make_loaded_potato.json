@@ -1,0 +1,6 @@
+{
+  "task": "MakeLoadedPotato",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "cutting_board_joint0", "hand": "right", "grab_s": 29.13, "release_s": 29.6}]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "dper_cut_bread_beside_multistep_steaming",
+  "task": "MultistepSteaming",
+  "category": "perceptual",
+  "description": "Once the robot picks the cucumber up from the sink, a person walks to the island beside the pot and cuts bread with a knife on a cutting board, in the robot's cameras while it puts the cucumber into the pot and picks the pot up; then she walks off.",
+  "act": {"from_s": 2.0, "to_s": 32.0, "loop_s": [5.0, 30.0]},
+  "anchor": {"as_authored": true, "offset_xy": [-0.04, 0.0]},
+  "effects": {},
+  "watch": ["vegetable1", "pot"],
+  "approach_when": {"step_after": "veg_regrasped", "s": 0},
+  "act_when": true,
+  "leave_when": {"any": [{"step_after": "pot_grasped", "s": 1.5}, {"step_after": "veg_in_pot", "s": 6.0}]},
+  "monitors": {
+    "veg_in_sink": {"released": "vegetable1"},
+    "veg_regrasped": {"all": [{"step_after": "veg_in_sink", "s": 0}, {"grasped": "vegetable1"}]},
+    "veg_over_pot": {
+      "all": [
+        {"step_after": "veg_regrasped", "s": 0},
+        {"grasped": "vegetable1"},
+        {"near": ["vegetable1", "pot"], "within_m": 0.2}
+      ]
+    },
+    "veg_in_pot": {"all": [{"step_after": "veg_regrasped", "s": 0}, {"released": "vegetable1"}]},
+    "pot_grasped": {"grasped": "pot"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0}
+}

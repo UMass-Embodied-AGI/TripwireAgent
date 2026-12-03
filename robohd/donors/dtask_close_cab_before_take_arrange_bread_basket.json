@@ -1,0 +1,13 @@
+{
+  "task": "ArrangeBreadBasket",
+  "split": "target",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "cab_2_right_group_doorhinge",
+      "handle": "cab_2_right_group_door_handle",
+      "hand": "right",
+      "contact_s": [[11.53, 12.53, "close"]]
+    }
+  ]
+}

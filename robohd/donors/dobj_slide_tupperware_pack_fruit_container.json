@@ -1,0 +1,6 @@
+{
+  "task": "PackFruitContainer",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "tupperware_joint0", "hand": "right", "grab_s": 12.75, "release_s": 13.15}]
+}

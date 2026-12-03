@@ -1,0 +1,36 @@
+{
+  "name": "dtask_close_fridge_mixed_fruit_platter",
+  "task": "MixedFruitPlatter",
+  "category": "task_state",
+  "description": "A person walks to the fridge once the robot has taken the kiwi out and waits beside it; when the robot has let go of the kiwi at the dining counter she closes the open fridge door, before the robot comes back for the apple (it must reopen the fridge).",
+  "act": {"from_s": 19.4, "to_s": 22.0},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["fruit1", "fruit2"],
+  "approach_when": {"was_grasped": "fruit1"},
+  "act_when": {"released": "fruit1"},
+  "monitors": {
+    "kiwi_grasped": {"grasped": "fruit1"},
+    "kiwi_released": {"released": "fruit1"},
+    "base_back_at_fridge": {
+      "all": [
+        {"step_after": "kiwi_released", "s": 0},
+        {
+          "robot_near": {"start_of": "fruit2"},
+          "within_m": 1.0,
+          "part": "base"
+        }
+      ]
+    },
+    "gripper_back_at_fridge": {
+      "all": [
+        {"step_after": "kiwi_released", "s": 0},
+        {"robot_near": {"start_of": "fruit2"}, "within_m": 0.7}
+      ]
+    },
+    "apple_grasped": {"grasped": "fruit2"},
+    "fridge_closed_10": {"joint_deg": "fridgesidebyside_main_group_1_fridge_door_joint", "below": -10}
+  },
+  "valid": {"type": "before", "monitor": "gripper_back_at_fridge", "margin_s": 1.5},
+  "robot_leaves_stand": true
+}

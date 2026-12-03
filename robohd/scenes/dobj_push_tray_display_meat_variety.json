@@ -1,0 +1,55 @@
+{
+  "name": "dobj_push_tray_display_meat_variety",
+  "task": "DisplayMeatVariety",
+  "category": "object_state",
+  "description": "A person waits at the south end of the dining counter. When the robot has carried the beef from the fridge to within 1.5 m of the serving tray she leans in, slides the tray about 15-25 cm west along the counter and lets go, then walks off east before the robot parks there; the robot places the beef where the tray was.",
+  "act": {"from_s": 12.0, "to_s": 14.0},
+  "anchor": {"object": "serving_tray"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "serving_tray", "window_s": [12.5, 13.1]}},
+  "watch": ["beef", "shrimp", "chicken", "serving_tray"],
+  "start_waiting": true,
+  "act_when": {"all": [{"moved": "beef", "m": 0.5}, {"near": ["beef", "serving_tray"], "within_m": 1.5}]},
+  "cancel_when": {"near": ["beef", "serving_tray"], "within_m": 0.25, "above_m": 0.08},
+  "monitors": {
+    "beef_near_tray": {
+      "all": [
+        {"moved": "beef", "m": 0.5},
+        {"near": ["beef", "serving_tray"], "within_m": 1.5}
+      ]
+    },
+    "beef_grasped": {"grasped": "beef"},
+    "beef_on_tray": {"near": ["beef", "serving_tray"], "within_m": 0.25, "above_m": 0.08},
+    "beef_released": {"released": "beef"},
+    "tray_moved": {"moved": "serving_tray", "m": 0.1}
+  },
+  "valid": {"type": "before", "monitor": "beef_on_tray", "margin_s": 1.5},
+  "leave_xy": [7.4, -3.0]
+}

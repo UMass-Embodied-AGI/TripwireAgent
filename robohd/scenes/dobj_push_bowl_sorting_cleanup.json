@@ -1,0 +1,54 @@
+{
+  "name": "dobj_push_bowl_sorting_cleanup",
+  "task": "SortingCleanup",
+  "category": "object_state",
+  "description": "A person idles away from the island; once the robot has lifted the mug (2 s after its grasp) she walks over and waits by the bowl, the robot's next grasp target; when the robot has let go of the mug in the sink and its gripper comes back to within 40 cm of the bowl, she slides the bowl about 19 cm along the counter, letting go just before the gripper reaches where the bowl was, and leaves it shifted; then she walks off.",
+  "act": {"from_s": 30.4, "to_s": 32.65},
+  "anchor": {"object": "bowl"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "bowl"}},
+  "watch": ["mug", "bowl"],
+  "approach_when": {"step_after": "mug_grasped", "s": 2.0},
+  "act_when": {"all": [{"released": "mug"}, {"robot_near": {"start_of": "bowl"}, "within_m": 0.4}]},
+  "cancel_when": {"was_grasped": "bowl"},
+  "monitors": {
+    "mug_grasped": {"grasped": "mug"},
+    "mug_released": {"released": "mug"},
+    "gripper_at_bowl_start": {"robot_near": {"start_of": "bowl"}, "within_m": 0.12},
+    "bowl_grasped": {"grasped": "bowl"},
+    "gripper_heading_to_bowl": {
+      "all": [
+        {"released": "mug"},
+        {"robot_near": {"start_of": "bowl"}, "within_m": 0.4}
+      ]
+    }
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_bowl_start", "margin_s": 1.0}
+}

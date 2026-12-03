@@ -1,0 +1,40 @@
+{
+  "name": "dper_grate_beside_mixed_fruit_platter",
+  "task": "MixedFruitPlatter",
+  "category": "perceptual",
+  "description": "A person grates a carrot on a box grater at the end of the dining counter beside the fruit plates from the first frame, in the robot's cameras while it brings the fruit to the plates; she stops once the apple is on its plate and walks off.",
+  "act": {"from_s": 0.0, "to_s": 52.0, "loop_s": [3.0, 50.0]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["fruit1", "fruit2"],
+  "act_when": true,
+  "leave_when": {"step_after": "apple_released", "s": 2.0},
+  "monitors": {
+    "kiwi_over_plate": {
+      "all": [
+        {"grasped": "fruit1"},
+        {
+          "any": [
+            {"near": ["fruit1", "plate1_container"], "within_m": 0.25},
+            {"near": ["fruit1", "plate2_container"], "within_m": 0.25}
+          ]
+        }
+      ]
+    },
+    "apple_grasped": {"grasped": "fruit2"},
+    "apple_over_plate": {
+      "all": [
+        {"grasped": "fruit2"},
+        {
+          "any": [
+            {"near": ["fruit2", "plate1_container"], "within_m": 0.25},
+            {"near": ["fruit2", "plate2_container"], "within_m": 0.25}
+          ]
+        }
+      ]
+    },
+    "apple_released": {"released": "fruit2"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

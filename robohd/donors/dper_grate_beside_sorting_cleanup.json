@@ -1,0 +1,9 @@
+{
+  "task": "SortingCleanup",
+  "split": "pretrain",
+  "episode": 4,
+  "props": [
+    {"name": "grater", "asset": "lightwheel/cheese_grater/CheeseGrater001", "scale": [1.0, 1.0, 1.07]},
+    {"name": "carrot", "asset": "objaverse/carrot/carrot_0", "scale": [1.0, 0.75, 1.0]}
+  ]
+}

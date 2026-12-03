@@ -1,0 +1,15 @@
+{
+  "name": "dper_cut_bread_beside_clear_receptacles_for_cleaning",
+  "task": "ClearReceptaclesForCleaning",
+  "category": "perceptual",
+  "description": "From the first frame a person cuts bread on a cutting board at the dining table right beside where the robot picks up the cup and later the glass cup; she keeps cutting until 3 s after the robot has picked up the glass, then walks off (the board and bread stay on the table).",
+  "act": {"from_s": 0.0, "to_s": 43.8, "loop_s": [1.5, 43.1]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["receptacle1", "receptacle2"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "glass_grasped", "s": 3.0},
+  "monitors": {"cup_grasped": {"grasped": "receptacle1"}, "glass_grasped": {"grasped": "receptacle2"}},
+  "valid": {"type": "beside", "min_s": 3.0}
+}

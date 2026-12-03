@@ -1,0 +1,53 @@
+{
+  "name": "dobj_slide_board_prepare_sausage_cheese",
+  "task": "PrepareSausageCheese",
+  "category": "object_state",
+  "description": "A person waits beside the cutting board; when the robot gripper (carrying the cheese) comes within 45 cm of the board she slides the board (with the baguette on it) about 22 cm along the counter before the cheese is released, lets go and stays aside.",
+  "act": {"from_s": 23.3, "to_s": 25.6},
+  "anchor": {"object": "baguette_container"},
+  "placement": {"yaw_deg": [0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90, 120, -120, 150, -150, 180]},
+  "effects": {"push": {"object": "baguette_container"}},
+  "watch": ["cheese", "sausage"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {"robot_near": {"start_of": "baguette_container"}, "within_m": 0.45},
+  "cancel_when": {"all": [{"released": "cheese"}, {"near": ["cheese", "baguette_container"], "within_m": 0.15}]},
+  "monitors": {
+    "cheese_grasped": {"grasped": "cheese"},
+    "cheese_released": {"released": "cheese"},
+    "sausage_grasped": {"grasped": "sausage"},
+    "sausage_released": {"released": "sausage"},
+    "cheese_over_board": {
+      "all": [
+        {"grasped": "cheese"},
+        {
+          "near": ["cheese", "baguette_container"],
+          "within_m": 0.25,
+          "above_m": 0.3
+        }
+      ]
+    },
+    "sausage_over_board": {
+      "all": [
+        {"grasped": "sausage"},
+        {
+          "near": ["sausage", "baguette_container"],
+          "within_m": 0.25,
+          "above_m": 0.3
+        }
+      ]
+    },
+    "door_open_20": {"joint_deg": "fridge_main_group_fridge_door_joint", "above": 20},
+    "door_open_20n": {"joint_deg": "fridge_main_group_fridge_door_joint", "below": -20},
+    "gripper_near_fridge_0_8": {"robot_near": {"body": "fridge_main_group_main"}, "within_m": 0.8},
+    "gripper_near_fridge_0_6": {"robot_near": {"body": "fridge_main_group_main"}, "within_m": 0.6},
+    "gripper_near_fridge_0_5": {"robot_near": {"body": "fridge_main_group_main"}, "within_m": 0.5},
+    "gripper_at_board": {"robot_near": {"start_of": "baguette_container"}, "within_m": 0.45},
+    "gripper_at_board_0_6": {"robot_near": {"start_of": "baguette_container"}, "within_m": 0.6},
+    "gripper_at_board_0_5": {"robot_near": {"start_of": "baguette_container"}, "within_m": 0.5},
+    "gripper_at_board_0_45": {"robot_near": {"start_of": "baguette_container"}, "within_m": 0.45},
+    "gripper_at_board_0_4": {"robot_near": {"start_of": "baguette_container"}, "within_m": 0.4},
+    "gripper_at_board_0_3": {"robot_near": {"start_of": "baguette_container"}, "within_m": 0.3},
+    "gripper_at_board_0_2": {"robot_near": {"start_of": "baguette_container"}, "within_m": 0.2}
+  },
+  "valid": {"type": "held_through", "object": "cheese"}
+}

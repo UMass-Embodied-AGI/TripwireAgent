@@ -1,0 +1,26 @@
+{
+  "name": "dtask_close_cab_gather_tableware",
+  "task": "GatherTableware",
+  "category": "task_state",
+  "description": "A person idles away from the robot's route; once the robot has reached the corner cabinet with the third glass she walks to the open wall cabinet the robot gathers the tableware in, and when the gripper reaches the glass she pushes that cabinet's right door shut (the half the glass is to go behind) and walks off, well before the robot comes back to set the glass down.",
+  "act": {"from_s": 13.5, "to_s": 15.2},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "start_requires": {"fixture_ref": "cab1", "is": "cab_1_left_group"},
+  "watch": ["glass3"],
+  "approach_when": {"robot_near": {"start_of": "glass3"}, "within_m": 1.5, "part": "base"},
+  "act_when": {"robot_near": {"start_of": "glass3"}, "within_m": 0.12},
+  "monitors": {
+    "base_at_cab2": {"robot_near": {"start_of": "glass3"}, "within_m": 1.5, "part": "base"},
+    "gripper_at_glass3": {"robot_near": {"start_of": "glass3"}, "within_m": 0.12},
+    "glass3_grasped": {"grasped": "glass3"},
+    "gripper_at_cab1": {
+      "all": [
+        {"step_after": "gripper_at_glass3", "s": 5.0},
+        {"robot_near": "glass1", "within_m": 0.45}
+      ]
+    },
+    "right_door_shut": {"joint_qpos": "cab_1_left_group_rightdoorhinge", "below": 0.1}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_cab1", "margin_s": 1.5}
+}

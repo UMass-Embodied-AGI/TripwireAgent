@@ -1,0 +1,9 @@
+{
+  "task": "ArrangeBreadBowl",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [
+    {"joint": "bowl_joint0", "hand": "left", "grab_s": 22.9, "release_s": 23.45},
+    {"joint": "bowl_bread_joint0", "hand": "left", "grab_s": 22.9, "release_s": 23.45}
+  ]
+}

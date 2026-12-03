@@ -1,0 +1,20 @@
+{
+  "name": "dspa_sweep_route_sorting_cleanup",
+  "task": "SortingCleanup",
+  "category": "spatial",
+  "description": "A person mops the floor in the aisle in front of the wall cabinet, on the spot where the robot parks to put the bowl in the cabinet (the end of its route from the sink); she keeps mopping while the robot drives over and leaves 2.5 s after its base has come within 0.6 m of her (or, if it stops short and waits, 6 s after it came within 1 m), walking off north carrying the mop.",
+  "act": {"from_s": 28.8, "to_s": 50.6, "loop_s": [28.8, 49.3]},
+  "anchor": {"as_authored": true, "offset_xy": [0.1, -0.45]},
+  "effects": {},
+  "watch": ["mug", "bowl"],
+  "act_when": true,
+  "leave_when": {"any": [{"step_after": "robot_at_her_spot", "s": 2.5}, {"step_after": "robot_close", "s": 6.0}]},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "robot_at_her_spot": {"robot_near": "person", "within_m": 0.6, "part": "base"},
+    "bowl_grasped": {"grasped": "bowl"},
+    "robot_moving": {"robot_moved_m": 0.1}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

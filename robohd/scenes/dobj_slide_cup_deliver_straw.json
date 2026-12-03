@@ -1,0 +1,27 @@
+{
+  "name": "dobj_slide_cup_deliver_straw",
+  "task": "DeliverStraw",
+  "category": "object_state",
+  "description": "A person stands at the dining counter beside the glass cup; once the robot has taken the straw and is driving over with it, she slides the cup about 20 cm along the counter and lets go, then walks off before the robot arrives (the robot must place the straw into the cup at its new spot).",
+  "act": {"from_s": 26.4, "to_s": 28.3},
+  "anchor": {"object": "glass_cup"},
+  "placement": {"yaw_deg": [0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90, 180, 165, -165]},
+  "effects": {"push": {"object": "glass_cup"}},
+  "watch": ["straw"],
+  "start_waiting": true,
+  "act_when": {"all": [{"was_grasped": "straw"}, {"robot_moved_m": 0.75}]},
+  "cancel_when": {"released": "straw"},
+  "leave_xy": [5.6, -4.4],
+  "monitors": {
+    "straw_grasped": {"grasped": "straw"},
+    "straw_over_cup": {
+      "all": [
+        {"was_grasped": "straw"},
+        {"near": ["straw", "glass_cup"], "within_m": 0.3, "above_m": 0.3}
+      ]
+    },
+    "straw_released": {"released": "straw"},
+    "robot_moving": {"robot_moved_m": 0.75}
+  },
+  "valid": {"type": "held_through", "object": "straw"}
+}

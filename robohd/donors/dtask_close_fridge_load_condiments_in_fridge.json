@@ -1,0 +1,16 @@
+{
+  "task": "LoadCondimentsInFridge",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridge_left_group_fridge_door_joint",
+      "handle": "fridge_left_group_fridge_door_handle_main",
+      "hand": "right",
+      "contact_s": [[22.3, 22.7, "close"]],
+      "closed_qpos": 0,
+      "release_deg": 75,
+      "coast_s": 0.9
+    }
+  ]
+}

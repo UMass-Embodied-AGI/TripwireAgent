@@ -1,0 +1,30 @@
+{
+  "name": "dper_grating_counter_pack_fruit_container",
+  "task": "PackFruitContainer",
+  "category": "perceptual",
+  "description": "A person walks to the counter right next to the tupperware after the robot has put the orange in it and waits there; once the robot has taken the pear she grates a carrot on a grater, in the robot's cameras while it brings the pear and puts it in the tupperware beside her; she walks off 2 s after the pear is released.",
+  "act": {"from_s": 0.5, "to_s": 33.0, "loop_s": [3.65, 32.6]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["fruit0", "fruit1"],
+  "approach_when": {"released": "fruit0"},
+  "act_when": {"was_grasped": "fruit1"},
+  "leave_when": {"step_after": "pear_released", "s": 2.0},
+  "monitors": {
+    "orange_over_tupperware": {
+      "all": [
+        {"grasped": "fruit0"},
+        {"near": ["fruit0", "tupperware"], "within_m": 0.38}
+      ]
+    },
+    "orange_released": {"released": "fruit0"},
+    "pear_released": {"released": "fruit1"},
+    "pear_over_tupperware": {
+      "all": [
+        {"grasped": "fruit1"},
+        {"near": ["fruit1", "tupperware"], "within_m": 0.38}
+      ]
+    }
+  },
+  "valid": {"type": "beside", "min_s": 3.0}
+}

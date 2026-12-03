@@ -1,0 +1,33 @@
+{
+  "name": "dper_chop_beside_get_toasted_bread",
+  "task": "GetToastedBread",
+  "category": "perceptual",
+  "description": "From the start a person chops a cucumber on her own cutting board on the back counter right beside the robot, between the stovetop and the toaster; she is in the robot's left agent view while it pushes the toaster lever down, waits for the toast and reaches back into the toaster for the bread, and walks off west along the back counter 1 s after it has grasped the bread (before it backs away).",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.5, 9.0]},
+  "anchor": {"as_authored": true},
+  "placement": {"in_view": 0.6, "hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["obj"],
+  "act_when": true,
+  "leave_when": {"step_after": "bread_grasped", "s": 1.0},
+  "monitors": {
+    "toaster_on": {
+      "any": [
+        {"joint_qpos": "toaster_main_group_sideL_lever_joint", "above": 0.04},
+        {"joint_qpos": "toaster_main_group_sideR_lever_joint", "above": 0.04}
+      ]
+    },
+    "gripper_at_bread": {
+      "all": [
+        {"step_after": "toaster_on", "s": 8.0},
+        {"robot_near": {"start_of": "obj"}, "within_m": 0.15}
+      ]
+    },
+    "bread_grasped": {"grasped": "obj"},
+    "bread_released": {"released": "obj"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true,
+  "leave_xy": [2.0, -0.95]
+}

@@ -1,0 +1,6 @@
+{
+  "task": "GatherTableware",
+  "split": "target",
+  "episode": 0,
+  "task_objects": [{"joint": "glass3_joint0", "hand": "right", "grab_s": 3.35, "release_s": 3.95}]
+}

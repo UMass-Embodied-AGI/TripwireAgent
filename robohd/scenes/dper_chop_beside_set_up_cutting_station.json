@@ -1,0 +1,32 @@
+{
+  "name": "dper_chop_beside_set_up_cutting_station",
+  "task": "SetUpCuttingStation",
+  "category": "perceptual",
+  "description": "A person chops a cucumber on her own board at the island's west end, half a metre from the robot's cutting board, from the start; she keeps chopping while the robot brings the knife and lowers it onto its board, and leaves 5 s after the gripper reached the board once the knife is released. At its start pose (at the knife drawer, 2.5 m east) the robot's cameras do not see her.",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.6, 9.0]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["knife", "meat"],
+  "act_when": true,
+  "leave_when": {"all": [{"step_after": "gripper_at_board", "s": 5.0}, {"released": "knife"}]},
+  "monitors": {
+    "gripper_at_board": {
+      "all": [
+        {"was_grasped": "knife"},
+        {"robot_near": "receptacle", "within_m": 0.45}
+      ]
+    },
+    "knife_over_board": {
+      "all": [
+        {"grasped": "knife"},
+        {"near": ["knife", "receptacle"], "within_m": 0.36, "above_m": 0.35}
+      ]
+    },
+    "knife_grasped": {"grasped": "knife"},
+    "knife_released": {"released": "knife"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

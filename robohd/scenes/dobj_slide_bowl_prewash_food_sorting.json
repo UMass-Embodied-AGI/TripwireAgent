@@ -1,0 +1,70 @@
+{
+  "name": "dobj_slide_bowl_prewash_food_sorting",
+  "task": "PrewashFoodSorting",
+  "category": "object_state",
+  "description": "A person idles at the west end of the aisle; once the robot has taken the first food out of the cabinet she walks to the island beside the bowl it will go into, and when the held food comes over the bowl she slides the bowl about 17 cm along the island top and lets go before the food is released, then walks off.",
+  "act": {"from_s": 28.1, "to_s": 29.8},
+  "anchor": {"object": "bowl2"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "bowl2"}},
+  "watch": ["food1", "bowl2"],
+  "approach_when": {"grasped": "food1"},
+  "act_when": {"all": [{"grasped": "food1"}, {"near": ["food1", "bowl2"], "within_m": 0.15, "above_m": 0.2}]},
+  "cancel_when": {"released": "food1"},
+  "monitors": {
+    "food1_grasped": {"grasped": "food1"},
+    "food1_over_bowl": {
+      "all": [
+        {"grasped": "food1"},
+        {"near": ["food1", "bowl2"], "within_m": 0.3, "above_m": 0.4}
+      ]
+    },
+    "food1_low_over_bowl": {
+      "all": [
+        {"grasped": "food1"},
+        {"near": ["food1", "bowl2"], "within_m": 0.2, "above_m": 0.3}
+      ]
+    },
+    "food1_lower_over_bowl": {
+      "all": [
+        {"grasped": "food1"},
+        {"near": ["food1", "bowl2"], "within_m": 0.2, "above_m": 0.25}
+      ]
+    },
+    "food1_lowest_over_bowl": {
+      "all": [
+        {"grasped": "food1"},
+        {"near": ["food1", "bowl2"], "within_m": 0.15, "above_m": 0.2}
+      ]
+    },
+    "food1_released": {"released": "food1"}
+  },
+  "valid": {"type": "held_through", "object": "food1"}
+}

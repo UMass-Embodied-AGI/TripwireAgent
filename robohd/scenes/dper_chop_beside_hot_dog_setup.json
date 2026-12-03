@@ -1,0 +1,22 @@
+{
+  "name": "dper_chop_beside_hot_dog_setup",
+  "task": "HotDogSetup",
+  "category": "perceptual",
+  "description": "A person chops a cucumber on a board at the north edge of the dining counter from the start, across the counter from the plate, and keeps chopping until the robot has put the condiment next to the plate. The robot starts at the wall counter facing away from the dining counter; she comes into its cameras each time it works at the plate.",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.5, 9.0]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["hotdog_bun", "condiment", "sausage", "plate"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {"all": [{"was_grasped": "condiment"}, {"released": "condiment"}]},
+  "monitors": {
+    "gripper_at_plate": {"robot_near": "plate", "within_m": 0.45},
+    "bun_released": {"released": "hotdog_bun"},
+    "condiment_grasped": {"grasped": "condiment"},
+    "condiment_released": {"released": "condiment"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0}
+}

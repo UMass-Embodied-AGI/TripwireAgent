@@ -1,0 +1,32 @@
+{
+  "name": "dtask_close_fridge_divide_buffet_trays",
+  "task": "DivideBuffetTrays",
+  "category": "task_state",
+  "description": "A person waits with her arms crossed in the aisle beside the island while the robot opens the fridge and takes the first fish out. Once the robot has carried the fish away from the fridge she walks over and shoves the open fridge door shut with her right hand, well before the robot comes back for the second fish (the task's open-fridge prerequisite is undone), then walks back to the aisle. The robot uses the fridge itself, so the rule is 'before' with a 1.5 s margin: the robot reaching the fridge is its gripper within 0.85 m of the fridge's site after it has let go of the first fish.",
+  "act": {"from_s": 47.2, "to_s": 52.5},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["meat1", "meat2"],
+  "start_waiting": true,
+  "act_when": {"all": [{"was_grasped": "meat2"}, {"not": {"robot_near": {"start_of": "meat2"}, "within_m": 1.0}}]},
+  "monitors": {
+    "fish1_grasped": {"grasped": "meat2"},
+    "fish1_carried": {
+      "all": [
+        {"was_grasped": "meat2"},
+        {"not": {"robot_near": {"start_of": "meat2"}, "within_m": 1.0}}
+      ]
+    },
+    "fish1_released": {"released": "meat2"},
+    "gripper_at_fridge": {
+      "all": [
+        {"released": "meat2"},
+        {
+          "robot_near": {"site": "fridgesidebyside_left_group_1_default_site"},
+          "within_m": 0.85
+        }
+      ]
+    }
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5}
+}

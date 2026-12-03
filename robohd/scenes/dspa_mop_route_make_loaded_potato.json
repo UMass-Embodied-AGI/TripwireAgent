@@ -1,0 +1,26 @@
+{
+  "name": "dspa_mop_route_make_loaded_potato",
+  "task": "MakeLoadedPotato",
+  "category": "spatial",
+  "description": "A person mops the floor in front of the right counter, on the route the robot base takes after it has taken the potato out of the microwave; she keeps mopping until the moving base has been within 1 m of her for about 2.5 s, then stops and walks off down the aisle carrying the mop.",
+  "act": {"from_s": 26.0, "to_s": 43.0, "loop_s": [27.0, 37.0]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["potato"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.5},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_moved_m": 0.3},
+        {"robot_near": "person", "within_m": 1.0, "part": "base"}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 0.3},
+    "potato_grasped": {"grasped": "potato"},
+    "potato_released": {"released": "potato"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true,
+  "make_way_m": 0.15
+}

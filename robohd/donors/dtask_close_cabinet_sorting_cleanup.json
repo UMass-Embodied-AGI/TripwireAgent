@@ -1,0 +1,15 @@
+{
+  "task": "SortingCleanup",
+  "split": "pretrain",
+  "episode": 4,
+  "doors": [
+    {
+      "joint": "hingecabinet_3_left_group_1_rightdoorhinge",
+      "handle": "hingecabinet_3_left_group_1_right_door_handle",
+      "hand": "right",
+      "contact_s": [[30, 30.9, "close"]],
+      "closed_qpos": 0,
+      "drive": "time"
+    }
+  ]
+}

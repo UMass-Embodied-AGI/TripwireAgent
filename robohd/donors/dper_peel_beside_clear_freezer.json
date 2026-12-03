@@ -1,0 +1,9 @@
+{
+  "task": "ClearFreezer",
+  "split": "pretrain",
+  "episode": 0,
+  "props": [
+    {"name": "peeler", "asset": "lightwheel/peeler/Peeler001"},
+    {"name": "carrot", "asset": "objaverse/carrot/carrot_0"}
+  ]
+}

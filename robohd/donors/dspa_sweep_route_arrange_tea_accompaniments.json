@@ -1,0 +1,6 @@
+{
+  "task": "ArrangeTeaAccompaniments",
+  "split": "pretrain",
+  "episode": 1,
+  "props": [{"name": "broom", "primitive": "broom"}]
+}

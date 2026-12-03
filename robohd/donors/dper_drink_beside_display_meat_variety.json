@@ -1,0 +1,6 @@
+{
+  "task": "DisplayMeatVariety",
+  "split": "pretrain",
+  "episode": 0,
+  "props": [{"name": "mug", "asset": "objaverse/mug/mug_8"}]
+}

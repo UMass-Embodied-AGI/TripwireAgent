@@ -1,0 +1,28 @@
+{
+  "name": "dspa_mop_route_clear_receptacles_for_cleaning",
+  "task": "ClearReceptaclesForCleaning",
+  "category": "spatial",
+  "description": "A person mops the floor beside the sink from the first frame, on the robot's route over to the tap (the robot parks at the sink beside her twice to drop the cup and the glass cup); after the glass is in the sink she keeps mopping until the robot's base has shifted over to her side of the sink (within 0.45 m of her) for 3 s, then walks off carrying the mop.",
+  "act": {"from_s": 0.0, "to_s": 60.2, "loop_s": [0.5, 59.5]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["receptacle1", "receptacle2"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"released": "receptacle2"},
+        {"robot_near": "person", "within_m": 0.45, "part": "base"}
+      ]
+    },
+    "base_within_1m": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "cup_grasped": {"grasped": "receptacle1"},
+    "cup_released": {"released": "receptacle1"},
+    "glass_grasped": {"grasped": "receptacle2"},
+    "glass_released": {"released": "receptacle2"},
+    "tap_on": {"joint_deg": "sink_1_main_group_1_handle_joint", "above": 10}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

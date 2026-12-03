@@ -1,0 +1,54 @@
+{
+  "name": "dtask_burner_knob_multistep_steaming",
+  "task": "MultistepSteaming",
+  "category": "task_state",
+  "description": "A person walks to the island stove soon after the start and waits there; once the robot has dropped the cucumber into the pot she turns on the rear-left burner, the burner the robot is about to put the pot on, before the pot gets there.",
+  "act": {"from_s": 77.2, "to_s": 79.7},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["vegetable1", "pot"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {"all": [{"step_after": "veg_regrasped", "s": 0}, {"released": "vegetable1"}]},
+  "monitors": {
+    "veg_in_sink": {"released": "vegetable1"},
+    "veg_regrasped": {"all": [{"step_after": "veg_in_sink", "s": 0}, {"grasped": "vegetable1"}]},
+    "veg_in_pot": {"all": [{"step_after": "veg_regrasped", "s": 0}, {"released": "vegetable1"}]},
+    "pot_grasped": {"grasped": "pot"},
+    "pot_near_burner": {
+      "all": [
+        {"grasped": "pot"},
+        {
+          "near": [
+            "pot",
+            {"site": "stovetop_island_group_1_burner_on_rear_left"}
+          ],
+          "within_m": 0.15
+        }
+      ]
+    },
+    "gripper_near_burner": {
+      "all": [
+        {"step_after": "veg_in_pot", "s": 0},
+        {
+          "robot_near": {
+            "site": "stovetop_island_group_1_burner_on_rear_left"
+          },
+          "within_m": 0.25
+        }
+      ]
+    },
+    "knob_on_30": {"joint_deg": "stovetop_island_group_1_knob_rear_left_joint", "above": 30},
+    "gripper_near_burner_35": {
+      "all": [
+        {"step_after": "veg_in_pot", "s": 0},
+        {
+          "robot_near": {
+            "site": "stovetop_island_group_1_burner_on_rear_left"
+          },
+          "within_m": 0.35
+        }
+      ]
+    }
+  },
+  "valid": {"type": "before", "monitor": "gripper_near_burner", "margin_s": 1.5}
+}

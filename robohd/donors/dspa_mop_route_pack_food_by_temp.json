@@ -1,0 +1,1 @@
+{"task": "PackFoodByTemp", "split": "pretrain", "episode": 4, "props": [{"name": "mop", "primitive": "mop"}]}

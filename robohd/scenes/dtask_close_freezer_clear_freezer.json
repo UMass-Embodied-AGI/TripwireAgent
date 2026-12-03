@@ -1,0 +1,49 @@
+{
+  "name": "dtask_close_freezer_clear_freezer",
+  "task": "ClearFreezer",
+  "category": "task_state",
+  "description": "The freezer door stands open from the start. A person waits with her arms crossed on the open floor south-west of the fridge. Once the robot has released the first item in the bowl on the counter west of the fridge, she walks over and shoves the open freezer door shut by its handle before the robot comes back and its gripper reaches into the freezer for the next item (it uses the freezer itself, so the before rule with a 1.5 s margin applies), then walks back south-west.",
+  "act": {"from_s": 26.7, "to_s": 30.6},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["item1", "item2", "item3", "bowl"],
+  "start_waiting": true,
+  "act_when": {
+    "all": [
+      {
+        "any": [
+          {"all": [{"was_grasped": "item1"}, {"released": "item1"}]},
+          {"all": [{"was_grasped": "item2"}, {"released": "item2"}]},
+          {"all": [{"was_grasped": "item3"}, {"released": "item3"}]}
+        ]
+      },
+      {"joint_qpos": "fridgesidebyside_main_group_1_freezer_door_joint", "above": 0.8}
+    ]
+  },
+  "cancel_when": {"step_after": "gripper_at_freezer", "s": 0.0},
+  "leave_xy": [3.2, -3.0],
+  "monitors": {
+    "freezer_open_45": {"joint_qpos": "fridgesidebyside_main_group_1_freezer_door_joint", "above": 0.8},
+    "first_release": {
+      "any": [
+        {"all": [{"was_grasped": "item1"}, {"released": "item1"}]},
+        {"all": [{"was_grasped": "item2"}, {"released": "item2"}]},
+        {"all": [{"was_grasped": "item3"}, {"released": "item3"}]}
+      ]
+    },
+    "gripper_at_freezer": {
+      "all": [
+        {"step_after": "first_release", "s": 0.0},
+        {
+          "any": [
+            {"robot_near": {"start_of": "item1"}, "within_m": 0.25},
+            {"robot_near": {"start_of": "item2"}, "within_m": 0.25},
+            {"robot_near": {"start_of": "item3"}, "within_m": 0.25}
+          ]
+        }
+      ]
+    },
+    "freezer_shut": {"joint_qpos": "fridgesidebyside_main_group_1_freezer_door_joint", "below": 0.05}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_freezer", "margin_s": 1.5}
+}

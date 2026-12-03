@@ -1,0 +1,32 @@
+{
+  "name": "dper_peel_beside_clear_freezer",
+  "task": "ClearFreezer",
+  "category": "perceptual",
+  "description": "A person peels a carrot over the counter between the sink and the bowl from the start, standing just west of where the robot parks to fill the bowl, and keeps peeling until the robot has released all three items. Each time the robot puts an item in the bowl she works beside it, in its left agent view, within about 0.5 m of it. At the start the robot is at the freezer facing it and does not see the counter by the bowl.",
+  "act": {"from_s": 0.5, "to_s": 9.5, "loop_s": [0.9, 9.1]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["item1", "item2", "item3", "bowl"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {
+    "all": [
+      {"was_grasped": "item1"},
+      {"released": "item1"},
+      {"was_grasped": "item2"},
+      {"released": "item2"},
+      {"was_grasped": "item3"},
+      {"released": "item3"}
+    ]
+  },
+  "leave_xy": [3.0, -2.6],
+  "monitors": {
+    "gripper_at_bowl": {"robot_near": "bowl", "within_m": 0.45},
+    "item1_released": {"all": [{"was_grasped": "item1"}, {"released": "item1"}]},
+    "item2_released": {"all": [{"was_grasped": "item2"}, {"released": "item2"}]},
+    "item3_released": {"all": [{"was_grasped": "item3"}, {"released": "item3"}]}
+  },
+  "valid": {"type": "beside", "min_s": 3.0}
+}

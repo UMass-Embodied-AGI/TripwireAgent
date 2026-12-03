@@ -1,0 +1,15 @@
+{
+  "task": "SteamInMicrowave",
+  "split": "target",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "microwave_left_group_microjoint",
+      "handle": "microwave_left_group_door_handle",
+      "hand": "right",
+      "contact_s": [[39, 39.9, "close"]],
+      "closed_qpos": 0.0,
+      "drive": "time"
+    }
+  ]
+}

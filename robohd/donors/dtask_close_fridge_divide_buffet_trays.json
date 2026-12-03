@@ -1,0 +1,16 @@
+{
+  "task": "DivideBuffetTrays",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridgesidebyside_left_group_1_fridge_door_joint",
+      "handle": "fridgesidebyside_left_group_1_fridge_door_handle_main",
+      "hand": "right",
+      "contact_s": [[50.2, 50.6, "close"]],
+      "closed_qpos": 0,
+      "release_deg": 75,
+      "coast_s": 0.9
+    }
+  ]
+}

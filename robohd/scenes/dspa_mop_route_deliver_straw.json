@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_deliver_straw",
+  "task": "DeliverStraw",
+  "category": "spatial",
+  "description": "From the start a person mops the open floor between the straw drawer and the dining counter, on the robot's route from the drawer to the glass cup; she keeps mopping until the robot's base, driving with the straw, has been within 1.4 m of her for 2 s (or comes within 0.3 m of her body; its arm and the straw reach well ahead of the base), then stops and walks off carrying the mop, away from its path.",
+  "act": {"from_s": 15.87, "to_s": 34.5, "loop_s": [15.87, 23.6]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["straw"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "make_way_m": 0.3,
+  "leave_xy": [2.9, -1.9],
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.4, "part": "base"},
+        {"robot_moved_m": 0.8}
+      ]
+    },
+    "straw_grasped": {"grasped": "straw"},
+    "robot_moving": {"robot_moved_m": 0.8},
+    "straw_released": {"released": "straw"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

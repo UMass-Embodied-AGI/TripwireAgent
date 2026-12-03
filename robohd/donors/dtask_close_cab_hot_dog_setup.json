@@ -1,0 +1,16 @@
+{
+  "task": "HotDogSetup",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "cab_2_main_group_leftdoorhinge",
+      "handle": "cab_2_main_group_left_door_handle",
+      "hand": "right",
+      "contact_s": [[18.65, 19.0, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 35,
+      "coast_s": 0.5
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "dper_grate_carrot_beside_prepare_sausage_cheese",
+  "task": "PrepareSausageCheese",
+  "category": "perceptual",
+  "description": "A person grates a carrot on a grater at the counter beside the cutting board, in the robot cameras while it brings the cheese and the sausage to the board; she keeps grating until 1 s after the sausage is released, then walks off.",
+  "act": {"from_s": 0.0, "to_s": 9.0, "loop_s": [2.25, 8.05]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["cheese", "sausage"],
+  "act_when": true,
+  "leave_when": {"step_after": "sausage_released", "s": 1.0},
+  "monitors": {
+    "cheese_grasped": {"grasped": "cheese"},
+    "cheese_released": {"released": "cheese"},
+    "sausage_grasped": {"grasped": "sausage"},
+    "sausage_released": {"released": "sausage"},
+    "cheese_over_board": {
+      "all": [
+        {"grasped": "cheese"},
+        {
+          "near": ["cheese", "baguette_container"],
+          "within_m": 0.25,
+          "above_m": 0.3
+        }
+      ]
+    },
+    "sausage_over_board": {
+      "all": [
+        {"grasped": "sausage"},
+        {
+          "near": ["sausage", "baguette_container"],
+          "within_m": 0.25,
+          "above_m": 0.3
+        }
+      ]
+    },
+    "door_open_20": {"joint_deg": "fridge_main_group_fridge_door_joint", "above": 20},
+    "door_open_20n": {"joint_deg": "fridge_main_group_fridge_door_joint", "below": -20},
+    "gripper_near_fridge_0_8": {"robot_near": {"body": "fridge_main_group_main"}, "within_m": 0.8},
+    "gripper_near_fridge_0_6": {"robot_near": {"body": "fridge_main_group_main"}, "within_m": 0.6},
+    "gripper_near_fridge_0_5": {"robot_near": {"body": "fridge_main_group_main"}, "within_m": 0.5},
+    "gripper_at_board": {"robot_near": {"start_of": "baguette_container"}, "within_m": 0.35}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

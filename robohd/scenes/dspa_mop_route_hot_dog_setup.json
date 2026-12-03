@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_hot_dog_setup",
+  "task": "HotDogSetup",
+  "category": "spatial",
+  "description": "A person mops the aisle floor between the wall counter and the dining counter, on the robot's route, from the first frame. The robot starts about 1.6 m from her at the counter, so 'close' means its base within 1.3 m of her after it has driven at least 0.3 m (it carries the hot dog bun to the plate). Two seconds after that she stops and carries the mop north-west to the open floor by the dishwasher, off the route the robot drives back on; if its body comes within 0.35 m of hers first she makes way at once.",
+  "act": {"from_s": 0.0, "to_s": 13.9, "loop_s": [1.0, 7.3]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["hotdog_bun", "condiment", "sausage"],
+  "act_when": true,
+  "start_acting": true,
+  "make_way_m": 0.35,
+  "leave_xy": [1.3, -1.35],
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.3, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "robot_moving": {"robot_moved_m": 0.1},
+    "bun_grasped": {"grasped": "hotdog_bun"},
+    "bun_released": {"released": "hotdog_bun"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"}
+}

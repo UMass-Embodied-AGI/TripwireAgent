@@ -1,0 +1,6 @@
+{
+  "task": "ArrangeBreadBasket",
+  "split": "target",
+  "episode": 0,
+  "task_objects": [{"joint": "basket_joint0", "hand": "right", "grab_s": 23.1, "release_s": 23.65}]
+}

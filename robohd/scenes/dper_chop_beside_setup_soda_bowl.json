@@ -1,0 +1,23 @@
+{
+  "name": "dper_chop_beside_setup_soda_bowl",
+  "task": "SetupSodaBowl",
+  "category": "perceptual",
+  "description": "A person chops a cucumber on her own board on the east side of the dining counter from the first frame, facing the robot across the counter while it puts the two sodas from the fridge into the ice bowl in front of her (her hands about 0.9 m from the bowl). Three seconds after the second soda is in the bowl she stops and walks off north-east, away from the robot. At its start pose the robot faces the fridge with her behind it.",
+  "act": {"from_s": 0.5, "to_s": 10.0, "loop_s": [0.5, 9.5]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["soda1", "soda2", "ice_bowl"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {"step_after": "soda1_released", "s": 3.0},
+  "monitors": {
+    "soda2_grasped": {"grasped": "soda2"},
+    "soda2_released": {"all": [{"was_grasped": "soda2"}, {"released": "soda2"}]},
+    "soda1_grasped": {"grasped": "soda1"},
+    "soda1_released": {"all": [{"was_grasped": "soda1"}, {"released": "soda1"}]}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "leave_xy": [3.3, -1.1]
+}

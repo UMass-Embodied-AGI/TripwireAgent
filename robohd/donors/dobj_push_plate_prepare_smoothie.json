@@ -1,0 +1,6 @@
+{
+  "task": "PrepareSmoothie",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "plate_joint0", "hand": "right", "grab_s": 16.3, "release_s": 17.05}]
+}

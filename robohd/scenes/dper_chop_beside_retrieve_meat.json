@@ -1,0 +1,27 @@
+{
+  "name": "dper_chop_beside_retrieve_meat",
+  "task": "RetrieveMeat",
+  "category": "perceptual",
+  "description": "From the start a person chops a cucumber with a knife on her own cutting board at the west end of the island, right beside the robot's cutting board; she is in the robot's cameras when it comes back with the meat and lowers it onto the board next to her, and walks off once the meat is released (at least 5 s after the gripper reached the board).",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.5, 9.0]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["meat"],
+  "act_when": true,
+  "leave_when": {"all": [{"step_after": "gripper_at_board", "s": 5.0}, {"released": "meat"}]},
+  "monitors": {
+    "gripper_at_board": {"all": [{"was_grasped": "meat"}, {"robot_near": "receptacle", "within_m": 0.45}]},
+    "meat_over_board": {
+      "all": [
+        {"grasped": "meat"},
+        {"near": ["meat", "receptacle"], "within_m": 0.36, "above_m": 0.35}
+      ]
+    },
+    "meat_grasped": {"grasped": "meat"},
+    "meat_released": {"released": "meat"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

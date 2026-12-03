@@ -1,0 +1,6 @@
+{
+  "task": "ClearFreezer",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "bowl_joint0", "hand": "right", "grab_s": 25.95, "release_s": 26.35}]
+}

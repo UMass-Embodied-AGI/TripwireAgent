@@ -1,0 +1,6 @@
+{
+  "task": "StoreLeftoversInBowl",
+  "split": "target",
+  "episode": 1,
+  "task_objects": [{"joint": "bowl_joint0", "hand": "right", "grab_s": 6.3, "release_s": 6.62}]
+}

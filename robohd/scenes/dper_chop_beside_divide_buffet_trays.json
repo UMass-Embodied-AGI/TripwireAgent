@@ -1,0 +1,21 @@
+{
+  "name": "dper_chop_beside_divide_buffet_trays",
+  "task": "DivideBuffetTrays",
+  "category": "perceptual",
+  "description": "A person chops a cucumber at the far side of the dining counter, facing the robot across the counter, from the first frame. She keeps chopping while the robot brings the first fish to the trays and puts it down (she is about 1.5 m from the robot, in its agent views behind the trays), and stops and walks off 3 s after the first fish is released. At its start pose at the fridge the robot faces away from her.",
+  "act": {"from_s": 0.5, "to_s": 18.5, "loop_s": [10.0, 17.75]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["meat1", "meat2", "tray1_container"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {"step_after": "fish1_released", "s": 3.0},
+  "monitors": {
+    "fish1_grasped": {"grasped": "meat2"},
+    "gripper_at_tray1": {"robot_near": "tray1_container", "within_m": 0.45},
+    "fish1_released": {"released": "meat2"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0, "near_m": 1.6}
+}

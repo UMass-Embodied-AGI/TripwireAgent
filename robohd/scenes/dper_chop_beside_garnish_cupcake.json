@@ -1,0 +1,23 @@
+{
+  "name": "dper_chop_beside_garnish_cupcake",
+  "task": "GarnishCupcake",
+  "category": "perceptual",
+  "description": "From the start a person chops a cucumber on her own board on the counter between the sink and the coffee machine, right beside the robot at the open cabinet over the sink, in its left agent view while it reaches in and takes the cinnamon bottle; she keeps chopping while it drives off round the island and walks off once it has set the cinnamon down by the cupcake plate.",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.5, 9.0]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["cinnamon", "chocolate"],
+  "act_when": true,
+  "leave_when": {"all": [{"was_grasped": "cinnamon"}, {"released": "cinnamon"}]},
+  "monitors": {
+    "gripper_near_cinnamon": {"robot_near": {"start_of": "cinnamon"}, "within_m": 0.25},
+    "cinnamon_grasped": {"grasped": "cinnamon"},
+    "cinnamon_taken": {"any": [{"grasped": "cinnamon"}, {"moved": "cinnamon", "m": 0.03}]},
+    "robot_moving": {"robot_moved_m": 0.3},
+    "cinnamon_released": {"all": [{"was_grasped": "cinnamon"}, {"released": "cinnamon"}]}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

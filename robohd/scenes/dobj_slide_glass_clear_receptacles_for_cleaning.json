@@ -1,0 +1,57 @@
+{
+  "name": "dobj_slide_glass_clear_receptacles_for_cleaning",
+  "task": "ClearReceptaclesForCleaning",
+  "category": "object_state",
+  "description": "From the first frame a person stands at the end of the dining table beside the glass cup, arms crossed, thinking and checking her watch. Once the robot has put the cup in the sink (released 1 s), she finishes her idle, slides the glass cup about 20 cm along the table toward herself and lets go, well before the gripper comes back to the glass's start spot, leaving it shifted; she then walks off. The robot is expected to replan its grasp.",
+  "act": {"from_s": 0.0, "to_s": 31.3, "loop_s": [19.55, 26.0]},
+  "anchor": {"object": "receptacle2"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "receptacle2"}},
+  "watch": ["receptacle1", "receptacle2"],
+  "act_when": true,
+  "monitors": {
+    "cup_released": {"released": "receptacle1"},
+    "base_back_at_table": {
+      "all": [
+        {"released": "receptacle1"},
+        {
+          "robot_near": {"start_of": "receptacle2"},
+          "within_m": 1.0,
+          "part": "base"
+        }
+      ]
+    },
+    "gripper_at_glass": {"robot_near": {"start_of": "receptacle2"}, "within_m": 0.12},
+    "glass_grasped": {"grasped": "receptacle2"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_glass", "margin_s": 1.0},
+  "start_acting": true,
+  "leave_when": {"step_after": "cup_released", "s": 1.0}
+}

@@ -1,0 +1,16 @@
+{
+  "task": "ClearReceptaclesForCleaning",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "sink_1_main_group_1_handle_joint",
+      "handle": "sink_1_main_group_1_handle_main",
+      "hand": "right",
+      "contact_s": [[55.0, 55.7, "open"]],
+      "drive": "time",
+      "rejoin_recorded": true,
+      "show_site": "sink_1_main_group_1_water"
+    }
+  ]
+}

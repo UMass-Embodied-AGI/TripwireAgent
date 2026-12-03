@@ -1,0 +1,11 @@
+{
+  "task": "SetupSodaBowl",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [
+    {"joint": "ice_bowl_joint0", "hand": "right", "grab_s": 39.62, "release_s": 40.0},
+    {"joint": "ice1_joint0", "hand": "right", "grab_s": 39.62, "release_s": 40.0},
+    {"joint": "ice2_joint0", "hand": "right", "grab_s": 39.62, "release_s": 40.0},
+    {"joint": "ice3_joint0", "hand": "right", "grab_s": 39.62, "release_s": 40.0}
+  ]
+}

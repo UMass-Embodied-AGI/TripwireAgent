@@ -1,0 +1,6 @@
+{
+  "task": "SanitizePrepCuttingBoard",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "dish_brush_joint0", "hand": "right", "grab_s": 18.65, "release_s": 19.2}]
+}

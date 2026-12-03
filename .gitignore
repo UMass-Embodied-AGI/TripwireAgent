@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+.pytest_cache/
+build/
+dist/
+
+# data, checkpoints, results and keys never enter the repository
+/data/
+/runtimes/
+/checkpoints/
+/runs/
+/outputs/
+*.mp4
+*.log
+.env
+.env.*
+*.key

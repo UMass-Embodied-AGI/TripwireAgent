@@ -1,0 +1,6 @@
+{
+  "task": "DeliverStraw",
+  "split": "target",
+  "episode": 1,
+  "task_objects": [{"joint": "glass_cup_joint0", "hand": "right", "grab_s": 27.25, "release_s": 27.7}]
+}

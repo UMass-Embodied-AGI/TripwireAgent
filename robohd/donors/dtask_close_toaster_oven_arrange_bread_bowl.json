@@ -1,0 +1,15 @@
+{
+  "task": "ArrangeBreadBowl",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "toaster_oven_main_group_1_door_joint",
+      "handle": "toaster_oven_main_group_1_door_handle_main",
+      "hand": "left",
+      "contact_s": [[0.25, 1.05, "close"]],
+      "closed_qpos": 0.0,
+      "drive": "time"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "task": "RetrieveMeat",
+  "split": "pretrain",
+  "episode": 2,
+  "task_objects": [{"joint": "receptacle_joint0", "hand": "right", "grab_s": 32.3, "release_s": 32.7}]
+}

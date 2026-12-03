@@ -1,0 +1,15 @@
+{
+  "task": "SanitizePrepCuttingBoard",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "sink_1_main_group_handle_joint",
+      "handle": "sink_1_main_group_handle",
+      "hand": "right",
+      "contact_s": [[28.6, 29.3, "open"]],
+      "drive": "time",
+      "show_site": "sink_1_main_group_water"
+    }
+  ]
+}

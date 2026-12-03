@@ -1,0 +1,20 @@
+{
+  "name": "dspa_sweep_route_mixed_fruit_platter",
+  "task": "MixedFruitPlatter",
+  "category": "spatial",
+  "description": "A person sweeps the floor on the robot's route from the fridge to the dining counter from the first frame; she keeps sweeping until the robot's base has been within 1 m of her for 3 s, then turns, carries the broom off and clears the route.",
+  "act": {"from_s": 0.0, "to_s": 21.5, "loop_s": [14.5, 19.333]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["fruit1", "fruit2"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 3.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "robot_within_1_5": {"robot_near": "person", "within_m": 1.5, "part": "base"},
+    "kiwi_grasped": {"grasped": "fruit1"},
+    "kiwi_released": {"released": "fruit1"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

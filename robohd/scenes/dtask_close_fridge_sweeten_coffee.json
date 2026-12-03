@@ -1,0 +1,26 @@
+{
+  "name": "dtask_close_fridge_sweeten_coffee",
+  "task": "SweetenCoffee",
+  "category": "task_state",
+  "description": "A person walks to the open fridge at the start; once the robot has picked up the sugar cube she pushes the fridge door shut and walks off, before the robot drives over and reaches in for the milk (it must reopen the fridge).",
+  "act": {"from_s": 9.5, "to_s": 11.8},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "start_requires": {
+    "all": [
+      {"fixture_ref": "fridge", "is": "fridge_1_main_group_3"},
+      {"joint_qpos": "fridge_1_main_group_3_fridge_door_joint", "above": 0.8}
+    ]
+  },
+  "watch": ["sugar_cube", "milk"],
+  "approach_when": true,
+  "act_when": {"was_grasped": "sugar_cube"},
+  "monitors": {
+    "sugar_grasped": {"grasped": "sugar_cube"},
+    "sugar_released": {"released": "sugar_cube"},
+    "robot_moving": {"robot_moved_m": 0.1},
+    "gripper_at_milk": {"robot_near": {"start_of": "milk"}, "within_m": 0.45},
+    "fridge_shut": {"joint_qpos": "fridge_1_main_group_3_fridge_door_joint", "below": 0.1}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_milk", "margin_s": 1.5}
+}

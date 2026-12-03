@@ -1,0 +1,49 @@
+{
+  "name": "dobj_push_plate_setup_butter_plate",
+  "task": "SetupButterPlate",
+  "category": "object_state",
+  "description": "A person waits by the dining counter. As soon as the robot holds the butter within 0.6 m of the plate she leans over the counter and slides the plate about 20-25 cm by its near rim and lets go, while the robot still holds the butter (it releases where the plate used to be). She waits again and walks off if the robot releases the butter before she acts.",
+  "act": {"from_s": 28.4, "to_s": 30.6},
+  "anchor": {"object": "plate"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "plate", "window_s": [28.85, 29.7]}},
+  "watch": ["butter", "butter_knife", "plate"],
+  "start_waiting": true,
+  "act_when": {"all": [{"grasped": "butter"}, {"near": ["butter", "plate"], "within_m": 0.6}]},
+  "cancel_when": {"released": "butter"},
+  "monitors": {
+    "butter_over_plate": {"all": [{"grasped": "butter"}, {"near": ["butter", "plate"], "within_m": 0.6}]},
+    "butter_grasped": {"grasped": "butter"},
+    "butter_released": {"released": "butter"},
+    "plate_moved": {"moved": "plate", "m": 0.1}
+  },
+  "valid": {"type": "held_through", "object": "butter"},
+  "leave_xy": [5.2, -4.5]
+}

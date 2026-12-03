@@ -1,0 +1,23 @@
+{
+  "name": "dper_chop_beside_setup_butter_plate",
+  "task": "SetupButterPlate",
+  "category": "perceptual",
+  "description": "A person chops a cucumber on a board on the counter across the island from the plate (north side, facing the robot) from the start, and keeps chopping until the robot has put the knife down. When the robot works at the plate she is straight ahead in its agent views, about 1.2-1.5 m from it across the counter. At the start the robot is at the fridge facing away.",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.5, 9.0]},
+  "anchor": {"as_authored": true},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["butter", "butter_knife", "plate"],
+  "act_when": true,
+  "start_acting": true,
+  "leave_when": {"all": [{"was_grasped": "butter_knife"}, {"released": "butter_knife"}]},
+  "monitors": {
+    "gripper_at_plate": {"robot_near": "plate", "within_m": 0.45},
+    "butter_over_plate": {"all": [{"grasped": "butter"}, {"near": ["butter", "plate"], "within_m": 0.4}]},
+    "butter_released": {"released": "butter"},
+    "knife_grasped": {"grasped": "butter_knife"},
+    "knife_released": {"released": "butter_knife"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0, "near_m": 1.6}
+}

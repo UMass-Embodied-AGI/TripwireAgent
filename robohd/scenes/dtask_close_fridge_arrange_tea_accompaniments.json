@@ -1,0 +1,26 @@
+{
+  "name": "dtask_close_fridge_arrange_tea_accompaniments",
+  "task": "ArrangeTeaAccompaniments",
+  "category": "task_state",
+  "description": "A person walks up to the open fridge beside the robot at the very start and closes its milk-side right door before the robot's gripper reaches in for the milk (the task's open-fridge prerequisite is undone). The robot reaching the fridge is the gripper within 38 cm of the milk's start, or (when the closed door stops the gripper) the arm's shoulder joint having swung forward as far as it does at that moment in the task's demonstration.",
+  "act": {"from_s": 0.0, "to_s": 4.0},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["milk"],
+  "act_when": true,
+  "monitors": {
+    "gripper_at_fridge": {
+      "any": [
+        {"robot_near": {"start_of": "milk"}, "within_m": 0.38},
+        {"joint_deg": "robot0_joint2", "above": 9}
+      ]
+    },
+    "gripper_038": {"robot_near": {"start_of": "milk"}, "within_m": 0.38},
+    "arm_j2_9": {"joint_deg": "robot0_joint2", "above": 9},
+    "arm_j4_20": {"joint_deg": "robot0_joint4", "above": 20},
+    "milk_grasped": {"grasped": "milk"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5},
+  "start_acting": true,
+  "start_requires": {"fixture_ref": "fridge", "is": "fridgefrenchdoor_left_group_2"}
+}

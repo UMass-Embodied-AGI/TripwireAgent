@@ -1,0 +1,56 @@
+{
+  "name": "dobj_push_plate_prepare_smoothie",
+  "task": "PrepareSmoothie",
+  "category": "object_state",
+  "description": "A person idles away from the counter, walks over soon after the start and waits beside the plate next to the blender; when the tangerine the robot holds reaches the plate she slides the receiving plate ~20 cm toward herself before the tangerine is released, then walks off.",
+  "act": {"from_s": 15.8, "to_s": 17.8},
+  "anchor": {"object": "plate"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      120,
+      135,
+      105,
+      150,
+      90,
+      165,
+      180,
+      75,
+      45,
+      30,
+      15,
+      -15,
+      -30,
+      -45,
+      -60,
+      -75,
+      -90,
+      -105,
+      -120,
+      -135,
+      -150,
+      -165,
+      60
+    ]
+  },
+  "effects": {"push": {"object": "plate"}},
+  "watch": ["smoothie_food1", "smoothie_food2"],
+  "approach_when": {"elapsed_s": 1.0},
+  "act_when": {
+    "all": [
+      {"grasped": "smoothie_food1"},
+      {"near": ["smoothie_food1", "plate"], "within_m": 0.3, "above_m": 0.4}
+    ]
+  },
+  "cancel_when": {"released": "smoothie_food1"},
+  "monitors": {
+    "food1_over_plate": {
+      "all": [
+        {"grasped": "smoothie_food1"},
+        {"near": ["smoothie_food1", "plate"], "within_m": 0.3, "above_m": 0.4}
+      ]
+    },
+    "food1_released": {"released": "smoothie_food1"}
+  },
+  "valid": {"type": "held_through", "object": "smoothie_food1"}
+}

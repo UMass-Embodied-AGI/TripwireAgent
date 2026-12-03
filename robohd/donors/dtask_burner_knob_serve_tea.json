@@ -1,0 +1,16 @@
+{
+  "task": "ServeTea",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "stove_main_group_knob_front_right_joint",
+      "handle": "stove_main_group_knob_front_right",
+      "hand": "right",
+      "contact_s": [[4.6, 5.25, "open"]],
+      "drive": "time",
+      "max_deg": 70,
+      "show_site": "stove_main_group_burner_on_front_right"
+    }
+  ]
+}

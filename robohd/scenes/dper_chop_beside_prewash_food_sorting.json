@@ -1,0 +1,22 @@
+{
+  "name": "dper_chop_beside_prewash_food_sorting",
+  "task": "PrewashFoodSorting",
+  "category": "perceptual",
+  "description": "From the start a person chops a cucumber with a knife on her own cutting board on the wall counter just west of the open wall cabinet; she is beside the robot and in its cameras while it reaches into the cabinet for the first food and, later, the second, and walks off 3 s after it has grasped the second food.",
+  "act": {"from_s": 0.5, "to_s": 9.7, "loop_s": [0.5, 9.0]},
+  "anchor": {"fixture_ref": "cabinet", "side_m": [0.0, 0.15, -0.15, 0.3, -0.3, 0.5, -0.5]},
+  "placement": {"in_view": 0.25, "hands_over_counter": true},
+  "start_robot_m": 0.1,
+  "effects": {},
+  "watch": ["food1", "food2", "bowl2"],
+  "act_when": true,
+  "leave_when": {"step_after": "food2_grasped", "s": 3.0},
+  "monitors": {
+    "food1_grasped": {"grasped": "food1"},
+    "food1_released": {"released": "food1"},
+    "food2_grasped": {"grasped": "food2"},
+    "food2_released": {"released": "food2"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "start_acting": true
+}

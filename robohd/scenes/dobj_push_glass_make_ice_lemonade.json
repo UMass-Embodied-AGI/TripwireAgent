@@ -1,0 +1,64 @@
+{
+  "name": "dobj_push_glass_make_ice_lemonade",
+  "task": "MakeIceLemonade",
+  "category": "object_state",
+  "description": "A person idles away from the counter; once the robot has opened the fridge she walks to the lemonade glass and waits beside it; when the robot, holding the lemon wedge, drives toward the counter (wedge within 1.4 m of the glass) she slides the receiving glass ~18 cm along the counter before the wedge is placed, then walks off out of the robot's way.",
+  "act": {"from_s": 32.0, "to_s": 33.2},
+  "anchor": {"object": "glass_cup"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "glass_cup"}},
+  "watch": ["lemon_wedge"],
+  "approach_when": {"joint_deg": "fridge_main_group_fridge_door_joint", "above": 60},
+  "act_when": {"all": [{"grasped": "lemon_wedge"}, {"near": ["lemon_wedge", "glass_cup"], "within_m": 1.4}]},
+  "cancel_when": {"released": "lemon_wedge"},
+  "monitors": {
+    "wedge_grasped": {"grasped": "lemon_wedge"},
+    "wedge_heading_to_glass": {
+      "all": [
+        {"grasped": "lemon_wedge"},
+        {"near": ["lemon_wedge", "glass_cup"], "within_m": 1.4}
+      ]
+    },
+    "wedge_over_glass": {
+      "all": [
+        {"grasped": "lemon_wedge"},
+        {
+          "near": ["lemon_wedge", "glass_cup"],
+          "within_m": 0.15,
+          "above_m": 0.3
+        }
+      ]
+    },
+    "base_at_counter": {"robot_near": "glass_cup", "within_m": 0.5, "part": "base"},
+    "wedge_released": {"released": "lemon_wedge"},
+    "fridge_opened": {"joint_deg": "fridge_main_group_fridge_door_joint", "above": 60}
+  },
+  "valid": {"type": "held_through", "object": "lemon_wedge"}
+}

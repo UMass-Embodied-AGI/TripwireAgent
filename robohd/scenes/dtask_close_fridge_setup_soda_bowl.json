@@ -1,0 +1,24 @@
+{
+  "name": "dtask_close_fridge_setup_soda_bowl",
+  "task": "SetupSodaBowl",
+  "category": "task_state",
+  "description": "A person waits with her arms crossed near the back wall while the robot opens both fridge doors, takes the first soda and carries it to the ice bowl on the dining counter. Once it has let go of the first soda in the bowl she walks over to the fridge and shoves its right door shut (the door in front of the second soda) with her right hand, well before the robot is back for the second soda (the task's open-fridge prerequisite is undone; the robot itself uses this door, so the timing rule is before with a 1.5 s margin), then walks back toward the wall. The robot reaching the fridge again is its gripper within 0.25 m of the second soda's start position after the first soda's release.",
+  "act": {"from_s": 54.4, "to_s": 58.8},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["soda1", "soda2", "ice_bowl"],
+  "start_waiting": true,
+  "act_when": {"all": [{"was_grasped": "soda2"}, {"released": "soda2"}]},
+  "monitors": {
+    "soda2_released": {"all": [{"was_grasped": "soda2"}, {"released": "soda2"}]},
+    "gripper_at_soda1": {
+      "all": [
+        {"all": [{"was_grasped": "soda2"}, {"released": "soda2"}]},
+        {"robot_near": {"start_of": "soda1"}, "within_m": 0.25}
+      ]
+    },
+    "soda1_grasped": {"grasped": "soda1"},
+    "soda1_released": {"all": [{"was_grasped": "soda1"}, {"released": "soda1"}]}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_soda1", "margin_s": 1.5}
+}

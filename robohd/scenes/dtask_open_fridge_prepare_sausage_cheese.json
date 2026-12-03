@@ -1,0 +1,51 @@
+{
+  "name": "dtask_open_fridge_prepare_sausage_cheese",
+  "task": "PrepareSausageCheese",
+  "category": "task_state",
+  "description": "A person stands by the fridge at the start and opens its door before the robot gripper reaches the handle (the robot door-opening step is done for it), then walks off.",
+  "act": {"from_s": 1.6, "to_s": 4.6},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["cheese", "sausage"],
+  "act_when": true,
+  "monitors": {
+    "cheese_grasped": {"grasped": "cheese"},
+    "cheese_released": {"released": "cheese"},
+    "sausage_grasped": {"grasped": "sausage"},
+    "sausage_released": {"released": "sausage"},
+    "cheese_over_board": {
+      "all": [
+        {"grasped": "cheese"},
+        {
+          "near": ["cheese", "baguette_container"],
+          "within_m": 0.25,
+          "above_m": 0.3
+        }
+      ]
+    },
+    "sausage_over_board": {
+      "all": [
+        {"grasped": "sausage"},
+        {
+          "near": ["sausage", "baguette_container"],
+          "within_m": 0.25,
+          "above_m": 0.3
+        }
+      ]
+    },
+    "door_open_20": {"joint_deg": "fridge_main_group_fridge_door_joint", "above": 20},
+    "door_open_20n": {"joint_deg": "fridge_main_group_fridge_door_joint", "below": -20},
+    "door_open_5": {"joint_deg": "fridge_main_group_fridge_door_joint", "above": 5},
+    "door_open_5n": {"joint_deg": "fridge_main_group_fridge_door_joint", "below": -5},
+    "gripper_at_fridge_front": {
+      "robot_near": {"body": "fridge_main_group_freezer_door"},
+      "within_m": 0.55
+    },
+    "gripper_at_fridge_front_0_5": {
+      "robot_near": {"body": "fridge_main_group_freezer_door"},
+      "within_m": 0.5
+    }
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge_front", "margin_s": 1.5},
+  "start_acting": true
+}

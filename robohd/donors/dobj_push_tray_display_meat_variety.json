@@ -1,0 +1,6 @@
+{
+  "task": "DisplayMeatVariety",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "serving_tray_joint0", "hand": "right", "grab_s": 12.5, "release_s": 13.1}]
+}

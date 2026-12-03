@@ -1,0 +1,56 @@
+{
+  "name": "dobj_slide_mug_sweeten_coffee",
+  "task": "SweetenCoffee",
+  "category": "object_state",
+  "description": "A person walks over to the coffee counter at the start and waits beside the coffee mug; when the sugar cube the robot holds reaches the mug, she slides the mug about 20 cm along the counter before the cube is dropped in, then walks off (the robot must replan where to drop it).",
+  "act": {"from_s": 8.0, "to_s": 10.2},
+  "anchor": {"object": "coffee"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "coffee"}},
+  "watch": ["sugar_cube"],
+  "approach_when": true,
+  "act_when": {
+    "all": [
+      {"grasped": "sugar_cube"},
+      {"near": ["sugar_cube", "coffee"], "within_m": 0.15, "above_m": 0.3}
+    ]
+  },
+  "cancel_when": {"released": "sugar_cube"},
+  "monitors": {
+    "sugar_over_mug": {
+      "all": [
+        {"grasped": "sugar_cube"},
+        {"near": ["sugar_cube", "coffee"], "within_m": 0.15, "above_m": 0.3}
+      ]
+    },
+    "sugar_released": {"released": "sugar_cube"}
+  },
+  "valid": {"type": "held_through", "object": "sugar_cube"}
+}

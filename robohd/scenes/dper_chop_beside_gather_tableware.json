@@ -1,0 +1,26 @@
+{
+  "name": "dper_chop_beside_gather_tableware",
+  "task": "GatherTableware",
+  "category": "perceptual",
+  "description": "A person cuts a cucumber on a cutting board on the counter right beside the wall cabinet the robot gathers the tableware in, from the start; she keeps chopping while the robot comes back with the third glass and works in that cabinet next to her, until a few seconds after the glass is set down beside the others, then walks off.",
+  "act": {"from_s": 0.5, "to_s": 10.0, "loop_s": [1.0, 9.75]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["glass3"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "glass3_at_cab1", "s": 6.0},
+  "monitors": {
+    "glass3_moved": {"moved": "glass3", "m": 0.5},
+    "glass3_at_cab1": {
+      "all": [
+        {"moved": "glass3", "m": 0.5},
+        {"near": ["glass3", "glass1"], "within_m": 0.25},
+        {"not": {"robot_near": "glass3", "within_m": 0.15}}
+      ]
+    }
+  },
+  "valid": {"type": "beside", "min_s": 3.0},
+  "placement": {"hands_over_counter": true},
+  "start_robot_m": 0.1
+}

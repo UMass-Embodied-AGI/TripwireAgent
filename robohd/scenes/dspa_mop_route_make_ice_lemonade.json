@@ -1,0 +1,18 @@
+{
+  "name": "dspa_mop_route_make_ice_lemonade",
+  "task": "MakeIceLemonade",
+  "category": "spatial",
+  "description": "A person mops the floor in front of the counter by the lemonade glass, on the robot's route from the fridge to the counter (the spot the robot parks at to fill the glass); she keeps mopping until the robot's base has been within 1 m of her for 1 s, then finishes the stroke and walks off carrying the mop.",
+  "act": {"from_s": 1.0, "to_s": 6.7, "loop_s": [2.4, 6.45]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["lemon_wedge"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 1.0},
+  "monitors": {
+    "robot_close": {"robot_near": "person", "within_m": 1.0, "part": "base"},
+    "wedge_grasped": {"grasped": "lemon_wedge"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

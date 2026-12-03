@@ -1,0 +1,15 @@
+{
+  "task": "PackIdenticalLunches",
+  "split": "target",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridge_right_group_fridge_door_joint",
+      "handle": "fridge_right_group_fridge_door_handle",
+      "hand": "right",
+      "contact_s": [[10, 10.9, "close"]],
+      "closed_qpos": 0,
+      "drive": "time"
+    }
+  ]
+}

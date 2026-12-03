@@ -1,0 +1,16 @@
+{
+  "task": "SetUpCuttingStation",
+  "split": "target",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "island_cab_left_island_group_4_slidejoint",
+      "handle": "island_cab_left_island_group_4_door_handle",
+      "hand": "right",
+      "contact_s": [[3.3, 3.8, "close"]],
+      "drawer": true,
+      "drive": "time",
+      "closed_qpos": 0.0
+    }
+  ]
+}

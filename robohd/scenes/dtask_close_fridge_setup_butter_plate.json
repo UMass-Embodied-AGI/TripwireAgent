@@ -1,0 +1,26 @@
+{
+  "name": "dtask_close_fridge_setup_butter_plate",
+  "task": "SetupButterPlate",
+  "category": "task_state",
+  "description": "A person waits with her arms crossed in the aisle north of the fridge. Once the robot has opened the fridge door wide (it uses the fridge itself, so the before rule with a 1.5 s margin applies) she steps up and shoves the door shut by its handle before the gripper reaches in for the butter, then walks off east along the aisle.",
+  "act": {"from_s": 10.6, "to_s": 12.4},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["butter", "butter_knife", "plate"],
+  "start_waiting": true,
+  "act_when": {"joint_deg": "fridge_left_group_fridge_door_joint", "above": 75},
+  "cancel_when": {"any": [{"was_grasped": "butter"}, {"moved": "butter", "m": 0.05}]},
+  "leave_xy": [3.3, -1.35],
+  "monitors": {
+    "fridge_open_75": {"joint_deg": "fridge_left_group_fridge_door_joint", "above": 75},
+    "gripper_at_fridge": {
+      "all": [
+        {"joint_deg": "fridge_left_group_fridge_door_joint", "above": 45},
+        {"robot_near": {"start_of": "butter"}, "within_m": 0.5}
+      ]
+    },
+    "butter_grasped": {"grasped": "butter"},
+    "butter_moved": {"moved": "butter", "m": 0.05}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_fridge", "margin_s": 1.5}
+}

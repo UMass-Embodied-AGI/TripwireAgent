@@ -1,0 +1,48 @@
+{
+  "name": "dtask_close_cab_set_bowls_for_soup",
+  "task": "SetBowlsForSoup",
+  "category": "task_state",
+  "description": "A person waits with her arms crossed near the sink counter while the robot opens the wall cabinet and takes the first bowl to the dining counter. When that bowl sits on its plate (within 0.12 m of it and at most 0.1 m above it; the grasp check loses the bowl while the robot drives, so released would fire early) she walks to the cabinet and swings its open left door shut, the door the second bowl sits behind, then walks off south-west. Valid when the door is shut at least 1.5 s before the gripper comes back within 0.35 m of the second bowl (the robot uses this door itself).",
+  "act": {"from_s": 96.7, "to_s": 100.1},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "start_requires": {"fixture_ref": "cab", "is": "hingecabinet_1_main_group_1"},
+  "watch": ["bowl1", "bowl2", "plate1", "plate2"],
+  "approach_when": {
+    "all": [
+      {"was_grasped": "bowl2"},
+      {"robot_near": {"start_of": "plate2"}, "within_m": 1.2, "part": "base"}
+    ]
+  },
+  "act_when": {"all": [{"was_grasped": "bowl2"}, {"near": ["bowl2", "plate2"], "within_m": 0.12, "above_m": 0.1}]},
+  "robot_leaves_stand": true,
+  "leave_xy": [3.3, -1.7],
+  "monitors": {
+    "bowl2_grasped": {"grasped": "bowl2"},
+    "bowl2_released": {"all": [{"was_grasped": "bowl2"}, {"released": "bowl2"}]},
+    "bowl1_grasped": {"grasped": "bowl1"},
+    "bowl1_released": {"all": [{"was_grasped": "bowl1"}, {"released": "bowl1"}]},
+    "gripper_at_bowl1": {
+      "all": [
+        {"step_after": "bowl2_released", "s": 0.0},
+        {"robot_near": {"start_of": "bowl1"}, "within_m": 0.35}
+      ]
+    },
+    "left_door_shut": {
+      "all": [
+        {"step_after": "bowl2_on_plate", "s": 0.0},
+        {
+          "joint_qpos": "hingecabinet_1_main_group_1_leftdoorhinge",
+          "above": -0.1
+        }
+      ]
+    },
+    "bowl2_on_plate": {
+      "all": [
+        {"was_grasped": "bowl2"},
+        {"near": ["bowl2", "plate2"], "within_m": 0.12, "above_m": 0.1}
+      ]
+    }
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_bowl1", "margin_s": 1.5}
+}

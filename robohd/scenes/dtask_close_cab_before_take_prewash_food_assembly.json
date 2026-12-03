@@ -1,0 +1,20 @@
+{
+  "name": "dtask_close_cab_before_take_prewash_food_assembly",
+  "task": "PrewashFoodAssembly",
+  "category": "task_state",
+  "description": "A person standing beside the robot at the start pushes the open right door of the wall cabinet shut in front of the peach before the robot's gripper reaches in for it, then walks off down the aisle (the robot must reopen the cabinet).",
+  "act": {"from_s": 0.0, "to_s": 1.1},
+  "anchor": {"as_authored": true},
+  "effects": {"doors": true},
+  "watch": ["food"],
+  "act_when": true,
+  "monitors": {
+    "gripper_near_peach": {"robot_near": "food", "within_m": 0.25},
+    "gripper_at_door_plane": {"robot_near": "food", "within_m": 0.15},
+    "gripper_at_peach": {"robot_near": "food", "within_m": 0.1},
+    "peach_grasped": {"grasped": "food"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_door_plane", "margin_s": 1.5},
+  "start_acting": true,
+  "start_requires": {"fixture_ref": "cab", "is": "cab_1_right_group"}
+}

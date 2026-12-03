@@ -1,0 +1,58 @@
+{
+  "name": "dtask_close_fridge_build_appetizer_plate",
+  "task": "BuildAppetizerPlate",
+  "category": "task_state",
+  "description": "A person waits on the open floor east of the fridge. After the robot has taken the garlic out of the open fridge and driven off with it (its base more than 1.6 m from the fridge) she walks up and swings both fridge doors shut, one hand on each handle, and walks off, well before the robot comes back to the fridge for the fish (the task's open-fridge prerequisite is undone; the robot itself uses the fridge, so the 'before' rule with a 1.5 s margin applies). The robot coming back is its gripper within 0.45 m of the fish's start position after it has released the garlic.",
+  "act": {"from_s": 22.0, "to_s": 24.0},
+  "anchor": {"as_authored": true},
+  "robot_leaves_stand": true,
+  "effects": {"doors": true},
+  "watch": ["vegetable", "meat", "cheese"],
+  "approach_when": {
+    "all": [
+      {"was_grasped": "vegetable"},
+      {
+        "not": {
+          "robot_near": {"body": "fridge_left_group_main"},
+          "part": "base",
+          "within_m": 1.6
+        }
+      }
+    ]
+  },
+  "act_when": {
+    "all": [
+      {"was_grasped": "vegetable"},
+      {"not": {"robot_near": {"body": "fridge_left_group_main"}, "part": "base", "within_m": 1.6}}
+    ]
+  },
+  "start_requires": {
+    "all": [
+      {"joint_qpos": "fridge_left_group_fridge_left_door_joint", "above": 0.8},
+      {"joint_qpos": "fridge_left_group_fridge_right_door_joint", "above": 0.8}
+    ]
+  },
+  "monitors": {
+    "garlic_taken_away": {
+      "all": [
+        {"was_grasped": "vegetable"},
+        {
+          "not": {
+            "robot_near": {"body": "fridge_left_group_main"},
+            "part": "base",
+            "within_m": 1.6
+          }
+        }
+      ]
+    },
+    "garlic_released": {"released": "vegetable"},
+    "fish_grasped": {"grasped": "meat"},
+    "gripper_back_at_fridge": {
+      "all": [
+        {"released": "vegetable"},
+        {"robot_near": {"start_of": "meat"}, "within_m": 0.45}
+      ]
+    }
+  },
+  "valid": {"type": "before", "monitor": "gripper_back_at_fridge", "margin_s": 1.5}
+}

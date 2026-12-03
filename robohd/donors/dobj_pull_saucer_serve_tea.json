@@ -1,0 +1,6 @@
+{
+  "task": "ServeTea",
+  "split": "pretrain",
+  "episode": 0,
+  "task_objects": [{"joint": "saucer_joint0", "hand": "right", "grab_s": 28.6, "release_s": 29.2}]
+}

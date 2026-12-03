@@ -1,0 +1,37 @@
+{
+  "name": "dtask_close_drawer_set_up_cutting_station",
+  "task": "SetUpCuttingStation",
+  "category": "task_state",
+  "description": "A person stands in the aisle beside the half-open knife drawer (the island's top drawer or, in other starts, a back-counter drawer: anchored on the task's drawer role); as soon as the robot starts moving she pushes the drawer shut, well before its gripper reaches the handle to pull the drawer open and take the knife (the robot must reopen the drawer).",
+  "act": {"from_s": 2.9, "to_s": 4.8},
+  "anchor": {"fixture_ref": "drawer", "side_m": [0.0, 0.15, 0.3, 0.45, -0.1]},
+  "effects": {"doors": true},
+  "watch": ["knife"],
+  "start_waiting": true,
+  "act_when": {
+    "any": [
+      {"robot_moved_m": 0.05},
+      {"joint_deg": "robot0_joint1", "above": 3},
+      {"joint_deg": "robot0_joint1", "below": -3},
+      {"joint_deg": "robot0_joint2", "above": 3},
+      {"joint_deg": "robot0_joint2", "below": -3},
+      {"robot_near": {"body": "{drawer}_door_handle_main"}, "within_m": 0.5, "part": "gripper"}
+    ]
+  },
+  "monitors": {
+    "gripper_at_drawer": {
+      "robot_near": {"body": "{drawer}_door_handle_main"},
+      "within_m": 0.25,
+      "part": "gripper"
+    },
+    "gripper_050": {
+      "robot_near": {"body": "{drawer}_door_handle_main"},
+      "within_m": 0.5,
+      "part": "gripper"
+    },
+    "drawer_shut": {"joint_qpos": "{drawer}_slidejoint", "above": -0.03},
+    "knife_grasped": {"grasped": "knife"}
+  },
+  "valid": {"type": "before", "monitor": "gripper_at_drawer", "margin_s": 1.5},
+  "start_requires": {"joint_qpos": "{drawer}_slidejoint", "below": -0.1}
+}

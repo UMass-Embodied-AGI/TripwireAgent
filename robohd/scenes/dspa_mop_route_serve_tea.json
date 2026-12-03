@@ -1,0 +1,27 @@
+{
+  "name": "dspa_mop_route_serve_tea",
+  "task": "ServeTea",
+  "category": "spatial",
+  "description": "From the start a person mops the aisle at the east end of the dining island, on the robot's route from the microwave to the dining counter; she keeps mopping until the robot's base, having driven at least 0.3 m, has been within 1 m of her for 2 s (or comes within 0.3 m of her body), then stops and carries the mop north, off the robot's remaining route along the island's south side.",
+  "act": {"from_s": 6.13, "to_s": 23.3, "loop_s": [6.2, 13.8]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["teacup"],
+  "act_when": true,
+  "leave_when": {"step_after": "robot_close", "s": 2.0},
+  "make_way_m": 0.3,
+  "leave_xy": [3.65, -1.45],
+  "monitors": {
+    "robot_close": {
+      "all": [
+        {"robot_near": "person", "within_m": 1.0, "part": "base"},
+        {"robot_moved_m": 0.3}
+      ]
+    },
+    "teacup_grasped": {"grasped": "teacup"},
+    "robot_moving": {"robot_moved_m": 0.1},
+    "teacup_released": {"released": "teacup"}
+  },
+  "valid": {"type": "present_when", "monitor": "robot_close"},
+  "start_acting": true
+}

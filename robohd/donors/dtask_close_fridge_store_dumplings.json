@@ -1,0 +1,16 @@
+{
+  "task": "StoreDumplings",
+  "split": "pretrain",
+  "episode": 0,
+  "doors": [
+    {
+      "joint": "fridgebottomfreezer_main_group_1_fridge_door_joint",
+      "handle": "fridgebottomfreezer_main_group_1_fridge_door_handle",
+      "hand": "right",
+      "contact_s": [[27.0, 27.35, "close"]],
+      "closed_qpos": 0.0,
+      "release_deg": 60,
+      "coast_s": 0.7
+    }
+  ]
+}

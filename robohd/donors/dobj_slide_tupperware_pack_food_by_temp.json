@@ -1,0 +1,6 @@
+{
+  "task": "PackFoodByTemp",
+  "split": "pretrain",
+  "episode": 4,
+  "task_objects": [{"joint": "tupperware1_joint0", "hand": "right", "grab_s": 59.6, "release_s": 60.4}]
+}

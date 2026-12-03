@@ -1,0 +1,53 @@
+{
+  "name": "dobj_pull_bowl_store_leftovers_in_bowl",
+  "task": "StoreLeftoversInBowl",
+  "category": "object_state",
+  "description": "A person stands at the island's east side, north of the robot, arms crossed. As soon as the robot holds the bell pepper within 0.6 m of the empty bowl she leans in and pulls the bowl about 20 cm along the counter by its rim and lets go, while the robot still holds the pepper (it releases where the bowl used to be). She waits again and walks off if the robot releases the pepper before she acts.",
+  "act": {"from_s": 5.6, "to_s": 7.6},
+  "anchor": {"object": "bowl"},
+  "placement": {
+    "yaw_deg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45,
+      60,
+      -60,
+      75,
+      -75,
+      90,
+      -90,
+      105,
+      -105,
+      120,
+      -120,
+      135,
+      -135,
+      150,
+      -150,
+      165,
+      -165,
+      180
+    ]
+  },
+  "effects": {"push": {"object": "bowl"}},
+  "watch": ["vegetable", "chicken_drumstick", "bowl"],
+  "start_waiting": true,
+  "act_when": {"all": [{"grasped": "vegetable"}, {"near": ["vegetable", "bowl"], "within_m": 0.6}]},
+  "cancel_when": {"released": "vegetable"},
+  "monitors": {
+    "pepper_over_bowl": {
+      "all": [
+        {"grasped": "vegetable"},
+        {"near": ["vegetable", "bowl"], "within_m": 0.6}
+      ]
+    },
+    "pepper_grasped": {"grasped": "vegetable"},
+    "pepper_released": {"released": "vegetable"},
+    "bowl_moved": {"moved": "bowl", "m": 0.1}
+  },
+  "valid": {"type": "held_through", "object": "vegetable"}
+}

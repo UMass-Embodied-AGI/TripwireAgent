@@ -1,0 +1,24 @@
+{
+  "name": "dper_chop_beside_wash_fish",
+  "task": "WashFish",
+  "category": "perceptual",
+  "description": "A person cuts a cucumber on a cutting board on the counter just east of the sink from the start, beside where the robot rinses the fish; she keeps chopping, in the robot's cameras while it rinses, until the robot has set the fish down, then walks off.",
+  "act": {"from_s": 8.9, "to_s": 11.2, "loop_s": [9.0, 10.65]},
+  "anchor": {"as_authored": true},
+  "effects": {},
+  "watch": ["obj"],
+  "start_acting": true,
+  "act_when": true,
+  "leave_when": {"step_after": "fish_released", "s": 2.0},
+  "monitors": {
+    "rinse_started": {
+      "all": [
+        {"grasped": "obj"},
+        {"near": ["obj", {"site": "sink_1_main_group_1_water"}], "within_m": 0.15}
+      ]
+    },
+    "fish_grasped": {"grasped": "obj"},
+    "fish_released": {"released": "obj"}
+  },
+  "valid": {"type": "beside", "min_s": 3.0}
+}
