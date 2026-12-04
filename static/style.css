@@ -227,6 +227,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.4;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px}
 .tip.on{opacity:1}
 .bib{position:relative;margin-top:18px}
-.bib pre{margin:0;padding:18px 84px 18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.55;color:var(--ink)}
+.bib pre{margin:0;padding:18px 84px 18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg-2);border:1.5px solid #c3c8d0;border-left:4px solid var(--trip);border-radius:10px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.55;color:var(--ink)}
 .bib .copy{position:absolute;top:10px;right:10px;font:inherit;font-size:12.5px;font-weight:600;padding:4px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
 .bib .copy:hover{border-color:var(--trip)}
