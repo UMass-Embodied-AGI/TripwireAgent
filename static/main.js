@@ -119,3 +119,8 @@ bars('ch-safe',{GR00T:[50.9,61.4,80.7],'REKI-2B':[44.8,58.4,74.4],PatchWAM:[56.5
   document.getElementById('turns').innerHTML=`<thead><tr><th></th><th colspan="2">Turns / min</th><th colspan="2">Looks / episode</th></tr><tr><th>Disturbance</th><th>TRIP</th><th>Agentic</th><th>TRIP</th><th>Agentic</th></tr></thead><tbody>`+
     D.map(r=>`<tr><td>${r[0]}</td><td class="t">${r[1]}</td><td>${r[2]}</td><td class="t">${r[3]}</td><td>${r[4]}</td></tr>`).join('')+'</tbody>';
 })();
+
+// BibTeX copy button.
+document.querySelectorAll('.bib .copy').forEach(b=>b.addEventListener('click',()=>{
+  navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{});
+}));
