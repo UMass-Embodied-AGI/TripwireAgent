@@ -59,4 +59,8 @@ made on top of them. `python -m robohd.motion.build` applies a recipe to the cli
 recipe is of no use without the dataset.
 
 You need your own access to BONES-SEED, and you are bound by its licence, including its attribution requirement.
-Videos rendered from the motions count as "Results" under that licence.
+Videos rendered from the motions count as "Results" under that licence. Section 8 of the licence asks every paper,
+report, demo, website, model or software built on the dataset to credit "Motion Data by Bones Studio" with a link to
+<https://bones.studio/>: in a paper, in the acknowledgements or the data section; in a model or code release, in its
+README or model card, together with a note that the dataset's use is subject to the licence. This repository does
+so in its [README](../README.md#licences-and-data).

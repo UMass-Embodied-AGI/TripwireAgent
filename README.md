@@ -58,3 +58,6 @@ else is downloaded from its own source under its own licence: the RoboCasa365 as
 VLM weights, the person's avatar and the BONES-SEED motion capture clips. BONES-SEED may not be redistributed, so
 the person's motions are rebuilt on your machine from your own download.
 See [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
+
+The person's motions in RoboHD use Motion Data by [Bones Studio](https://bones.studio/). Use of the underlying
+dataset is subject to the [BONES-SEED Dataset License Agreement](https://bones.studio/info/seed-license).
